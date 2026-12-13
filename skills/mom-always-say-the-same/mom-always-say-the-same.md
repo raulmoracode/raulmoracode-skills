@@ -140,6 +140,8 @@ is invisible to the reviewer who can judge it. Flagging it costs one line.
 - `how` and `why` — own explaining mechanism and rationale; do not restate them in
   comments that will go stale.
 - `clear-final-report` — carries documentation findings you chose not to fix.
+- `repo-setup` — creates a standard file that does not exist yet; this skill keeps an
+  existing one agreeing with the code.
 
 ## Anti-patterns
 
