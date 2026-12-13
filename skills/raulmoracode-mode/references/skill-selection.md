@@ -98,6 +98,8 @@ These get confused most often. When two apply, load both — they do different w
 | `how` / `why` | Mechanism. Rationale. |
 | `project-structure` / `how` | Structure is the map: what lives where. How is the mechanism: what happens, in what order. |
 | `project-structure` / `understand-before-acting` | Both read the repository. Structure ends in an artifact someone reads; understanding ends in readiness to change. |
+| `modern-web-guidance` / `web-performance` | The current implementation pattern. The measurement and the budget. |
+| `modern-web-guidance` / `read-the-f-docs` | The recommended pattern for a capability. One exact signature or default. |
 
 ## Full inventory
 
@@ -226,6 +228,9 @@ These get confused most often. When two apply, load both — they do different w
 
 - **accessibility-engineering** — semantic HTML, keyboard, focus management, ARIA and
   automated accessibility checks.
+
+- **modern-web-guidance** — retrieve the current platform guidance for a capability: the
+  pattern, its fallback and the guide id, instead of restating rules that age.
 
 ### Testing, verification, review
 

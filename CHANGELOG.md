@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `modern-web-guidance` (`1.0.0`) as the single owner of current web-platform
+  guidance retrieval: search by capability, retrieve the matching guide, apply its
+  fallback and cite the guide by id. It wraps the upstream CLI pinned to `1.0.4` with
+  telemetry disabled, and restates no rule of its own.
+  - `frontend-engineering` (`1.1.0`) lists it as a support, raises its limit to `0-3`, and
+    requires the current guidance before a platform pattern is written from memory.
+  - `accessibility-engineering` (`1.1.0`) lists it as a support and separates the platform
+    pattern it supplies from the verification this skill owns.
+  - `browser-engineering` (`1.1.0`) gains the Baseline rule: Widely available behavior is
+    the default, and a non-Baseline feature carries the guide's fallback unless the
+    project declares its own browser support policy.
+  - `web-performance` (`1.0.1`), `security-first` (`1.0.5`), `research-first` (`1.0.3`)
+    and `read-the-f-docs` (`1.0.2`) point at it without restating it.
+  - `raulmoracode-mode` (`1.1.0`) routes current-pattern work to it and adds it to
+    `references/skill-selection.md`; `README.md` lists it and notes the CLI's network
+    requirement on first use.
+  - `catalog-version.json` moves to `1.1.0` for the inventory change.
+  - Deliberately not included: the upstream 215-guide corpus, the `chrome-extensions`
+    skill shipped in the same package, and `legacy-scan`.
 - Added `git-merge` (`1.0.0`) as the single owner of remote pull request merges and the
   merge standard. The default is a merge commit whose subject is the pull request title
   and whose body is the pull request body; a written repository policy is the only

@@ -166,6 +166,8 @@ Escalate rather than rationalize. "I am not sure this is safe" is a valid result
   references; use it to keep configuration from leaking or drifting.
 - `check-the-boundary` — inspects boundary assumptions: serialization, validation and
   ownership between components.
+- `modern-web-guidance` — the current platform pattern for sanitization, Trusted Types and
+  passkeys; the threat model stays here.
 
 ## Anti-patterns
 

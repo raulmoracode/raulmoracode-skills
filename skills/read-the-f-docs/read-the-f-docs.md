@@ -128,6 +128,8 @@ belongs in a different sentence.
   version or a flag, one authoritative source has to win.
 - `no-made-up-results` — a behavior you did not read or run is not a documented
   behavior.
+- `modern-web-guidance` — the recommended pattern across a capability; this skill returns
+  the one exact signature, default or version inside it.
 
 ## Anti-patterns
 

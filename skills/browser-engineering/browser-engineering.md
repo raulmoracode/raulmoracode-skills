@@ -103,6 +103,17 @@ instrument it with timestamps, performance marks or an observer. Confirm the mec
 before proposing a fix, retest the fix on every engine the project supports, and label
 as unverified any explanation that never reproduced.
 
+## Browser support policy
+
+Support is Baseline-first. A feature that is Baseline Widely available needs no fallback;
+a feature that is not carries the fallback its platform guide specifies, and the fallback
+is part of the change rather than an optional extra.
+
+A project may declare its own policy — a Safari minimum, a "no polyfills" rule, a runtime
+that ships one engine. When it does, that policy decides, and the change cites it. Absent
+a declared policy, the Baseline default stands and a fallback cannot be dropped because
+the development browser supports the feature.
+
 ## Interaction with other skills
 
 - `understand-before-acting` — establishes the code, versions and environment context the runtime question is asked against.
@@ -111,6 +122,8 @@ as unverified any explanation that never reproduced.
 - `read-the-f-docs` — resolves documented behavior, defaults and compatibility when the question is about a specification rather than an observation.
 - `web-performance` — uses the loading and rendering behavior this skill explains to
   reduce page weight and delay.
+- `modern-web-guidance` — the recommended platform pattern and the fallback it requires;
+  the support policy above decides whether that fallback applies.
 
 ## Anti-patterns
 
