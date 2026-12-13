@@ -120,6 +120,7 @@ not cost an extra read.
 | "Show me the catalogue" / "what skills are there?" | `raulmoracode-catalogue` |
 | "Does this route work?" / evaluating a skill, its boundaries or its cost | `skill-evaluation` |
 | "What is the current way to do X on the web?" / platform pattern, native API, Baseline | `modern-web-guidance` |
+| "Scaffold this repository" / missing README, AGENTS.md, SECURITY, CONTRIBUTING | `repo-setup` |
 | Routine engineering with no single named concern | `software-engineer` — the working posture; for anything that will be committed, `git-workflow` owns the flow |
 
 The first row takes precedence for any change that will be committed. The rows for `code`,

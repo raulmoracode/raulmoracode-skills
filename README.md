@@ -55,12 +55,12 @@ OpenCode then:
 
 ## Skills
 
-68 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
+69 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
 rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.1.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
+| `raulmoracode-mode` | 1.2.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `understand-before-acting` | 1.0.2 | Understanding and planning | Investigates the environment before any change is made |
 | `plan-before-coding` | 1.0.2 | Understanding and planning | Produces a practical implementation plan before non-trivial code is written |
@@ -83,8 +83,8 @@ rest own one responsibility each.
 | `code` | 1.0.2 | Development and code quality | Writes implementations that are correct, readable, maintainable and secure |
 | `minimal-changes` | 1.0.1 | Development and code quality | Keeps a change limited to what the request actually requires |
 | `debug-properly` | 1.0.5 | Development and code quality | Diagnoses and fixes the root cause of a defect instead of its symptom |
-| `security-first` | 1.0.5 | Development and code quality +1 ref | Folds security into the decisions a change makes, at a scale that matches the risk |
-| `mom-always-say-the-same` | 1.0.1 | Development and code quality | Keeps code, comments, documentation, examples and configuration telling the same story |
+| `security-first` | 1.0.6 | Development and code quality +1 ref | Folds security into the decisions a change makes, at a scale that matches the risk |
+| `mom-always-say-the-same` | 1.0.2 | Development and code quality | Keeps code, comments, documentation, examples and configuration telling the same story |
 | `unslop` | 1.0.1 | Development and code quality +1 ref | Detects and removes low-quality AI-generated code and prose |
 | `dad-always-say-the-same` | 1.0.2 | Testing and verification +1 ref | Designs tests that are useful, deterministic and maintainable |
 | `test-before-finishing` | 1.0.2 | Testing and verification | Runs the checks that apply to a change before declaring the work done, and reports honestly what executed |
@@ -99,6 +99,7 @@ rest own one responsibility each.
 | `git-pr` | 1.0.5 | Git and repository +1 ref | Prepares, opens and manages pull requests; titles repeat the branch's prefix and everything is written in English |
 | `git-merge` | 1.0.1 | Git and repository +1 ref | Owns the merge standard and remote PR merges: merge commit default, hard gates, explicit authorization, no branch deletion |
 | `git-issues` | 1.0.6 | Git and repository +1 ref | Creates, triages and updates repository issues when explicitly requested; titles carry the workflow prefix |
+| `repo-setup` | 1.0.0 | Git and repository +2 ref | Audits and creates the standard repository files, from detected values only |
 | `define-the-outcome` | 1.0.1 | Understanding and planning | Turns an ambiguous request into a precise, testable outcome before implementation |
 | `contract-and-migration` | 1.0.4 | Engineering domains | Guides safe evolution of API, CLI, configuration, schema and persisted contracts |
 | `skill-evaluation` | 1.0.2 | Orchestration +1 ref | Evaluates catalog routing and composition with representative tasks and evidence |
@@ -111,7 +112,7 @@ rest own one responsibility each.
 | `dependency-audit` | 1.0.0 | Engineering domains | Reviews direct and transitive dependencies: versions, licenses, vulnerabilities, provenance |
 | `observability` | 1.0.1 | Engineering domains | Designs and uses structured logs, metrics, traces, correlation identifiers and alerts |
 | `configuration-management` | 1.0.2 | Engineering domains | Manages configuration sources, defaults, validation, precedence and secret references |
-| `release-engineering` | 1.0.3 | Engineering domains | Plans and executes versioned releases, artifacts, tags, publication and rollback |
+| `release-engineering` | 1.0.4 | Engineering domains | Plans and executes versioned releases, artifacts, tags, publication and rollback |
 | `performance-engineering` | 1.0.2 | Engineering domains | Measures and improves performance with profiling, benchmarks and regression checks |
 | `frontend-engineering` | 1.1.0 | Engineering domains | Handles frontend state, rendering, events, forms, loading and error states and API integration |
 | `browser-engineering` | 1.1.0 | Engineering domains | Analyzes the DOM, event loop, rendering pipeline, workers, storage and permissions |

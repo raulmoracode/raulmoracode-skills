@@ -128,6 +128,8 @@ record is what someone reconstructs the release from once memory has moved on.
   changelogs, artifacts, tags, publishing and rollback.
 - `inspect-the-artifact` — opens the built artifact itself: contents, metadata and
   reproducibility, so a release ships what the source promised.
+- `repo-setup` — supplies an empty `CHANGELOG.md` when the repository has none; the
+  entries, versions and dates below stay here.
 
 ## Anti-patterns
 

@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "raulmoracode-mode",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": ["raulmoracode-mode.md", "references/skill-selection.md"]
     },
     {
@@ -134,12 +134,12 @@
     },
     {
       "name": "security-first",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "files": ["security-first.md", "references/threat-checklist.md"]
     },
     {
       "name": "mom-always-say-the-same",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": ["mom-always-say-the-same.md"]
     },
     {
@@ -223,6 +223,11 @@
       "files": ["git-issues.md", "references/issue-templates.md"]
     },
     {
+      "name": "repo-setup",
+      "version": "1.0.0",
+      "files": ["repo-setup.md", "references/file-contracts.md", "references/detection.md"]
+    },
+    {
       "name": "skill-evaluation",
       "version": "1.0.2",
       "files": ["skill-evaluation.md", "references/task-script.md"]
@@ -274,7 +279,7 @@
     },
     {
       "name": "release-engineering",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "files": ["release-engineering.md"]
     },
     {

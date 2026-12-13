@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `repo-setup` (`1.0.0`) as the owner of repository scaffolding: it audits the ten
+  standard files, detects the stack, the owner, the commands and the existing
+  documentation, and creates only what is missing. It never overwrites a file it did not
+  create and never invents a command, a handle, a contact or a license.
+  - `AGENTS.md` is written last, so every file it points at already exists, and every
+    command in it must resolve to a real script or target.
+  - `mom-always-say-the-same` (`1.0.2`), `release-engineering` (`1.0.4`) and
+    `security-first` (`1.0.6`) point at it for a file that does not exist yet, and keep
+    owning the content once it does.
+  - `raulmoracode-mode` (`1.2.0`) routes repository scaffolding to it and adds it to
+    `references/skill-selection.md`; `README.md` lists it.
+  - `catalog-version.json` moves to `1.2.0` for the inventory change.
+  - Deliberately out of scope: `.github/ISSUE_TEMPLATE`, the pull request template,
+    labels and CI configuration.
 - Added `modern-web-guidance` (`1.0.0`) as the single owner of current web-platform
   guidance retrieval: search by capability, retrieve the matching guide, apply its
   fallback and cite the guide by id. It wraps the upstream CLI pinned to `1.0.4` with

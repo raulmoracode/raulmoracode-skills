@@ -168,6 +168,8 @@ Escalate rather than rationalize. "I am not sure this is safe" is a valid result
   ownership between components.
 - `modern-web-guidance` — the current platform pattern for sanitization, Trusted Types and
   passkeys; the threat model stays here.
+- `repo-setup` — creates `SECURITY.md` around a detected disclosure route; the policy it
+  describes is this skill's.
 
 ## Anti-patterns
 

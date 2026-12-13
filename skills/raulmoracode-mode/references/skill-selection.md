@@ -258,6 +258,9 @@ These get confused most often. When two apply, load both — they do different w
 - **git-issues** — create, triage and update issues on explicit request.
 - **git-tree** — render local and remote branches as a tree grouped by naming prefixes;
   grouping is organizational, never commit ancestry.
+- **repo-setup** — audit and create the standard repository files — `AGENTS.md`, README,
+  changelog, security, contributing, conduct, architecture, license, editorconfig and
+  CODEOWNERS — from detected values, never overwriting and never inventing.
 
 ### Utilities
 
