@@ -153,6 +153,8 @@ is misleading about how settled the conclusion is.
   open, or present an inference as a documented fact.
 - `dependency-audit` — the health, license and vulnerability review of a dependency this
   skill is considering.
+- `modern-web-guidance` — the authoritative retrieval path when the open question is what
+  the web platform currently recommends.
 
 ## Anti-patterns
 

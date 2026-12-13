@@ -7,9 +7,9 @@ description: "Implements and verifies accessibility at the code level: semantic 
 ```yaml
 role: specialist
 direct-invocation: yes
-support-limit: 0-2
+support-limit: 0-3
 max-depth: 1
-supports: [`frontend-engineering`, `dad-always-say-the-same`]
+supports: [`frontend-engineering`, `dad-always-say-the-same`, `modern-web-guidance`]
 ```
 
 Operational metadata only; related skills are conceptual unless listed here.
@@ -114,6 +114,8 @@ mechanically, leave a regression check behind; otherwise document the manual pro
 - `browser-engineering` — explains platform-level behavior such as focus delivery, shadow-DOM retargeting and lifecycle restoration that markup changes cannot alter.
 - `dad-always-say-the-same` — owns test design and determinism; this skill names the accessibility behaviors that deserve automated or documented checks.
 - `test-before-finishing` — runs the repository checks before completion and records which accessibility checks passed, failed or were skipped.
+- `modern-web-guidance` — the current platform pattern behind the control; the keyboard
+  contract, the checks and the verdict remain this skill's.
 
 ## Anti-patterns
 

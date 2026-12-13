@@ -119,6 +119,7 @@ not cost an extra read.
 | "It works locally but not in CI" / compare environments | `compare-environments` |
 | "Show me the catalogue" / "what skills are there?" | `raulmoracode-catalogue` |
 | "Does this route work?" / evaluating a skill, its boundaries or its cost | `skill-evaluation` |
+| "What is the current way to do X on the web?" / platform pattern, native API, Baseline | `modern-web-guidance` |
 | Routine engineering with no single named concern | `software-engineer` — the working posture; for anything that will be committed, `git-workflow` owns the flow |
 
 The first row takes precedence for any change that will be committed. The rows for `code`,
@@ -207,6 +208,8 @@ owners of each concern are:
   something has gone wrong.
 - `git-merge` — owner of remote pull request merges and the merge standard. A handoff from
   `git-pr` or `git-workflow` once a pull request is ready, not a support of either.
+- `modern-web-guidance` — current web-platform patterns, retrieved at the point of use
+  rather than restated in the skill that asks for them.
 
 Standing rules that apply to orchestrated work without loading another skill:
 

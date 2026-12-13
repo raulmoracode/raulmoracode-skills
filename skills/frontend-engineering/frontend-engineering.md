@@ -7,9 +7,9 @@ description: "Implements and reviews application-side user interface behavior: c
 ```yaml
 role: specialist
 direct-invocation: yes
-support-limit: 0-2
+support-limit: 0-3
 max-depth: 1
-supports: [`understand-before-acting`, `follow-project-conventions`]
+supports: [`understand-before-acting`, `follow-project-conventions`, `modern-web-guidance`]
 ```
 
 Operational metadata only; related skills are conceptual unless listed here.
@@ -28,6 +28,11 @@ consumes it as a fixed input and builds the behavior around it.
 
 **Core rule:** every value the user can see must come from one declared source of truth,
 and every user action must be traceable to the state transition it causes.
+
+The markup and the API this skill builds against are platform decisions. Before writing a
+pattern that comes from the platform — a dialog, a popover, a custom select, an autofill
+annotation — retrieve the current guidance through `modern-web-guidance` instead of
+reproducing the version remembered from a framework or an earlier project.
 
 ## When to use
 

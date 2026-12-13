@@ -121,6 +121,8 @@ documentation, not protection.
   latency and any workload outside the browser.
 - `browser-engineering` — explains rendering, scheduling and API behavior observed in
   a trace or profile.
+- `modern-web-guidance` — supplies the current implementation pattern for priority,
+  loading and rendering; measurement and the budget stay here.
 - `frontend-engineering` — owns the component, state and rendering changes an
   optimization requires.
 - `observability` — carries field metrics, dashboards and alerting for the vitals.
