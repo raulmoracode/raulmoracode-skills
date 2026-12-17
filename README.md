@@ -55,12 +55,12 @@ OpenCode then:
 
 ## Skills
 
-69 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
+70 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
 rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.2.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
+| `raulmoracode-mode` | 1.2.1 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `understand-before-acting` | 1.0.2 | Understanding and planning | Investigates the environment before any change is made |
 | `plan-before-coding` | 1.0.2 | Understanding and planning | Produces a practical implementation plan before non-trivial code is written |
@@ -129,6 +129,7 @@ rest own one responsibility each.
 | `check-the-boundary` | 1.0.0 | Utilities | Reviews contracts and failure behavior at module, process, service and database boundaries |
 | `inspect-the-artifact` | 1.0.0 | Utilities | Inspects the contents, metadata and reproducibility of builds, packages, images and bundles |
 | `compare-environments` | 1.0.0 | Utilities | Compares local, CI, staging and production versions, configuration and permissions |
+| `raulmoracode-create` | 1.0.0 | Utilities +2 ref | Scaffolds a standalone React + Vite or Next.js project non-interactively with the raulmoracode-create CLI |
 
 `+N ref` marks a skill that ships `references/` lookup files next to its entry markdown.
 `modern-web-guidance` retrieves its guidance through a Node CLI (`npx`) pinned to a

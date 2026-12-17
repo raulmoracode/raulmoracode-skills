@@ -100,6 +100,7 @@ These get confused most often. When two apply, load both — they do different w
 | `project-structure` / `understand-before-acting` | Both read the repository. Structure ends in an artifact someone reads; understanding ends in readiness to change. |
 | `modern-web-guidance` / `web-performance` | The current implementation pattern. The measurement and the budget. |
 | `modern-web-guidance` / `read-the-f-docs` | The recommended pattern for a capability. One exact signature or default. |
+| `raulmoracode-create` / `repo-setup` | The CLI that scaffolds a new project and its baseline. The audit-and-create pass for standard files in an existing repository. |
 
 ## Full inventory
 
@@ -272,3 +273,5 @@ These get confused most often. When two apply, load both — they do different w
   of builds, packages and images.
 - **compare-environments** — diff local, CI, staging and production to locate the drift
   behind "works locally".
+- **raulmoracode-create** — scaffold a standalone React + Vite or Next.js project
+  non-interactively with the raulmoracode-create CLI, then verify the generated baseline.
