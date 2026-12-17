@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "raulmoracode-mode",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "files": ["raulmoracode-mode.md", "references/skill-selection.md"]
     },
     {
@@ -361,6 +361,15 @@
       "name": "compare-environments",
       "version": "1.0.0",
       "files": ["compare-environments.md"]
+    },
+    {
+      "name": "raulmoracode-create",
+      "version": "1.0.0",
+      "files": [
+        "raulmoracode-create.md",
+        "references/cli.md",
+        "references/generated-project.md"
+      ]
     }
   ]
 }

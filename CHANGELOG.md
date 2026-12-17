@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `raulmoracode-create` (`1.0.0`) as the skill for scaffolding standalone React +
+  Vite and Next.js projects with the `@raulmoracode/create` CLI. It documents the
+  non-interactive flags (`--yes`, `--no-open`, `--framework`, `--name`, `--github`,
+  `--extras`, `--base-docs`, `--license`, `--holder`), prompt defaults, the generated
+  baseline, extras cascade, license rules, optional GitHub push and opening behavior, with
+  `references/cli.md` and `references/generated-project.md` for lookup.
+  - The non-interactive flags ship with `@raulmoracode/create` 2.0.0; the skill states
+    that requirement so consumers on older versions inspect `--help` first.
+  - `raulmoracode-mode` (`1.2.1`) routes project creation with the CLI to it and lists it
+    in `references/skill-selection.md`; `README.md` lists it.
+  - `catalog-version.json` moves to `1.3.0` for the inventory change.
 - Added `repo-setup` (`1.0.0`) as the owner of repository scaffolding: it audits the ten
   standard files, detects the stack, the owner, the commands and the existing
   documentation, and creates only what is missing. It never overwrites a file it did not
