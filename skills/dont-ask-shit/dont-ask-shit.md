@@ -97,6 +97,8 @@ Do the parts that do not depend on it. Leave a named, specific placeholder where
 unknown sits, keep a list of what is blocked and why, and finish everything else rather
 than stalling the whole task on one question.
 
+`references/question-triage.md` gives the infer-versus-ask matrix, question shape and when to stop and ask.
+
 ## Interaction with other skills
 
 - `dont-dance-for-me` owns stating an opinion you are sure of; this one owns whether a

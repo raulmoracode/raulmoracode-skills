@@ -116,6 +116,8 @@ Keep the template short. If the outcome needs a long explanation, separate the
 essential contract from context and rationale so the implementation target remains
 easy to find.
 
+Worked rewrites, failure sentences and a filled handoff are in `references/outcome-examples.md`.
+
 ## Interaction with other skills
 
 - `raulmoracode-mode` — routes ambiguous work here before a specialist is selected.

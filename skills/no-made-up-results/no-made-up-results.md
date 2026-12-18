@@ -88,6 +88,8 @@ the finding. Do not reconstruct what it probably said.
 - If the error means the thing does not exist, that is a legitimate answer — say it
   is an answer from an actual search, not from an assumption.
 
+`references/honest-language.md` maps each evidence rung to phrasing and lists status words that need backing.
+
 ## Interaction with other skills
 
 - `verify-before-claiming` — sets which evidence a given claim needs; this skill is

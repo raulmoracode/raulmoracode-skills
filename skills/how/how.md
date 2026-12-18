@@ -115,6 +115,8 @@ not determine from the repository" — that is a useful sentence, and a confiden
 is not. Use `research-first` when the gap is worth closing, or ask the user when only
 they know.
 
+Use `references/explanation-template.md` for the fill-in explanation shape and quality checks.
+
 ## Interaction with other skills
 
 - `why` — the other half of any good explanation: rationale and history instead of

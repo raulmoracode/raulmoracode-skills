@@ -129,6 +129,8 @@ reconstructing a PR for someone who was not in this session.
 - Read feedback with `gh pr view --json comments,reviews` when asked about it.
 - Never restate CI, review or merge state you did not read in this session.
 
+`references/checks-and-reviews.md` gives `gh` commands and reporting templates for CI checks, reviews and comments.
+
 ## Interaction with other skills
 
 - `git-workflow` — owns the complete code-change flow and the label policy; this skill

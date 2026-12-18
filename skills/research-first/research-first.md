@@ -136,6 +136,8 @@ Keep the report to what a decision-maker needs, in this order:
 State contradictions and abandoned lines of inquiry. A report that hides a dead end
 is misleading about how settled the conclusion is.
 
+Use `references/research-report-template.md` for the report skeleton, evidence grading and stopping record.
+
 ## Interaction with other skills
 
 - `read-the-f-docs` — narrow, version-specific lookups of authoritative API and tool

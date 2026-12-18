@@ -112,6 +112,8 @@ Never let inference wear the clothes of documentation. "The docs do not say whet
 the connection is reused, so it is probably per-request" is an assumption, and it
 belongs in a different sentence.
 
+`references/source-map.md` maps common technologies to authoritative version-specific sources and pitfalls.
+
 ## Interaction with other skills
 
 - `research-first` — owns the investigation loop when several sources must be

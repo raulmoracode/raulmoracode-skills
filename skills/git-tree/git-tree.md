@@ -116,6 +116,8 @@ used, then list only what the tree establishes — exists locally, exists only
 remotely, merged, upstream gone, unprefixed — and stop. Acting on those findings is
 branch lifecycle work or a destructive ref change, each with its own checks.
 
+`references/query-recipes.md` gives read-only `git for-each-ref` and `gh` commands for grouping branches by prefix.
+
 ## Interaction with other skills
 
 - `git-branch` — owns every change to a branch: creating, switching, renaming,

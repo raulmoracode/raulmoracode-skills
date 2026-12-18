@@ -91,6 +91,8 @@ When a unit passes the test, keep it and stop revisiting it.
 - **User authorization and repo state.** Never simplify away a confirmation before a
   destructive or external action → `git-safe`.
 
+`references/simplification-patterns.md` lists code/design and process simplification patterns, and links `unslop/references/slop-catalog.md` for code-level slop.
+
 ## Interaction with other skills
 
 - `dont-f-my-tokens` — different axis: that skill is resources spent while working, this

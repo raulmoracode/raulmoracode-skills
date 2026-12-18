@@ -114,6 +114,8 @@ Distinguish four kinds and treat them differently:
 Unnecessary coupling is the design defect you will pay for most often, because every
 later change has to cross it.
 
+`references/tradeoff-matrix.md` provides the option matrix, forces table, complexity price list and decision record fields.
+
 ## Interaction with other skills
 
 - `plan-before-coding` sequences this task's steps; this skill only answers whether the

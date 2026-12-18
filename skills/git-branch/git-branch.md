@@ -194,6 +194,8 @@ touch your working tree, or a repro that needs to stay runnable:
   metadata will disagree and later commands will refuse.
 - A worktree is not a backup. Uncommitted work inside it is still uncommitted work.
 
+`references/branch-operations.md` gives command recipes for base discovery, creating, renaming, worktrees and cleanup.
+
 ## Interaction with other skills
 
 - `git-workflow` — owns the full flow and supplies the issue number; this skill owns branch
