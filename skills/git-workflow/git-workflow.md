@@ -113,6 +113,9 @@ keep the flow's scope intact:
 - One logical change per branch. No drive-by fixes, formatting sweeps or dependency
   bumps.
 - Commit on the branch with a Conventional Commit message that keeps the same prefix.
+  Read `references/commit-messages.md` for measuring the repository's own subject
+  convention, splitting concerns into separate commits, body guidance and breaking
+  change markers.
 - Do not open the pull request until there is a real diff to propose. If no implementation
   owner is active, name it and stop; do not invent a change here.
 

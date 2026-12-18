@@ -52,6 +52,22 @@ and the run instructions in the README. If the project defines `make check` or `
 run verify`, that is the command to run. An ad-hoc command you invented can pass while
 the real gate fails.
 
+Use the repository's installed, pinned toolchain: the version in the lockfile, the
+`packageManager` field or the project's tool version file. Do not fall back to a
+floating download such as `npx <tool>@latest`, an unpinned `pipx`/`uvx` package or a
+`curl | sh` installer. If a required tool is missing, report the prerequisite; use the
+repository's pinned setup only when installing dependencies is in scope.
+
+Before running tests, read their configuration. If the suite points at a shared
+database or API, staging data, real customer data or production endpoints, stop and
+report that the suite targets a shared or production resource. Never run tests against
+production; name the local or dedicated test setup the repository should provide.
+
+When checking for exposed secrets, use the project's configured scanner when one
+exists. A local search is a limited fallback: report only `file:line` and the count,
+never print the matching text (a match may be a live secret), cover tracked files and
+the index, and state that zero matches do not prove absence.
+
 ### 2. Scope the checks to the change
 
 Run what the change can plausibly affect. A Markdown edit does not need the full

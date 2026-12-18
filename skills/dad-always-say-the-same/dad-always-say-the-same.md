@@ -129,6 +129,27 @@ by adding tests that would fail if the behavior broke, and report what a new tes
 actually protects. Coverage tooling that runs on every change is fine; coverage as the
 definition of done is not.
 
+## RED, GREEN, refactor
+
+For any new behavior or bug fix, use the cycle that proves the test can fail before
+the code makes it pass:
+
+1. **RED** — write the test first against the unfixed code, run it, and confirm it
+   fails for the expected reason. A test that passes on old code does not reproduce
+   the behavior and proves nothing.
+2. **GREEN** — make the smallest implementation change that turns the test green
+   without weakening it. Do not edit the assertion, skip the test or widen a timeout
+   to get green.
+3. **Refactor** — clean structure only while the suite stays green; re-run after
+   every change and keep behavior unchanged.
+4. **Map task → test → evidence** — keep one line per behavior: the requested task or
+   bug, the test file and case that protects it, and the command plus observed result
+   (RED failure and GREEN pass). That mapping is the proof report; no fixed coverage
+   percentage and no checkpoint-commit ritual stands in for it.
+
+A code fix without a failing test first is unfinished. A passing suite without the
+mapping still hides which behavior is actually protected.
+
 ## Regression rule
 
 For every bug fixed in this session:

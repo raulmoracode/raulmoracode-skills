@@ -70,6 +70,11 @@ findings, not as noise. Check the supported runtime, operating system and archit
 against what the project actually deploys, and note when a package has silently stopped
 supporting one of them.
 
+Review mutable references in repository-scoped configuration — MCP configs and similar
+files — statically with `references/mutable-references.md`: isolate each npm, Python or
+Docker selector, classify whether it can resolve to different code, and never execute
+the configured command or server to confirm the result.
+
 ### 4. Read the maintenance state
 
 Gather signals rather than vibes: last release date, cadence over the past year,
