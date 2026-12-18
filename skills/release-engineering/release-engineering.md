@@ -115,6 +115,8 @@ published source, confirm the reported version, check that registry metadata and
 point at this release, and confirm that the previous version is still installable. The
 record is what someone reconstructs the release from once memory has moved on.
 
+Use `references/release-checklist.md` for the pre/post release gate and `references/semver-decisions.md` for deriving the version from the change surface.
+
 ## Interaction with other skills
 
 - `ci-cd` — owns the pipeline that builds, tests and publishes; this skill owns release

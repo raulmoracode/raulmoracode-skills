@@ -114,6 +114,8 @@ trips them and ordinary variance does not.
 Store the harness, the workload description and the profile next to the change so the
 next investigation starts from evidence rather than rebuilding the setup.
 
+Use `references/measurement-protocol.md` for a repeatable before/after protocol and `references/profiling-tools.md` to pick tools by runtime and read their output.
+
 ## Interaction with other skills
 
 - `observability` — supplies production metrics and traces; this skill reads them but

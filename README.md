@@ -105,28 +105,28 @@ rest own one responsibility each.
 | `define-the-outcome` | 1.0.2 | Understanding and planning +1 ref | Turns an ambiguous request into a precise, testable outcome before implementation |
 | `contract-and-migration` | 1.0.4 | Engineering domains | Guides safe evolution of API, CLI, configuration, schema and persisted contracts |
 | `skill-evaluation` | 1.0.4 | Orchestration +2 ref | Evaluates catalog routing and composition with representative tasks and evidence |
-| `ci-cd` | 1.0.4 | Engineering domains | Designs, reviews and troubleshoots provider-agnostic CI/CD workflows |
+| `ci-cd` | 1.0.5 | Engineering domains +2 ref | Designs, reviews and troubleshoots provider-agnostic CI/CD workflows |
 | `git-tree` | 1.0.2 | Git and repository +1 ref | Inspects all local and remote branches and groups them into a tree by naming prefixes |
-| `low-level-engineering` | 1.0.2 | Engineering domains | Investigates how software executes through memory, CPU, ABI, compilers and runtimes |
-| `database-engineering` | 1.0.3 | Engineering domains +1 ref | Analyzes schemas, queries, migrations, indexes, transactions, locks and integrity |
+| `low-level-engineering` | 1.0.3 | Engineering domains +2 ref | Investigates how software executes through memory, CPU, ABI, compilers and runtimes |
+| `database-engineering` | 1.0.4 | Engineering domains +2 ref | Analyzes schemas, queries, migrations, indexes, transactions, locks and integrity |
 | `api-contracts` | 1.0.3 | Engineering domains +2 ref | Designs and verifies HTTP, event, schema, CLI and service contracts |
 | `backward-compatibility` | 1.0.1 | Engineering domains +2 ref | Compares current and proposed behavior across APIs, configuration, schemas and data formats |
-| `dependency-audit` | 1.0.1 | Engineering domains +1 ref | Reviews direct and transitive dependencies: versions, licenses, vulnerabilities, provenance |
-| `observability` | 1.0.1 | Engineering domains | Designs and uses structured logs, metrics, traces, correlation identifiers and alerts |
-| `configuration-management` | 1.0.2 | Engineering domains | Manages configuration sources, defaults, validation, precedence and secret references |
-| `release-engineering` | 1.0.5 | Engineering domains | Plans and executes versioned releases, artifacts, tags, publication and rollback |
-| `performance-engineering` | 1.0.3 | Engineering domains | Measures and improves performance with profiling, benchmarks and regression checks |
-| `frontend-engineering` | 1.1.0 | Engineering domains | Handles frontend state, rendering, events, forms, loading and error states and API integration |
-| `browser-engineering` | 1.1.0 | Engineering domains | Analyzes the DOM, event loop, rendering pipeline, workers, storage and permissions |
+| `dependency-audit` | 1.0.2 | Engineering domains +2 ref | Reviews direct and transitive dependencies: versions, licenses, vulnerabilities, provenance |
+| `observability` | 1.0.2 | Engineering domains +2 ref | Designs and uses structured logs, metrics, traces, correlation identifiers and alerts |
+| `configuration-management` | 1.0.3 | Engineering domains +1 ref | Manages configuration sources, defaults, validation, precedence and secret references |
+| `release-engineering` | 1.0.6 | Engineering domains +2 ref | Plans and executes versioned releases, artifacts, tags, publication and rollback |
+| `performance-engineering` | 1.0.4 | Engineering domains +2 ref | Measures and improves performance with profiling, benchmarks and regression checks |
+| `frontend-engineering` | 1.1.1 | Engineering domains +2 ref | Handles frontend state, rendering, events, forms, loading and error states and API integration |
+| `browser-engineering` | 1.1.1 | Engineering domains +1 ref | Analyzes the DOM, event loop, rendering pipeline, workers, storage and permissions |
 | `web-performance` | 1.0.2 | Engineering domains +1 ref | Measures and improves Core Web Vitals, bundles, caching and network waterfalls |
 | `accessibility-engineering` | 1.1.1 | Engineering domains +2 ref | Implements and verifies semantic HTML, keyboard navigation, focus, ARIA and screen-reader behavior |
-| `modern-web-guidance` | 1.0.0 | Engineering domains | Retrieves current web-platform patterns from the official guidance corpus instead of restating them |
-| `platform-engineer` | 1.0.1 | Personas | Focuses on CI/CD, environments, developer tooling and development infrastructure |
-| `project-manager` | 1.0.0 | Personas | Organizes objectives, scope, priorities, dependencies, risks and blockers |
-| `trace-the-call` | 1.0.0 | Utilities | Follows execution from an entry point through calls, events, transformations and side effects |
-| `check-the-boundary` | 1.0.0 | Utilities | Reviews contracts and failure behavior at module, process, service and database boundaries |
+| `modern-web-guidance` | 1.0.1 | Engineering domains +1 ref | Retrieves current web-platform patterns from the official guidance corpus instead of restating them |
+| `platform-engineer` | 1.0.2 | Personas +1 ref | Focuses on CI/CD, environments, developer tooling and development infrastructure |
+| `project-manager` | 1.0.1 | Personas +1 ref | Organizes objectives, scope, priorities, dependencies, risks and blockers |
+| `trace-the-call` | 1.0.1 | Utilities +1 ref | Follows execution from an entry point through calls, events, transformations and side effects |
+| `check-the-boundary` | 1.0.1 | Utilities +1 ref | Reviews contracts and failure behavior at module, process, service and database boundaries |
 | `inspect-the-artifact` | 1.0.1 | Utilities +1 ref | Inspects the contents, metadata and reproducibility of builds, packages, images and bundles |
-| `compare-environments` | 1.0.0 | Utilities | Compares local, CI, staging and production versions, configuration and permissions |
+| `compare-environments` | 1.0.1 | Utilities +1 ref | Compares local, CI, staging and production versions, configuration and permissions |
 | `raulmoracode-create` | 1.0.0 | Utilities +2 ref | Scaffolds a standalone React + Vite or Next.js project non-interactively with the raulmoracode-create CLI |
 
 `+N ref` marks a skill that ships `references/` lookup files next to its entry markdown.

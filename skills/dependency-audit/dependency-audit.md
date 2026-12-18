@@ -116,6 +116,8 @@ and a date to revisit. Removing beats replacing; adopting a maintained successor
 patching around a dead one. An accepted risk is legitimate only when it is written down
 with its expiry.
 
+Use `references/license-and-provenance.md` for license obligation lookup, provenance red flags and the per-dependency decision record.
+
 ## Interaction with other skills
 
 - `security-first` — owns threat modeling of the application's own surface; this skill

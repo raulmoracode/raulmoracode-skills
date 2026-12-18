@@ -111,6 +111,8 @@ contract location — and the side that should change. Order findings by what a
 user would experience if the seam fails, not by the order they were discovered.
 Keep unverified worries labeled as unverified.
 
+Use `references/seam-checklist.md` for the per-seam two-sided contract table, encoding/failure checks and findings record.
+
 ## Interaction with other skills
 
 - `api-contracts` — owns published API, event and schema shapes and their

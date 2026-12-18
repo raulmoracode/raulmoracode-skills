@@ -9,6 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Added lookup references for git-adjacent, domain and utility skills with no
+  inventory change; `catalog-version.json` stays at `2.0.0`. `observability`'s
+  dashboard-questions reference is adapted from ECC (MIT):
+  - `ci-cd` (`1.0.5`) adds `references/pipeline-checklist.md` and
+    `references/provider-mapping.md`.
+  - `observability` (`1.0.2`) adds `references/signal-selection.md` and
+    `references/dashboard-questions.md`.
+  - `configuration-management` (`1.0.3`) adds `references/config-contract.md`.
+  - `release-engineering` (`1.0.6`) adds `references/release-checklist.md` and
+    `references/semver-decisions.md`.
+  - `performance-engineering` (`1.0.4`) adds `references/measurement-protocol.md` and
+    `references/profiling-tools.md`.
+  - `frontend-engineering` (`1.1.1`) adds `references/ui-state-matrix.md` and
+    `references/fetch-lifecycle.md`.
+  - `browser-engineering` (`1.1.1`) adds `references/platform-cheatsheet.md`;
+    `modern-web-guidance` (`1.0.1`) adds `references/cli-commands.md`.
+  - `platform-engineer` (`1.0.2`) adds `references/delivery-path-checklist.md`;
+    `project-manager` (`1.0.1`) adds `references/status-and-risk-templates.md`.
+  - `low-level-engineering` (`1.0.3`) adds `references/tooling-map.md` and
+    `references/memory-and-abi-checklist.md`.
+  - `database-engineering` (`1.0.4`) adds `references/query-review.md`;
+    `dependency-audit` (`1.0.2`) adds `references/license-and-provenance.md`.
+  - `trace-the-call` (`1.0.1`) adds `references/trace-record.md`;
+    `check-the-boundary` (`1.0.1`) adds `references/seam-checklist.md`;
+    `compare-environments` (`1.0.1`) adds `references/environment-diff.md`.
 - Added lookup references for planning, behavior and testing skills with no inventory
   change; `catalog-version.json` stays at `2.0.0`:
   - `define-the-outcome` (`1.0.2`) adds `references/outcome-examples.md`;
