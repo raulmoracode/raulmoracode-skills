@@ -26,6 +26,11 @@
  *     references are valid; support chains and cycles are rejected
  *   - no long prose block is duplicated across skills, which catches the
  *     copy-paste drift that shared guidance is prone to
+ *   - every file under skills/<name>/ is listed in index.json files (no
+ *     orphan files that would never be published)
+ *   - README.md skill rows, versions, +N ref markers and skill count match
+ *     index.json
+ *   - CHANGELOG.md has a section for the current catalog-version.json
  *
  * Zero dependencies. Run with: node scripts/validate.mjs
  */
@@ -36,6 +41,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX_FILE = join(ROOT, "index.json");
 const CATALOG_VERSION_FILE = join(ROOT, "catalog-version.json");
+const README_FILE = join(ROOT, "README.md");
+const CHANGELOG_FILE = join(ROOT, "CHANGELOG.md");
 const SKILL_NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const ALLOWED_KEYS = ["name", "version", "files"];
 const MAX_DESCRIPTION_LENGTH = 1024;
@@ -183,6 +190,162 @@ function proseLines(body) {
   return out;
 }
 
+function listFilesRecursive(dir, prefix = "") {
+  const files = [];
+  if (!existsSync(dir) || !statSync(dir).isDirectory()) return files;
+  for (const item of readdirSync(dir, { withFileTypes: true })) {
+    const relative = prefix.length > 0 ? `${prefix}/${item.name}` : item.name;
+    const absolute = join(dir, item.name);
+    if (item.isDirectory()) {
+      files.push(...listFilesRecursive(absolute, relative));
+    } else {
+      files.push(relative);
+    }
+  }
+  return files;
+}
+
+function checkChangelog(version) {
+  section("CHANGELOG.md");
+  if (!existsSync(CHANGELOG_FILE)) {
+    fail("CHANGELOG.md exists at the repository root");
+    return;
+  }
+  let text = null;
+  try {
+    text = readFileSync(CHANGELOG_FILE, "utf8");
+  } catch (error) {
+    fail("CHANGELOG.md is readable", error.message);
+    return;
+  }
+  const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (new RegExp(`^## \\[${escaped}\\]`, "m").test(text)) {
+    ok(`CHANGELOG.md has a section for catalog version ${version}`);
+  } else {
+    fail(
+      `CHANGELOG.md has a section for catalog version ${version}`,
+      `expected a heading like "## [${version}] - YYYY-MM-DD"`,
+    );
+  }
+  if (/^## \[Unreleased\]/m.test(text)) {
+    ok("CHANGELOG.md has an [Unreleased] section");
+  } else {
+    fail("CHANGELOG.md has an [Unreleased] section");
+  }
+}
+
+function checkReadme(catalogSkills) {
+  section("README.md");
+  if (!existsSync(README_FILE)) {
+    fail("README.md exists at the repository root");
+    return;
+  }
+  let readme = null;
+  try {
+    readme = readFileSync(README_FILE, "utf8");
+  } catch (error) {
+    fail("README.md is readable", error.message);
+    return;
+  }
+  ok("README.md is readable");
+
+  const entries = new Map();
+  for (const entry of catalogSkills) {
+    if (isPlainObject(entry) && typeof entry.name === "string") {
+      entries.set(entry.name, entry);
+    }
+  }
+
+  const rows = new Map();
+  const duplicates = [];
+  const malformed = [];
+  for (const line of readme.split(/\r?\n/)) {
+    if (!line.startsWith("| `")) continue;
+    const match = line.match(/^\| `([^`]+)` \| ([^|]+) \| ([^|]+) \| (.*) \|$/);
+    if (match === null) {
+      malformed.push(line.slice(0, 80));
+      continue;
+    }
+    const [, name, version, category] = match;
+    if (rows.has(name)) {
+      duplicates.push(name);
+      continue;
+    }
+    rows.set(name, { version: version.trim(), category: category.trim() });
+  }
+
+  if (duplicates.length > 0 || malformed.length > 0) {
+    const details = [
+      duplicates.length > 0 ? `duplicate rows: ${[...new Set(duplicates)].join(", ")}` : null,
+      malformed.length > 0 ? `malformed rows: ${malformed.join(" | ")}` : null,
+    ]
+      .filter(Boolean)
+      .join("; ");
+    fail("README.md skill table rows are well-formed and unique", details);
+  } else {
+    ok("README.md skill table rows are well-formed and unique");
+  }
+
+  const missingRows = [...entries.keys()].filter((name) => !rows.has(name));
+  const extraRows = [...rows.keys()].filter((name) => !entries.has(name));
+  if (missingRows.length > 0 || extraRows.length > 0) {
+    const details = [
+      missingRows.length > 0 ? `missing: ${missingRows.join(", ")}` : null,
+      extraRows.length > 0 ? `extra: ${extraRows.join(", ")}` : null,
+    ]
+      .filter(Boolean)
+      .join("; ");
+    fail("README.md lists every catalog skill and no others", details);
+  } else {
+    ok("README.md lists every catalog skill and no others");
+  }
+
+  const versionMismatches = [];
+  const markerMismatches = [];
+  for (const [name, entry] of entries) {
+    const row = rows.get(name);
+    if (row === undefined) continue;
+    if (row.version !== entry.version) {
+      versionMismatches.push(`${name}: README ${row.version} != index.json ${entry.version}`);
+    }
+    const supportFiles = Array.isArray(entry.files) ? Math.max(0, entry.files.length - 1) : 0;
+    const marker = row.category.match(/\+(\d+) ref/);
+    const markerCount = marker === null ? 0 : Number(marker[1]);
+    if (supportFiles !== markerCount) {
+      markerMismatches.push(
+        `${name}: ${supportFiles} support file(s) listed, README marker ${marker === null ? "absent" : `+${marker[1]} ref`}`,
+      );
+    }
+  }
+
+  if (versionMismatches.length > 0) {
+    fail("README.md skill versions match index.json", versionMismatches.join("; "));
+  } else {
+    ok("README.md skill versions match index.json");
+  }
+
+  if (markerMismatches.length > 0) {
+    fail("README.md +N ref markers match listed support files", markerMismatches.join("; "));
+  } else {
+    ok("README.md +N ref markers match listed support files");
+  }
+
+  const countMatch = readme.match(/(\d+) skills, organized in/);
+  if (countMatch === null) {
+    fail(
+      "README.md states the skill count",
+      'expected text like "<N> skills, organized in nine categories."',
+    );
+  } else if (Number(countMatch[1]) !== entries.size) {
+    fail(
+      "README.md states the skill count",
+      `README says ${countMatch[1]}, index.json has ${entries.size}`,
+    );
+  } else {
+    ok(`README.md skill count matches index.json (${entries.size})`);
+  }
+}
+
 function checkFileList(entry) {
   const name = entry.name;
   const fileSeen = new Set();
@@ -230,6 +393,19 @@ function checkFileList(entry) {
     fail(`${name}: every listed file exists at skills/${name}/<file>`, missing.join(", "));
   } else {
     ok(`${name}: every listed file exists at skills/${name}/<file>`);
+  }
+
+  const skillDir = join(ROOT, "skills", name);
+  const unlisted = listFilesRecursive(skillDir)
+    .filter((file) => !fileSeen.has(file))
+    .sort();
+  if (unlisted.length > 0) {
+    fail(
+      `${name}: every file under skills/${name}/ is listed in index.json files`,
+      unlisted.map((file) => `skills/${name}/${file}`).join(", "),
+    );
+  } else {
+    ok(`${name}: every file under skills/${name}/ is listed in index.json files`);
   }
 
   if (entryFileName !== null) {
@@ -310,6 +486,7 @@ if (existsSync(INDEX_FILE)) {
       );
     } else {
       ok(`catalog version is ${catalogVersion.version}`);
+      checkChangelog(catalogVersion.version);
     }
   }
   if (raw !== null) {
@@ -620,6 +797,8 @@ if (skills !== null) {
   } else {
     ok("no long prose block is duplicated across skills");
   }
+
+  checkReadme(skills);
 }
 
 section("summary");

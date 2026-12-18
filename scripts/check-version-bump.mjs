@@ -8,6 +8,10 @@
  * OpenCode only re-downloads a skill when its version changes, so forgetting
  * the bump silently ships stale content to every consumer.
  *
+ * It also requires `catalog-version.json` to change when the skill inventory
+ * (names in `index.json`) differs from the base, so catalog contract changes
+ * are reflected in the published catalog version.
+ *
  * Environment, in priority order:
  *   BASE_SHA  an explicit commit to compare against. Set from github.event.before
  *             so the guard also covers a push straight to a protected branch,
@@ -94,6 +98,77 @@ if (baseRaw !== null) {
   }
 }
 
+let currentCatalogVersion = null;
+try {
+  currentCatalogVersion = JSON.parse(
+    readFileSync(join(ROOT, "catalog-version.json"), "utf8"),
+  ).version;
+} catch (error) {
+  console.error(`FAIL  cannot read/parse catalog-version.json: ${error.message}`);
+  process.exit(1);
+}
+if (typeof currentCatalogVersion !== "string" || currentCatalogVersion.length === 0) {
+  console.error("FAIL  catalog-version.json has no version string");
+  process.exit(1);
+}
+
+let baseCatalogVersion = null;
+let baseVersionRaw = null;
+try {
+  baseVersionRaw = git("show", `${BASE}:catalog-version.json`);
+} catch {
+  console.warn(
+    `warning: catalog-version.json not found at ${BASE}; skipping catalog-version check`,
+  );
+}
+if (baseVersionRaw !== null) {
+  let parsedBaseVersion;
+  try {
+    parsedBaseVersion = JSON.parse(baseVersionRaw);
+  } catch (error) {
+    console.error(
+      `FAIL  catalog-version.json at ${BASE} is not valid JSON: ${error.message}`,
+    );
+    process.exit(1);
+  }
+  if (
+    typeof parsedBaseVersion?.version !== "string" ||
+    parsedBaseVersion.version.length === 0
+  ) {
+    console.error(`FAIL  catalog-version.json at ${BASE} has no version string`);
+    process.exit(1);
+  }
+  baseCatalogVersion = parsedBaseVersion.version;
+}
+
+let failed = false;
+if (baseRaw !== null && baseCatalogVersion !== null) {
+  const currentNames = [...currentVersions.keys()].sort();
+  const baseNames = [...baseVersions.keys()].sort();
+  const inventoryChanged =
+    currentNames.length !== baseNames.length ||
+    currentNames.some((name, index) => name !== baseNames[index]);
+  if (inventoryChanged) {
+    if (baseCatalogVersion === currentCatalogVersion) {
+      console.error(
+        `FAIL  catalog skill inventory changed but catalog-version.json is still ${currentCatalogVersion}.`,
+      );
+      console.error(
+        `      Bump "version" in catalog-version.json (e.g. to ${suggestBump(currentCatalogVersion)}) when the skill inventory changes.`,
+      );
+      failed = true;
+    } else {
+      console.log(
+        `ok    catalog-version.json: version ${baseCatalogVersion} -> ${currentCatalogVersion} for inventory change`,
+      );
+    }
+  } else {
+    console.log(
+      `info  catalog skill inventory unchanged versus ${BASE}; catalog-version.json stays ${currentCatalogVersion}`,
+    );
+  }
+}
+
 const diffOutput = git("diff", "--name-only", `${BASE}...HEAD`, "--", "skills/");
 const changedSkills = new Set();
 for (const line of diffOutput.split("\n")) {
@@ -102,11 +177,14 @@ for (const line of diffOutput.split("\n")) {
 }
 
 if (changedSkills.size === 0) {
-  console.log(`No skill files changed versus ${BASE}; nothing to check.`);
+  console.log(`No skill files changed versus ${BASE}; nothing else to check.`);
+  if (failed) {
+    console.error("\nVersion-bump guard FAILED.");
+    process.exit(1);
+  }
   process.exit(0);
 }
 
-let failed = false;
 for (const name of [...changedSkills].sort()) {
   const baseVersion = baseVersions.get(name);
   const currentVersion = currentVersions.get(name);

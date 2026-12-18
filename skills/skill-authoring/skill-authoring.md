@@ -110,18 +110,24 @@ not read, and validation fails on it.
 
 - `index.json`: add or update `name`, `version` and the complete `files` array. `files`
   includes `<name>.md` and every reference, using safe relative paths with no `..`, `\`,
-  `?` or `#`.
+  `?` or `#`. Every file under `skills/<name>/` must be listed; validation rejects
+  unlisted orphan files.
 - Versions: a new skill starts at `1.0.0`; a content or reference change bumps the patch
   version; a change to routing or guidance bumps the minor. Renaming a skill creates the
   new name and version and updates every reference to the old one.
 - `catalog-version.json`: bump when the inventory, catalog contract or published layout
   changes (new, removed or renamed skill), not for content-only updates.
-- `README.md`: add or remove the table row with the same version, update the skill count
-  and any category or structure text the change invalidates.
+- `README.md`: add or remove the table row with the same version, update the skill count,
+  and keep `+N ref` markers equal to the number of listed support files. Validation
+  rejects README drift.
 - Routing: add the request shape to `raulmoracode-mode.md` and the full inventory and
   confusable pair to `skills/raulmoracode-mode/references/skill-selection.md`. Update
   the interaction sections of the siblings that must point at the new owner.
-- `CHANGELOG.md`: record the skill, its version and the wiring under `[Unreleased]`.
+- `CHANGELOG.md`: record the skill, its version and the wiring under `[Unreleased]`; a
+  catalog release adds a section for the current catalog version.
+- Release tag: inventory or catalog-version changes require the `v<catalog-version>` tag
+  to exist, match `catalog-version.json` and be an ancestor of `HEAD`; validation
+  requires the CHANGELOG section for the current catalog version.
 - Renames and retirements: search with `rg -w <old-name>` and replace every mention in
   `skills/`, `README.md` and scripts before deleting the old directory and index entry.
   Historical `CHANGELOG.md` entries stay as history.
@@ -132,9 +138,14 @@ Read `references/skill-template.md` when writing a new entry or reference. Run t
 catalog's checks and keep their real output for the report:
 
 - `node scripts/validate.mjs` — structure, frontmatter, composition, references, real
-  sibling names and duplicated prose; fix every failure.
-- `node scripts/check-version-bump.mjs` — confirms every changed skill was bumped
-  against the comparison base (`BASE_REF` or `BASE_SHA`).
+  sibling names, duplicated prose, orphan files, README sync and CHANGELOG version
+  section; fix every failure.
+- `node scripts/check-version-bump.mjs` — confirms every changed skill was bumped and
+  that inventory changes bump `catalog-version.json` against the comparison base
+  (`BASE_REF` or `BASE_SHA`).
+- `node scripts/check-release-tag.mjs` — confirms the `v<catalog-version>` tag exists,
+  matches `catalog-version.json` and is an ancestor of `HEAD`.
+- `node --test tests/*.test.mjs` — runs the catalog script test suite.
 - `node scripts/build-site.mjs` — rebuilds `_site/` and `catalogue.html`; confirm the
   listed skill count and names match `index.json` and the README.
 

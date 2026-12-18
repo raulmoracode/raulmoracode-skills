@@ -20,13 +20,20 @@ published by zero-dependency Node scripts.
   (`name`, `description`); optional `skills/<name>/references/*.md` files.
 - `.opencode/opencode.json` — project configuration that connects this checkout to the
   published catalog over HTTPS.
-- `scripts/validate.mjs` — validates the whole catalog.
+- `scripts/validate.mjs` — validates the whole catalog, including orphan-file,
+  README-sync and CHANGELOG-version checks.
 - `scripts/build-site.mjs` — builds `_site/` exactly as Pages serves it.
 - `scripts/build-catalogue.mjs` — generates `catalogue.html` during the site build.
-- `scripts/check-version-bump.mjs` — version-bump guard; compares against a base branch
+- `scripts/check-version-bump.mjs` — version-bump guard for changed skills and for
+  `catalog-version.json` on inventory changes; compares against a base branch
   (`BASE_REF`) or an explicit commit (`BASE_SHA`).
+- `scripts/check-release-tag.mjs` — verifies the `v<catalog-version>` release tag exists,
+  matches `catalog-version.json` and is an ancestor of `HEAD`.
+- `tests/catalog-scripts.test.mjs` — built-in Node tests for validation, guards and
+  site/catalogue generation.
 - `.github/workflows/{deploy,validate}.yml` — Pages deploy and CI checks. Both run the
-  version-bump guard.
+  validation, script tests, version-bump guard and release-tag check; Actions are pinned
+  to full commit SHAs.
 
 ## Connecting to the catalog
 
@@ -46,16 +53,19 @@ To test an unpublished build, point the same entry at the local `_site/` directo
 
 ## Catalog invariants
 
-Properties of the published artifact. `scripts/validate.mjs` enforces all of them.
+Properties of the published artifact. `scripts/validate.mjs` and the guard scripts
+enforce all of them.
 
 1. **Version bump.** Any change to a file under `skills/<name>/` requires bumping that
    skill's `version` in `index.json`. OpenCode only re-downloads a skill when its version
    changes; without a bump, consumers keep serving the cached copy.
 2. **`index.json` in sync.** Every file on disk that belongs to a skill must be listed in
-   `files`, and the list must include `<name>.md` (the entry markdown). No keys beyond
-   `name` / `version` / `files` — OpenCode v2 expects exactly that shape.
+   `files` (an unlisted file is an orphan and fails validation), and the list must include
+   `<name>.md` (the entry markdown). No keys beyond `name` / `version` / `files` —
+   OpenCode v2 expects exactly that shape.
 3. **Zero dependencies.** `scripts/*.mjs` use only Node built-ins and run on Node 24 with
    `node scripts/<file>.mjs`. There is no `package.json`, no npm package and no build step.
+   Script tests use the built-in Node test runner (`node --test tests/*.test.mjs`).
 4. **Safe relative paths only** in `files`: no absolute paths, no `..`, no backslashes, no
    `?` or `#`. The same paths are copied verbatim into `_site/` and fetched by OpenCode.
 5. **Frontmatter.** Each entry markdown carries `name` (equal to the skill name) and a
@@ -69,6 +79,15 @@ Properties of the published artifact. `scripts/validate.mjs` enforces all of the
 7. **No duplicated instructions.** A shared rule belongs to one owning skill; the others
    point at it. `scripts/validate.mjs` fails on a long prose line or bullet repeated across
    skills, which is how shared guidance drifts.
+8. **README in sync.** `README.md` lists every catalog skill with its current `version`,
+   its `+N ref` marker matches the listed support files, and its skill count matches
+   `index.json`. `scripts/validate.mjs` fails on drift.
+9. **Catalog version and release tag.** A catalog inventory change (skill names added,
+   removed or renamed in `index.json`) requires bumping `catalog-version.json`;
+   `scripts/check-version-bump.mjs` fails otherwise. `CHANGELOG.md` must contain a
+   section for the current catalog version (`scripts/validate.mjs`), and the release
+   commit must have tag `v<catalog-version>` pointing to that version
+   (`scripts/check-release-tag.mjs`).
 
 ## Published artifact
 

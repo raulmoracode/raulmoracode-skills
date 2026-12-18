@@ -16,6 +16,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Extended `scripts/validate.mjs` to reject orphan files under `skills/` that are not listed in `index.json`, validate `README.md` skill rows, versions, `+N ref` markers and skill count, and require a `CHANGELOG.md` section for the current catalog version.
+- Extended `scripts/check-version-bump.mjs` to require a `catalog-version.json` bump when the skill inventory in `index.json` changes.
+- Hardened CI and tooling: pinned GitHub Actions to full commit SHAs, added the script test run and release-tag check to both workflows, added `.dockerignore`, and added `scripts/check-release-tag.mjs` verifying that tag `v<catalog-version>` exists, matches `catalog-version.json` and is an ancestor of `HEAD`.
+- Updated `README.md` and `AGENTS.md` to document the README, changelog, catalog-version and release-tag invariants; `skill-authoring` (`1.0.1`) documents the new checks and release tag policy in its entry and `references/skill-template.md`.
+
+### Added
+
+- Added `tests/catalog-scripts.test.mjs` (Node built-in test runner) covering validation failures for orphan files, README drift and missing changelog sections; version-bump and catalog-version inventory rules; release tag checks; and site/catalogue generation with HTML escaping.
+- Added release tag `v2.0.0` and the `[2.0.0]` changelog release section for the published catalog version.
+
+## [2.0.0] - 2026-12-18
+
+### Changed
+
 - Added lookup references for git-adjacent, domain and utility skills with no
   inventory change; `catalog-version.json` stays at `2.0.0`. `observability`'s
   dashboard-questions reference is adapted from ECC (MIT):
@@ -597,5 +611,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions workflows: Pages deployment on `main` and PR validation with
   a mandatory version-bump guard.
 
-[Unreleased]: https://github.com/raulmoracode/raulmoracode-skills/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/raulmoracode/raulmoracode-skills/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/raulmoracode/raulmoracode-skills/releases/tag/v2.0.0
 [1.0.0]: https://github.com/raulmoracode/raulmoracode-skills/releases/tag/v1.0.0
