@@ -112,8 +112,11 @@
     },
     {
       "name": "subagent-task-as-crazy",
-      "version": "1.0.2",
-      "files": ["subagent-task-as-crazy.md"]
+      "version": "1.0.3",
+      "files": [
+        "subagent-task-as-crazy.md",
+        "references/delegation-prompt-template.md"
+      ]
     },
     {
       "name": "dont-ask-shit",
@@ -147,7 +150,7 @@
     },
     {
       "name": "security-first",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "files": ["security-first.md", "references/threat-checklist.md"]
     },
     {
@@ -162,7 +165,7 @@
     },
     {
       "name": "dad-always-say-the-same",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": [
         "dad-always-say-the-same.md",
         "references/test-quality.md"
@@ -170,7 +173,7 @@
     },
     {
       "name": "test-before-finishing",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["test-before-finishing.md"]
     },
     {
@@ -207,8 +210,12 @@
     },
     {
       "name": "git-workflow",
-      "version": "1.1.1",
-      "files": ["git-workflow.md", "references/labels.md"]
+      "version": "1.1.2",
+      "files": [
+        "git-workflow.md",
+        "references/labels.md",
+        "references/commit-messages.md"
+      ]
     },
     {
       "name": "git-safe",
@@ -232,8 +239,12 @@
     },
     {
       "name": "git-issues",
-      "version": "1.0.7",
-      "files": ["git-issues.md", "references/issue-templates.md"]
+      "version": "1.0.8",
+      "files": [
+        "git-issues.md",
+        "references/issue-templates.md",
+        "references/triage-report.md"
+      ]
     },
     {
       "name": "repo-setup",
@@ -242,8 +253,12 @@
     },
     {
       "name": "skill-evaluation",
-      "version": "1.0.3",
-      "files": ["skill-evaluation.md", "references/task-script.md"]
+      "version": "1.0.4",
+      "files": [
+        "skill-evaluation.md",
+        "references/task-script.md",
+        "references/scoring-rubric.md"
+      ]
     },
     {
       "name": "ci-cd",
@@ -262,8 +277,8 @@
     },
     {
       "name": "database-engineering",
-      "version": "1.0.2",
-      "files": ["database-engineering.md"]
+      "version": "1.0.3",
+      "files": ["database-engineering.md", "references/migrations.md"]
     },
     {
       "name": "api-contracts",
@@ -277,8 +292,8 @@
     },
     {
       "name": "dependency-audit",
-      "version": "1.0.0",
-      "files": ["dependency-audit.md"]
+      "version": "1.0.1",
+      "files": ["dependency-audit.md", "references/mutable-references.md"]
     },
     {
       "name": "observability",

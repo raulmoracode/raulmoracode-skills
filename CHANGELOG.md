@@ -32,6 +32,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `raulmoracode-mode`. `catalog-version.json` moves to `2.0.0` for the breaking identity
   change.
 
+### Changed
+
+- Adopted selected ECC practices (Adapted from ECC, MIT) in existing skills with no
+  inventory change; `catalog-version.json` stays at `2.0.0`:
+  - `database-engineering` (`1.0.3`) adds `references/migrations.md` with the migration
+    safety checklist, forward-only immutable migrations, expand-contract rename steps,
+    concurrent index and `lock_timeout` SQL, batched backfills and rollback rules.
+  - `dependency-audit` (`1.0.1`) adds `references/mutable-references.md`: static
+    npm/Python/Docker selector classification for repository-scoped configs, never
+    executing the configured command.
+  - `git-workflow` (`1.1.2`) adds `references/commit-messages.md` for measuring the
+    repository's commit convention, splitting concerns, body guidance and breaking
+    change markers.
+  - `git-issues` (`1.0.8`) adds `references/triage-report.md` with untrusted-content
+    rules routed to `security-first`, repository verification, duplicate/prior-fix
+    checks, completeness/severity rubrics and report/reply templates.
+  - `security-first` (`1.0.7`) extends `references/threat-checklist.md` with
+    untrusted-content handling and session, upload and payment failure modes.
+  - `subagent-task-as-crazy` (`1.0.3`) inlines the parallel/sequential/gated lane
+    matrix, write-surface isolation and verification table, with
+    `references/delegation-prompt-template.md`.
+  - `test-before-finishing` (`1.0.3`) inline rules for the project's pinned toolchain
+    (no floating fallback), stopping when tests target shared or production resources,
+    and secret scans reporting `file:line` without the matching text.
+  - `dad-always-say-the-same` (`1.0.3`) inlines the RED→GREEN→refactor cycle and the
+    task→test→evidence mapping, without fixed coverage percentages or checkpoints.
+  - `skill-evaluation` (`1.0.4`) adds the compliance dimension and
+    `references/scoring-rubric.md`; `references/task-script.md` gains compliance
+    scenarios.
+  - Also credits earlier ECC-derived work in this release, including the ADR template
+    added to `architecture-decision-records` (`1.0.0`).
+
 ### Added
 
 - Added `architecture-decision-records` (`1.0.0`) as the owner of lightweight ADRs:

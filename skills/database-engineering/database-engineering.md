@@ -82,7 +82,10 @@ Name the lock each statement takes and what queues behind it. Prefer metadata-on
 changes: a nullable column, a default that needs no rewrite, a concurrent index build.
 Split validation from the structural change, and make long operations resumable with
 batch sizes, pauses and stop conditions. Set a lock timeout so a blocked change fails
-fast instead of freezing traffic behind it, and schedule it outside the hot window.
+fast instead of freezing traffic behind it, and schedule it outside the hot window. Read
+`references/migrations.md` for the migration safety checklist, expand-contract rename
+sequence, concurrent index and `lock_timeout` patterns, batched backfill recipe and
+forward-only immutable-migration rules.
 
 ### 5. Control transactions and contention
 

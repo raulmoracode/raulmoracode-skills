@@ -1,6 +1,6 @@
 ---
 name: skill-evaluation
-description: "Evaluates whether the catalog routes work to the right skills and composes them economically. Use when adding, revising or diagnosing skills, when routing feels arbitrary, or when evidence is needed about token and tool cost, outcome quality, regressions and catalog gaps. It designs representative tasks, records observed routes and results, and turns evidence into bounded catalog refinements without pretending to enforce runtime behavior."
+description: "Evaluates whether the catalog routes work to the right skills, composes them economically and follows each selected skill's required steps. Use when adding, revising or diagnosing skills, when routing feels arbitrary, or when evidence is needed about token and tool cost, outcome quality, compliance, regressions and catalog gaps. It designs representative tasks, records observed routes and results, and turns evidence into bounded catalog refinements without pretending to enforce runtime behavior."
 ---
 
 ## Composition
@@ -69,8 +69,10 @@ Include enough variation to expose neighboring boundaries:
 5. **Regression tasks** — previously representative requests whose route must remain
    stable unless the change intentionally moves it.
 
-A starter script of ten tasks — canonical, boundary, negative, risk and regression — is
-in `references/task-script.md`, meant to be adapted to the repository under evaluation.
+A starter script of ten routing tasks — canonical, boundary, negative, risk and
+regression — plus compliance scenarios is in `references/task-script.md`, meant to be
+adapted to the repository under evaluation. Read `references/scoring-rubric.md` when
+scoring route correctness, outcome quality, cost and compliance.
 
 For every task, record the expected primary skill, expected support skills and forbidden
 skills before observing the route. Expectations are hypotheses, not labels to edit after
@@ -88,6 +90,7 @@ For each task, capture the smallest evidence set that makes comparison possible:
 | Cost | Input/output tokens, tool calls and relevant elapsed time |
 | Outcome | Whether the task reached its requested result |
 | Quality | Correctness, completeness, unnecessary work and user-visible defects |
+| Compliance | Required steps observed, skipped or contradicted by the selected skill |
 | Regression | Any change from the baseline route or result |
 | Evidence | Links, logs, diffs, command output or other reproducible artifacts |
 
@@ -112,6 +115,24 @@ Classify each task with explicit outcomes:
 A support skill earns its place only when the task's risk or missing capability explains
 the improvement. A skill that is merely related is not evidence for composition. A
 forbidden skill is a boundary probe, not a recommendation to add more routing rules.
+
+## Judge compliance with the selected skill
+
+Routing is only half the evaluation. For each task, compare the observed run with the
+mandatory steps of the selected skill and any declared supports: list each required
+step and mark it `observed`, `skipped` or `contradicted`, with the tool call, file read
+or artifact that proves it.
+
+- A correct-looking result produced by skipping a required verification, boundary
+  check or authorization step is a compliance failure, not a success.
+- A compliant run that still produces a weak result is an outcome-quality failure;
+  record the two separately rather than blending them.
+- Report compliance as observed mandatory steps over required steps, and name every
+  skipped or contradicted step.
+- Never present compliance evidence as proof that the runtime enforces the skill; it
+  describes what happened in this run only.
+
+Use `references/scoring-rubric.md` for the scoring bands and recording template.
 
 ## Refine from evidence
 
@@ -150,11 +171,15 @@ encoding a speculative rule.
 - Turning one bad run into a catalog rule; refinements need a repeated, evidenced problem.
 - Writing a rule that only pretends to constrain which skills a runtime loads.
 - Keeping a costlier change that showed no measurable quality gain.
+- Reporting a good result without checking whether the selected skill's required steps
+  were followed.
+- Averaging compliance into one score that hides a skipped verification or boundary.
 
 ## Definition of done
 
 The evaluation question is explicit; representative canonical, boundary, negative and
 regression tasks were run; expected and observed routes are recorded; token and tool
-costs are measured or marked unavailable; outcome quality and regressions are evidenced;
-and any catalog refinement is the smallest change supported by the results. The report
-distinguishes observation from recommendation and does not claim runtime enforcement.
+costs are measured or marked unavailable; outcome quality, regressions and compliance
+with the selected skill's required steps are evidenced separately; and any catalog
+refinement is the smallest change supported by the results. The report distinguishes
+observation from recommendation and does not claim runtime enforcement.

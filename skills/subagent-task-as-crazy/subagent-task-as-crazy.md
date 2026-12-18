@@ -65,7 +65,9 @@ into one part or run them in order.
 ### 3. Write the delegation prompt
 
 A vague prompt produces a result you must redo, which costs more than doing the work.
-See the prompt anatomy below.
+See the prompt anatomy below and the fill-in form in
+`references/delegation-prompt-template.md`, which also holds a lane matrix example and
+the verification record template.
 
 ### 4. Launch them together
 
@@ -91,6 +93,40 @@ State which parts were delegated, which you did yourself, and what came back.
 - **The bar for done**: what makes this part finished and correct.
 - **The escape hatch**: when blocked, report the blocker instead of guessing or
   expanding scope.
+
+## Lane matrix and verification
+
+Before fanning out, write a compact lane matrix. Each lane gets one mode, one write
+surface and one verification:
+
+| Lane | Mode | Write surface | Risk | Verification |
+| --- | --- | --- | --- | --- |
+| Repo scan | parallel | none (read-only) | low | `rg` and `git status` output |
+| Backend patch | parallel | `src/api/` | medium | unit tests for `src/api` |
+| Frontend patch | parallel | `app/components/` | medium | component tests |
+| Integration check | gated | none | medium | checks run after both patches land |
+
+- **Parallel** lanes run together only when their write surfaces are disjoint and
+  neither needs the other's result.
+- **Sequential** lanes run in order; a lane that writes a file another lane reads is
+  sequential, not parallel.
+- **Gated** lanes wait for the evidence of the named lanes before starting.
+- **Write-surface isolation:** one writer per file, directory, worktree, branch or
+  service. If two lanes share a write surface, merge them or order them.
+- Never run destructive commands, migrations, writes to one table or production
+  changes in parallel without an explicit gate.
+
+End with a verification table, not a vague speed claim:
+
+| Lane | Executed | Outcome | Evidence | Integrated |
+| --- | --- | --- | --- | --- |
+| Repo scan | yes | completed | command and summary | yes |
+| Backend patch | yes | completed | test command and result | yes |
+| Frontend patch | yes | blocked | failing test names | no |
+
+Record what was run, what was blocked and why. A lane counts as completed only after
+its result was read and verified; an uncertain outcome is reconciled before any retry.
+See `references/delegation-prompt-template.md` for both templates in fill-in form.
 
 ## The delegation decision test
 
