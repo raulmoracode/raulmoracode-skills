@@ -120,6 +120,7 @@ not cost an extra read.
 | "Show me the catalogue" / "what skills are there?" | `raulmoracode-catalogue` |
 | "Does this route work?" / evaluating a skill, its boundaries or its cost | `skill-evaluation` |
 | "Create, edit, rename or retire a catalog skill" / authoring a skill for this catalog | `skill-authoring` |
+| "Record this decision" / "write an ADR" / reading recorded architecture decisions | `architecture-decision-records` |
 | "What is the current way to do X on the web?" / platform pattern, native API, Baseline | `modern-web-guidance` |
 | "Scaffold this repository" / missing README, AGENTS.md, SECURITY, CONTRIBUTING | `repo-setup` |
 | "Create a project with raulmoracode-create" / scaffold a React + Vite or Next.js project | `raulmoracode-create` |
@@ -215,6 +216,8 @@ owners of each concern are:
   rather than restated in the skill that asks for them.
 - `skill-authoring` — owns creating, editing, renaming and retiring skills in this
   catalog: the OpenCode contract, entry shape, references, wiring and verification.
+- `architecture-decision-records` — records durable architecture decisions as ADRs and
+  reads them for rationale; evaluating a design stays with `software-architect`.
 
 Standing rules that apply to orchestrated work without loading another skill:
 

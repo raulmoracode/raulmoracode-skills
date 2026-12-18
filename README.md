@@ -55,12 +55,12 @@ OpenCode then:
 
 ## Skills
 
-71 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
+72 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
 rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.3.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
+| `raulmoracode-mode` | 1.4.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.0 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.0.2 | Understanding and planning | Investigates the environment before any change is made |
@@ -72,8 +72,9 @@ rest own one responsibility each.
 | `blast-radius` | 1.0.2 | Understanding and planning +1 ref | Evaluates the forward-looking impact of a proposed change before and during it |
 | `project-structure` | 1.0.1 | Understanding and planning +2 ref | Reads the project it is in and produces an annotated directory tree |
 | `how` | 1.0.3 | Understanding and planning | Explains how a system, component or process works |
-| `why` | 1.0.2 | Understanding and planning | Investigates why a decision, implementation or behavior exists |
-| `software-architect` | 1.0.2 | Personas +1 ref | Evaluates system design and architectural decisions before they are built |
+| `why` | 1.0.3 | Understanding and planning | Investigates why a decision, implementation or behavior exists |
+| `architecture-decision-records` | 1.0.0 | Understanding and planning +1 ref | Records and reads numbered architecture decision records with context, alternatives and consequences |
+| `software-architect` | 1.0.3 | Personas +1 ref | Evaluates system design and architectural decisions before they are built |
 | `software-engineer` | 1.0.4 | Personas | Practical working posture for day-to-day engineering |
 | `dont-dance-for-me` | 1.0.2 | Behavior and efficiency | Agrees with nobody by default |
 | `dont-f-my-tokens` | 1.0.2 | Behavior and efficiency | Spends tokens, time and tool calls deliberately while working |

@@ -86,6 +86,8 @@ These get confused most often. When two apply, load both — they do different w
 | `platform-engineer` / `ci-cd` | Platform posture over time. The delivery path being changed right now. |
 | `raulmoracode-mode` / `skill-evaluation` | Route the current task. Evaluate whether past routes worked, from observed runs. |
 | `skill-authoring` / `skill-evaluation` | Author the skill and its wiring. Evaluate whether the route, description and cost work from observed runs. |
+| `why` / `architecture-decision-records` | Reconstruct rationale from code and history. Record a durable decision as an ADR, or read the recorded one. |
+| `software-architect` / `architecture-decision-records` | Evaluate and recommend a design. Write down the decision, alternatives and consequences. |
 | `research-first` / `read-the-f-docs` | Research compares and concludes. Docs lookup returns an authoritative fact for a version. |
 | `blast-radius` / `review-your-work` | Impact looks forward before and during. Review looks back at the finished diff. |
 | `review-your-work` / `break-the-edge` | Review finds defects in the change. Edge hunting attacks the change's assumptions. |
@@ -138,6 +140,8 @@ These get confused most often. When two apply, load both — they do different w
   output is the deliverable.
 - **how** — explain mechanism, components and flows.
 - **why** — explain rationale and history; separate documented from inferred.
+- **architecture-decision-records** — record durable architecture decisions as numbered
+  ADRs, read them for rationale, and maintain the `docs/adr/README.md` index.
 
 ### Personas
 

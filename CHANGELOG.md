@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `architecture-decision-records` (`1.0.0`) as the owner of lightweight ADRs:
+  numbered `docs/adr/NNNN-*.md` records with date, status, context, decision,
+  alternatives, consequences and risks, plus the `docs/adr/README.md` index. It drafts
+  before writing, requires explicit consent before creating files, and reads existing
+  ADRs to answer rationale questions. Ships `references/adr-template.md` with the
+  template, index format, lifecycle and a worked example.
+  - `why` (`1.0.3`) reads ADRs for rationale through it and hands durable decisions to it
+    for recording; `software-architect` (`1.0.3`) hands the chosen durable design to it
+    for an ADR after evaluation.
+  - `raulmoracode-mode` (`1.4.0`) routes ADR recording and lookup to it and lists it in
+    the interaction section; `references/skill-selection.md` adds its inventory entry and
+    the `why` / `architecture-decision-records` and `software-architect` /
+    `architecture-decision-records` pairs; `README.md` lists it.
+  - `catalog-version.json` moves to `1.5.0` for the inventory change.
 - Added `skill-authoring` (`1.0.0`) as the owner of creating, editing, renaming and
   retiring catalog skills: the OpenCode v2 contract, frontmatter and description rules,
   Composition metadata, canonical sections, reference placement, wiring across

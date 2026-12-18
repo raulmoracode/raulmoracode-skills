@@ -69,8 +69,10 @@ specific code, and the specific alternative you are contrasting it with.
 
 Search the repository for a decision record or discussion: `docs/adr`, `docs/decisions`,
 `RFC`, design docs, the changelog, issue templates referenced in comments, PR numbers
-in comments. A PR or issue reference is a pointer, not the content — reading the
-discussion itself requires the user or a network fetch you are allowed to make.
+in comments. When ADRs exist, read them with `architecture-decision-records` and cite
+the record's context, decision and status. A PR or issue reference is a pointer, not
+the content — reading the discussion itself requires the user or a network fetch you
+are allowed to make.
 
 ### 4. Use history when it is available
 
@@ -147,6 +149,9 @@ State these when they apply instead of working around them silently:
 - `blast-radius` — what changing this decision would break downstream.
 - `project-structure` — maps what exists. A surprising name or directory in that map is
   usually the `why` question worth asking.
+- `architecture-decision-records` — reads recorded ADRs for rationale and writes a new
+  ADR only on explicit request; when the answer matters longer than a conversation, hand
+  the decision to it for recording.
 - `verify-before-claiming` — the evidence standard a "why" answer must meet before you
   assert it.
 
