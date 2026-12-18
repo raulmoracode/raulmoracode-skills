@@ -114,6 +114,8 @@ that ships one engine. When it does, that policy decides, and the change cites i
 a declared policy, the Baseline default stands and a fallback cannot be dropped because
 the development browser supports the feature.
 
+Use `references/platform-cheatsheet.md` for event-loop ordering, rendering pipeline, observers, storage, workers and permissions quick reference.
+
 ## Interaction with other skills
 
 - `understand-before-acting` — establishes the code, versions and environment context the runtime question is asked against.

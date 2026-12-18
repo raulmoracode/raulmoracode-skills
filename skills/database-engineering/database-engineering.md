@@ -111,6 +111,8 @@ loudly, check that constraint validation covers existing rows, and exercise the
 recovery path — restore, reverse migration or re-derivation — before it is needed.
 Record what ran, on what data, and what remains unchecked.
 
+Use `references/query-review.md` for the evidence capture, plan-reading checks and rewrite priorities when reviewing a query.
+
 ## Interaction with other skills
 
 - `contract-and-migration` — owns compatibility promises and staged evolution across

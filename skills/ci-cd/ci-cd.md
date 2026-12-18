@@ -187,6 +187,8 @@ For a delivery incident, preserve the timeline: trigger, revision, jobs, artifac
 identity, environment, approval, deployment result and verification evidence. A green
 job is not evidence that a later deployment or post-deploy check succeeded.
 
+Use `references/pipeline-checklist.md` when designing or reviewing a pipeline and `references/provider-mapping.md` when translating concepts across CI providers.
+
 ## Interaction with other skills
 
 - `understand-before-acting` — gathers repository and delivery context before editing a

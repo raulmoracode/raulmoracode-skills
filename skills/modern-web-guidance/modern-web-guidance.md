@@ -110,6 +110,8 @@ npx -y modern-web-guidance@1.0.4 retrieve "<guide-id>" --telemetry=false
   guide that was not retrieved, and never present retrieved text as if it had been
   applied.
 
+Exact pinned CLI commands, requirements and troubleshooting are in `references/cli-commands.md`.
+
 ## Interaction with other skills
 
 - `frontend-engineering` — owns state, rendering, events and forms; this skill supplies

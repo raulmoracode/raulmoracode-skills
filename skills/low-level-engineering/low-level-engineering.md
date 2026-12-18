@@ -117,6 +117,8 @@ it — toolchain and flags, runtime, libc, kernel, driver, CPU or GPU model — 
 alternatives already eliminated. Anything past that evidence is a hypothesis, written
 with the probe that would confirm it.
 
+Use `references/tooling-map.md` to pick tools by layer and `references/memory-and-abi-checklist.md` when checking layout, ownership and calling conventions.
+
 ## Interaction with other skills
 
 - `debug-properly` — owns the diagnosis and fix loop for a defect; this skill supplies

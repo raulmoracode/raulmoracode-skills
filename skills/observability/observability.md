@@ -117,6 +117,8 @@ week by its correlation identifier and establish request, version and path — u
 nothing but emitted signals. Close every gap that exercise reveals; coverage claimed
 without that run is a guess.
 
+Use `references/signal-selection.md` to choose logs, metrics, traces and SLIs for a question, and `references/dashboard-questions.md` when building or reviewing an operator dashboard.
+
 ## Interaction with other skills
 
 - `debug-properly` — owns the hypothesis loop; this skill supplies the evidence that

@@ -289,8 +289,8 @@
     },
     {
       "name": "ci-cd",
-      "version": "1.0.4",
-      "files": ["ci-cd.md"]
+      "version": "1.0.5",
+      "files": ["ci-cd.md", "references/pipeline-checklist.md", "references/provider-mapping.md"]
     },
     {
       "name": "git-tree",
@@ -299,13 +299,13 @@
     },
     {
       "name": "low-level-engineering",
-      "version": "1.0.2",
-      "files": ["low-level-engineering.md"]
+      "version": "1.0.3",
+      "files": ["low-level-engineering.md", "references/tooling-map.md", "references/memory-and-abi-checklist.md"]
     },
     {
       "name": "database-engineering",
-      "version": "1.0.3",
-      "files": ["database-engineering.md", "references/migrations.md"]
+      "version": "1.0.4",
+      "files": ["database-engineering.md", "references/migrations.md", "references/query-review.md"]
     },
     {
       "name": "api-contracts",
@@ -327,38 +327,38 @@
     },
     {
       "name": "dependency-audit",
-      "version": "1.0.1",
-      "files": ["dependency-audit.md", "references/mutable-references.md"]
+      "version": "1.0.2",
+      "files": ["dependency-audit.md", "references/mutable-references.md", "references/license-and-provenance.md"]
     },
     {
       "name": "observability",
-      "version": "1.0.1",
-      "files": ["observability.md"]
+      "version": "1.0.2",
+      "files": ["observability.md", "references/signal-selection.md", "references/dashboard-questions.md"]
     },
     {
       "name": "configuration-management",
-      "version": "1.0.2",
-      "files": ["configuration-management.md"]
+      "version": "1.0.3",
+      "files": ["configuration-management.md", "references/config-contract.md"]
     },
     {
       "name": "release-engineering",
-      "version": "1.0.5",
-      "files": ["release-engineering.md"]
+      "version": "1.0.6",
+      "files": ["release-engineering.md", "references/release-checklist.md", "references/semver-decisions.md"]
     },
     {
       "name": "performance-engineering",
-      "version": "1.0.3",
-      "files": ["performance-engineering.md"]
+      "version": "1.0.4",
+      "files": ["performance-engineering.md", "references/measurement-protocol.md", "references/profiling-tools.md"]
     },
     {
       "name": "frontend-engineering",
-      "version": "1.1.0",
-      "files": ["frontend-engineering.md"]
+      "version": "1.1.1",
+      "files": ["frontend-engineering.md", "references/ui-state-matrix.md", "references/fetch-lifecycle.md"]
     },
     {
       "name": "browser-engineering",
-      "version": "1.1.0",
-      "files": ["browser-engineering.md"]
+      "version": "1.1.1",
+      "files": ["browser-engineering.md", "references/platform-cheatsheet.md"]
     },
     {
       "name": "web-performance",
@@ -376,28 +376,28 @@
     },
     {
       "name": "modern-web-guidance",
-      "version": "1.0.0",
-      "files": ["modern-web-guidance.md"]
+      "version": "1.0.1",
+      "files": ["modern-web-guidance.md", "references/cli-commands.md"]
     },
     {
       "name": "platform-engineer",
-      "version": "1.0.1",
-      "files": ["platform-engineer.md"]
+      "version": "1.0.2",
+      "files": ["platform-engineer.md", "references/delivery-path-checklist.md"]
     },
     {
       "name": "project-manager",
-      "version": "1.0.0",
-      "files": ["project-manager.md"]
+      "version": "1.0.1",
+      "files": ["project-manager.md", "references/status-and-risk-templates.md"]
     },
     {
       "name": "trace-the-call",
-      "version": "1.0.0",
-      "files": ["trace-the-call.md"]
+      "version": "1.0.1",
+      "files": ["trace-the-call.md", "references/trace-record.md"]
     },
     {
       "name": "check-the-boundary",
-      "version": "1.0.0",
-      "files": ["check-the-boundary.md"]
+      "version": "1.0.1",
+      "files": ["check-the-boundary.md", "references/seam-checklist.md"]
     },
     {
       "name": "inspect-the-artifact",
@@ -406,8 +406,8 @@
     },
     {
       "name": "compare-environments",
-      "version": "1.0.0",
-      "files": ["compare-environments.md"]
+      "version": "1.0.1",
+      "files": ["compare-environments.md", "references/environment-diff.md"]
     },
     {
       "name": "raulmoracode-create",

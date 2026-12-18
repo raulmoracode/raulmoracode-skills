@@ -100,6 +100,8 @@ test count as product metrics. Instrument them where the platform already report
 choose thresholds someone will act on, and fix the slowest or least reliable step
 first rather than the one complained about most recently.
 
+Use `references/delivery-path-checklist.md` to audit the clean-checkout-to-production path and onboarding friction.
+
 ## Interaction with other skills
 
 - `ci-cd` — owns workflow design, job boundaries, artifacts, promotion and rollback.

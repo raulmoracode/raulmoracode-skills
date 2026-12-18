@@ -109,6 +109,8 @@ marking which side matches the failing behavior, and list what remains
 unchecked. Hand the reduced reproduction to `debug-properly` when application
 code is still the suspect.
 
+Use `references/environment-diff.md` for the capture commands, dimension diff table and reduction record template.
+
 ## Interaction with other skills
 
 - `configuration-management` — owns how values are declared, defaulted and

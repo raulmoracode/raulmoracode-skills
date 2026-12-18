@@ -116,6 +116,8 @@ the session, the register leaves with the closing report — done, blocked, park
 next — so the following session inherits facts, not archaeology. External records
 are not created here; an item becomes an issue or a comment only when asked.
 
+Use `references/status-and-risk-templates.md` for the register, scope ledger, status report and risk/dependency records.
+
 ## Interaction with other skills
 
 - `define-the-outcome` — owns the observable definition of success; the register

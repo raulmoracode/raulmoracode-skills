@@ -107,6 +107,8 @@ malformed input rejected, and missing required values failing. Then compare what
 CI and production resolve — drift between two environments with identical artifacts is
 the symptom this skill exists to eliminate.
 
+Use `references/config-contract.md` as the per-key contract template, precedence matrix and audit checklist.
+
 ## Interaction with other skills
 
 - `security-first` — owns credential handling and access decisions; this skill only

@@ -103,6 +103,8 @@ Repair the wrong state or transition instead of rewriting the component around i
 Match the project's existing patterns for state, fetching and forms; a local improvement
 that ignores those patterns is not an improvement to the product.
 
+Use `references/ui-state-matrix.md` to enumerate loading, empty, error, stale and permission states, and `references/fetch-lifecycle.md` for request cancellation, races, retries and cache updates.
+
 ## Interaction with other skills
 
 - `code` — owns general implementation quality and non-interface logic; this skill narrows those expectations to state, events, forms and rendering behavior.

@@ -101,6 +101,8 @@ or inferred from reading code. State where the trace stops and why. Hand a
 localized defect to `debug-properly` to test; this utility supplies the path,
 not the verdict.
 
+Use `references/trace-record.md` for the ordered-chain table, boundaries, side effects and confirmed-versus-inferred evidence format.
+
 ## Interaction with other skills
 
 - `debug-properly` — owns hypothesis testing and root-cause experiments; this
