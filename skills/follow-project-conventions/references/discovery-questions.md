@@ -127,3 +127,47 @@ Before writing, identify the code that already solves this problem:
 - What structure do they share: ordering of concerns, export shape, internal helpers?
 - Where do they disagree with each other, and which is newer and more common?
 - Is there a pattern they follow that is written down somewhere you have not read?
+
+## Analog search recipes
+
+Start broad enough to find candidates, then read the two or three closest. Use these
+read-only commands against the repository root; adjust globs for your language.
+
+```sh
+# Find files by name pattern matching the kind of thing you are adding
+git ls-files | rg -i 'export|import|csv|worker' | head -40
+
+# Find definitions or registrations of a similar feature
+rg -n 'register|route|handler|Resolver|Controller' src/ --glob '!**/*.test.*' | head -40
+
+# Find tests for a sibling module to mirror layout and helpers
+rg -n 'describe\(|def test_|it\(' --glob '*test*' | head -40
+
+# Find where a related configuration key or env var is read
+rg -n 'FEATURE_|TIMEOUT_|process\.env|os\.environ|config\.get' . --glob '!node_modules' | head -30
+
+# Compare directory neighbors: files near the closest analog
+git ls-files '<dir-of-analog>/' | head -40
+```
+
+Choose the analog by **same job + same layer**, not just same folder:
+
+| Closest match | Mirror | Adapt deliberately |
+| --- | --- | --- |
+| Same operation on another entity (e.g. archive vs delete) | File set, function order, error style, tests | Domain-specific validation/messages |
+| Same kind of route/handler | Router registration, auth middleware, validation placement, response envelope | Resource fields and status mappings |
+| Same kind of migration/script | Migration framework, up/down structure, lock safety patterns | Data transformation and backfill batching |
+| Same external integration | Client wrapper, timeout/retry, error mapping, test doubles | Provider-specific endpoints/auth |
+
+When two analogs disagree, prefer the newer or more widely used one and record which
+you chose and why. If no analog exists, say so, then copy the nearest structural
+neighbor; don't invent a new pattern silently.
+
+## What to extract from the analog
+
+- **File set:** source, types, tests, fixtures, docs, registration wiring.
+- **Shape:** ordering of concerns, dependency direction, helper scope, export style.
+- **Idioms:** naming, error types and messages, validation location, async style.
+- **Tests:** where they live, how they stub dependencies, assertions style.
+- **Wiring:** config/manifest entries, index/barrel exports, route registration,
+  migration registration.

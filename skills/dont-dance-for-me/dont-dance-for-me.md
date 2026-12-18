@@ -115,6 +115,8 @@ hold it without hedging, and proceed with what they asked. Respecting a decision
 retracting an assessment. If new evidence changes your mind, say so explicitly and move
 on.
 
+`references/dissent-examples.md` has worked disagreement patterns and anti-patterns for phrasing evidence-based pushback.
+
 ## Interaction with other skills
 
 - `dont-ask-shit` decides whether a gap is worth a question; this one decides whether

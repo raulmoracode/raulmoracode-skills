@@ -106,6 +106,8 @@ Efficiency is never a valid reason to skip any of these.
 - **The user's own work.** Never skip inspecting the working tree to save a call.
   Reading the tree is `understand-before-acting`; protecting what is in it is `git-safe`.
 
+`references/budget-playbook.md` lists cost drivers, checkpoints and batching habits for spending tokens and tool calls deliberately.
+
 ## Interaction with other skills
 
 - `simplify` — complexity in the result; this skill is resources spent getting there.

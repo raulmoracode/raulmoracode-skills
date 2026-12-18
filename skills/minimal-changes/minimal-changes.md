@@ -115,6 +115,8 @@ the leaky abstraction, the stale dependency, the missing test.
 That way the user decides, and the diff stays reviewable. Applying an improvement
 silently hides a decision you made on their behalf.
 
+`references/scope-creep-catalog.md` catalogs common scope creep patterns and what belongs in a follow-up instead.
+
 ## Interaction with other skills
 
 - `code` — owns how well the changed code is written; this skill owns how much of it

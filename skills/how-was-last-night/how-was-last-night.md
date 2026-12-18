@@ -101,6 +101,8 @@ diff, show, reflog, status, branch comparison, stash inspection, TODO and plan-f
 searches, recent test files, changelogs and session artifacts, each with a note on
 what it tells you. Every command listed there is read-only.
 
+Use `references/resume-brief.md` for the fill-in resume report and its evidence rules.
+
 ## Interaction with other skills
 
 - `git-safe` — owns repository safety. This skill only reads; never reset, checkout

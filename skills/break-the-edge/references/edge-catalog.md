@@ -94,3 +94,68 @@ boundaries, then keep only the findings you can tie to a realistic trigger.
 - **Turn into:** hand these to `security-first` and do not restate its checklist.
   Implement the limits you find: caps, pagination, rate limits, parameterized queries,
   and authorization checks on every path that takes an identifier from the caller.
+
+## Ranking findings
+
+Not every possible edge deserves the same attention. Rank each candidate by:
+
+**Likelihood** (how realistic is the trigger in production?)
+
+- **High** — reachable by normal users or routine data; documented usage or observed
+  in logs/tests.
+- **Medium** — plausible under growth, retries, deployments or less common flows.
+- **Low** — contrived input or requires operator error/rare environment.
+
+**Impact** (if triggered, what happens?)
+
+- **High** — data loss/corruption, security exposure, outage, wrong money/entitlements,
+  unrecoverable state.
+- **Medium** — failed request/job, partial degradation, recoverable error shown to user.
+- **Low** — cosmetic glitch, confusing message, recoverable with retry/refresh.
+
+**Priority matrix**
+
+| | Low impact | Medium impact | High impact |
+| --- | --- | --- | --- |
+| High likelihood | Fix in change (cheap) | Fix in change + test | Block ship until fixed |
+| Medium likelihood | Test or note | Fix in change if small; else documented risk | Fix in change + test; consider gate |
+| Low likelihood | Note only | Add regression test/guard if cheap | Document risk + mitigation or explicit acceptance |
+
+Also weigh **cost of fix** and **confidence in the finding**: a high-impact finding that
+is unconfirmed is a question to verify, not a claim of a bug. Tie findings to a
+realistic trigger: if you cannot describe the input/state/sequence, mark it speculative
+and do not ship speculative defensive code as a "fix".
+
+## Finding examples
+
+Format each finding so another engineer can act:
+
+```text
+[High] Retry after payment charge is not idempotent (scope/payments/charge.ts:84)
+Trigger: client timeout at 3s while provider succeeds; retry posts same charge.
+Impact: duplicate charge (financial, high impact).
+Evidence: no idempotency key on charge request; retry loop retries any 5xx/timeout.
+Recommendation: send Idempotency-Key per attempt/order; persist response; test duplicate.
+Verified: reproduction test fails without key; passes with key.
+```
+
+```text
+[Medium] Empty collection export renders "0 rows" but triggers divide-by-zero
+(scope/export/summary.ts:41)
+Trigger: filtering to an empty result and opening summary.
+Impact: exception visible to user; export still works from other path.
+Recommendation: guard zero total before percentage; add test at empty boundary.
+```
+
+```text
+[Low / note only] UUID length field truncates at 36 chars; provider schema allows 39.
+Not fixed: current provider ids are 36; note in case provider format changes.
+```
+
+## Pre-report checklist
+
+- [ ] Every finding has a concrete trigger, impact and evidence (file:line or test).
+- [ ] Highest-risk findings are listed first; speculative ones marked as such.
+- [ ] You did not ship speculative defensive code for unconfirmed triggers.
+- [ ] Each proposed fix names where the guard belongs (boundary vs internal).
+- [ ] Findings outside the change scope are reported, not silently applied.

@@ -101,6 +101,8 @@ concluded, what is still unverified.
 The prohibition on invented output is `no-made-up-results`; the bar each claim must
 meet is `verify-before-claiming`. Do not restate their rules here.
 
+`references/update-examples.md` shows concrete decision, assumption, failure and scope-deviation updates.
+
 ## Interaction with other skills
 
 - `clear-final-report` — owns the report at the end; this skill owns the work in

@@ -121,6 +121,8 @@ to look at.
 - **"It looks right" is a finding about your reading, not about the code.** When you
   cannot verify a claim, that is the report.
 
+`references/diff-commands.md` provides base discovery, diff reading and changed-code search commands and a review-notes template.
+
 ## Interaction with other skills
 
 - `test-before-finishing` — owns running the applicable checks; this skill reviews the

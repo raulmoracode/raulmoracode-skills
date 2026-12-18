@@ -128,6 +128,8 @@ State these when they apply instead of working around them silently:
   ticket to read, the experiment that would distinguish two explanations.
 - **Never attribute intent to a person or a team you have no record of.**
 
+Use `references/rationale-answer-template.md` for the answer template and evidence-class labels.
+
 ## Interaction with other skills
 
 - `how` — the companion explanation: mechanism and flow instead of rationale. Answer

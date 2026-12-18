@@ -9,6 +9,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Added lookup references for planning, behavior and testing skills with no inventory
+  change; `catalog-version.json` stays at `2.0.0`:
+  - `define-the-outcome` (`1.0.2`) adds `references/outcome-examples.md`;
+    `plan-before-coding` (`1.0.3`) adds `references/plan-template.md`;
+    `research-first` (`1.0.4`) adds `references/research-report-template.md`;
+    `read-the-f-docs` (`1.0.3`) adds `references/source-map.md`.
+  - `how` (`1.0.4`) adds `references/explanation-template.md`; `why` (`1.0.4`) adds
+    `references/rationale-answer-template.md`; `understand-before-acting` (`1.0.4`) adds
+    `references/investigation-scopes.md`; `how-was-last-night` (`1.0.4`) adds
+    `references/resume-brief.md`; `software-architect` (`1.0.4`) adds
+    `references/tradeoff-matrix.md`.
+  - `dont-dance-for-me` (`1.0.3`) adds `references/dissent-examples.md`;
+    `dont-f-my-tokens` (`1.0.4`) adds `references/budget-playbook.md`;
+    `dont-ask-shit` (`1.0.3`) adds `references/question-triage.md`;
+    `show-your-work` (`1.0.3`) adds `references/update-examples.md`; `simplify`
+    (`1.0.3`) adds `references/simplification-patterns.md`.
+  - `review-your-work` (`1.0.3`) adds `references/diff-commands.md`;
+    `minimal-changes` (`1.0.3`) adds `references/scope-creep-catalog.md`;
+    `no-made-up-results` (`1.0.2`) adds `references/honest-language.md`;
+    `git-branch` (`1.0.8`) adds `references/branch-operations.md`; `git-pr` (`1.0.7`)
+    adds `references/checks-and-reviews.md`; `git-tree` (`1.0.2`) adds
+    `references/query-recipes.md`.
+  - Expanded existing references: `follow-project-conventions` (`1.0.4`) adds analog
+    search recipes; `project-structure` (`1.0.3`) adds monorepo/workspace and
+    generated-directory examples; `blast-radius` (`1.0.4`) adds the reversibility ×
+    detectability matrix; `unslop` (`1.0.2`) adds false positives and delete-versus-keep
+    guidance; `break-the-edge` (`1.0.2`) adds finding ranking and examples.
 - Added high-value lookup references (P1) with no inventory change;
   `catalog-version.json` stays at `2.0.0`. Adapted from ECC (MIT) for
   `code/references/error-handling.md` and `api-contracts/references/conventions.md`,

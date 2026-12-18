@@ -133,3 +133,50 @@ reason these surfaces exist.
 One line per surface: the surface, **clear / affected / not found**, the consumer
 you found, and — when affected — the reversal cost and the detection path. A short
 table is enough; the value is in having written down that you looked.
+
+## Reversibility × detectability matrix
+
+After listing surfaces, rank each affected one by how costly it is to undo and how
+late the damage shows up. This tells the user where to spend review time and what
+monitoring or rollout gate to add.
+
+**Reversibility**
+
+| Level | Meaning | Examples |
+| --- | --- | --- |
+| Easy | Revert code restores previous behavior with no data repair | Logging change, additive optional field ignored by clients, UI copy |
+| Moderate | Revert works only after a controlled sequence or before new data is written | Config default change with known consumers, additive schema field, new feature behind flag |
+| Hard | Old code cannot read new data or consumers already adapted; rollback needs cleanup | Destructive migration, renamed wire field without shim, cache/queue format change |
+| Irreversible | Deleted or transformed data, sent messages, published identifiers | Row deletion, one-way hashing change, published API version removal, external webhook semantics |
+
+**Detectability**
+
+| Level | Meaning | Examples |
+| --- | --- | --- |
+| Immediate | Fails loudly in tests/CI or first request | Compile/type error, startup validation failure, broken contract test |
+| Fast | Error rate/latency alert fires within minutes | 500s on endpoint, queue backlog, health check failure |
+| Delayed | Manifests only in specific flows/reports or after data accumulates | Wrong rounding, stale cache entries, corrupted backfill rows |
+| Silent | No automatic signal; discovered by a user complaint or audit | Missing analytics field, documentation lie, semantic normalization change |
+
+**Priority grid** (review effort proportional to undo cost × detection lag):
+
+| | Immediate detect | Fast detect | Delayed detect | Silent detect |
+| --- | --- | --- | --- | --- |
+| Easy to undo | Routine review | Routine review | Add check/test | Add check + report explicitly |
+| Moderate | Normal tests | Monitor + rollback plan | Extra verification on representative data | Blast-radius review + explicit risk acceptance |
+| Hard | Tests + staged migration plan | Staged rollout + rollback path + alert | High scrutiny, production-like test, clear owner | Highest scrutiny; block until a detection signal or manual check exists |
+| Irreversible | Double-check data impact | Requires backup + explicit authorization | Requires proven backup/recovery + approval | Do not ship without a detection plan and explicit acceptance |
+
+**How to record it**
+
+Add to each affected row:
+
+```text
+Surface | Status | Consumer | Reversibility | Detectability | Mitigation/gate
+Public API /users | affected | mobile app v2 | Moderate | Delayed | Keep old field until app v2.3 adoption >95%
+Database users.email | affected | reports + API | Hard | Silent | Backfill in batches; verify parity before cutover; alert on null count
+```
+
+If a high-severity cell (Hard/Irreversible and Delayed/Silent) has no detection path,
+that is a finding to report with a proposed signal (log, metric, check, manual
+verification), not a footnote to omit.

@@ -116,6 +116,8 @@ task list, which may well be enough.
 Keep the plan where you can see it, and revise it when reality diverges. A plan never
 revised is a stale document. When you depart from it, say so — `show-your-work`.
 
+Use `references/plan-template.md` for the fill-in plan skeleton, step quality test and ordering patterns.
+
 ## Interaction with other skills
 
 - `raulmoracode-mode` — decides whether this task is large enough to deserve a plan,

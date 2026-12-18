@@ -122,6 +122,8 @@ Before you start editing:
 If an answer is a guess, either it is cheap to verify — verify it — or it is costly
 to get wrong, in which case investigate or ask before editing.
 
+`references/investigation-scopes.md` gives the scope matrix, minimum context checklist and signals to widen or stop investigation.
+
 ## Interaction with other skills
 
 - `raulmoracode-mode` — sizes the task and decides whether this skill applies at all.

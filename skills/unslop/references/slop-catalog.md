@@ -153,3 +153,42 @@ Leave these alone. Over-cleaning them is the same failure in reverse.
   would be silent.
 - **Documentation of a public contract**, including the boring parts.
 - **Whitespace, formatting and layout** that a formatter or reviewer will judge.
+
+## False positives: things that look like slop but are not
+
+Before deleting, check whether the pattern is actually required by a real constraint:
+
+| Looks like | May be legitimate when | How to confirm |
+| --- | --- | --- |
+| Wrapper with no logic | It isolates an external dependency, enforces a domain invariant or is a public API boundary | Check callers and tests; is there a dependency that would otherwise leak? |
+| Defensive validation | Input crosses a trust boundary (user, network, file, queue) or protects a silent-failure path | Trace the data source; if untrusted or invariant cheap to assert, keep |
+| Duplicated code | Copies belong to different owners/release cadences or will diverge deliberately | Check owners, coupling, shared contract; share only if they change together |
+| Retry/fallback handler | External calls are flaky and retry is bounded/idempotent | Check retry limits, idempotency and blindness otherwise |
+| Extra parameters/options | A real caller sets them, or they are part of a public compatibility contract | Search all call sites and published API docs |
+| Long function/test | It has one job with many linear cases, or protects a complex regression | Look for branching complexity vs necessary cases |
+| Comment restating obvious code | It is part of a generated API doc or required by project doc style | Check repository's stated convention |
+| Old-looking pattern | It is a documented compatibility shim for deployed clients/data | Search changelog, ADRs, migration notes |
+
+When unsure, prefer keeping behavior intact and reporting the concern rather than
+deleting. Deleting required safety/validation code is a more expensive mistake than
+leaving a small readability smell.
+
+## Delete vs keep decision rule
+
+Ask in order:
+
+1. **Does anything depend on it?** Public API, other modules, tests, deployed data,
+   documented behavior → keep (or change through a compatibility process).
+2. **Does it protect a boundary or invariant?** Validation, authz, error handling,
+   transactional guard → keep.
+3. **Is it unreachable?** No callers, no references and not an entry point/export →
+   delete. Verify with symbol search and build/tests.
+4. **Is it a variant nobody uses?** Parameter never set, branch unreachable, config
+   option with no deployments → remove option and branch together.
+5. **Is it duplicate of code with the same owner and fate?** Merge into one helper and
+   cover with tests.
+6. **Still ambiguous?** Prefer keep + report the smell with file:line; let the owner
+   decide.
+
+After any deletion, run the checks relevant to the touched area; if a "dead" symbol
+was referenced dynamically or in a template, restore and document why.
