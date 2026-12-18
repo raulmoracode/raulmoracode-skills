@@ -37,6 +37,10 @@ Do not use to:
 
 ## The hypothesis loop
 
+Concrete probes, failure-class playbooks, flaky-test triage and reproduction evidence
+templates are in `references/debug-playbook.md`; read it when the obvious checks do not
+settle the cause or the failure is intermittent or production-only.
+
 ### 1. Reproduce
 
 Get a reliable way to make it fail. A failure you cannot reproduce cannot be proven

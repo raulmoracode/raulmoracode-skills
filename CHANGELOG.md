@@ -9,6 +9,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Added high-value lookup references (P1) with no inventory change;
+  `catalog-version.json` stays at `2.0.0`. Adapted from ECC (MIT) for
+  `code/references/error-handling.md` and `api-contracts/references/conventions.md`,
+  rewritten in the catalog's voice:
+  - `code` (`1.0.3`) adds `references/error-handling.md` (typed errors, boundaries,
+    retries/backoff, circuit breakers, logging and checklist).
+  - `debug-properly` (`1.0.6`) adds `references/debug-playbook.md` (reproduction
+    evidence, bisection, failure-class probes, flaky-test triage).
+  - `git-safe` (`1.1.1`) adds `references/recovery-recipes.md` (reflog, reset/commit/
+    branch/stash recovery, aborting interrupted operations, detached HEAD).
+  - `repo-setup` (`1.0.1`) adds `references/file-templates.md` (minimal skeletons for
+    the ten standard files with placeholder rules).
+  - `inspect-the-artifact` (`1.0.1`) adds `references/inspection-commands.md` (digests,
+    archive/wheel/image inspection, SBOM/provenance, binaries, reproducibility).
+  - `accessibility-engineering` (`1.1.1`) adds `references/pattern-checklist.md` and
+    `references/testing-matrix.md`.
+  - `web-performance` (`1.0.2`) adds `references/cwv-playbook.md`.
+  - `api-contracts` (`1.0.3`) adds `references/conventions.md` and
+    `references/contract-skeleton.md`.
+  - `backward-compatibility` (`1.0.1`) adds `references/breaking-change-catalog.md` and
+    `references/comparison-harness.md`.
+  - `mom-always-say-the-same` (`1.0.3`) moves the sweep table to
+    `references/drift-surfaces.md` and expands it with hidden drift locations and
+    authority mapping.
+  - `git-merge` (`1.0.3`) moves the report template and worked examples to
+    `references/merge-examples.md`, keeping rules and gates in
+    `references/merge-standard.md`.
+  - `raulmoracode-mode` (`1.6.0`) compresses the routing table and adds
+    `references/routing-examples.md` for ambiguous mixed requests.
+  - `git-workflow` (`1.1.3`) adds `references/change-risk-rubric.md`.
+
+### Changed
+
 - **Breaking:** cleaned up catalog skill identities. Removed the four persona wrapper
   skills — `performance-engineer`, `database-engineer`, `release-engineer` and
   `low-level-engineer` — and absorbed their unique judgment into the owning domain skills:

@@ -39,21 +39,9 @@ Do not use to:
 
 ## Sweep triggers
 
-Run the sweep when the change matches the left column. This list is the minimum, not the
-maximum.
-
-| The change | Must be checked |
-| --- | --- |
-| Function signature, parameters, return type | Its docstring, README snippets, API docs, every example that calls it, generated type output |
-| Renamed or moved symbol | Every reference: imports, call sites, tests, comments, docs, config, re-export lists |
-| Changed default value | README, config reference, `.env.example`, schema, CLI help text, fixtures that assume the old one |
-| Config key added, renamed, removed | Config reference, `.env.example`, JSON schema, deployment manifests, `docker-compose`, CI workflow |
-| New or changed CLI flag | `--help` text, README usage, shell completions, scripts shown in docs |
-| Public API response or field | API docs, OpenAPI spec, client types, example payloads, frontend consumers, changelog entry |
-| Changed error message or wording | User docs, runbooks, alert rules that match on the text, translations, screenshots |
-| New or renamed environment variable | `.env.example`, deployment config, container definitions, local-setup docs |
-| Schema or migration | Schema docs, seed data, queries and dashboards, migration notes |
-| Performance or behavior change | Benchmark claims, README performance sections, architecture notes, capacity assumptions |
+Read `references/drift-surfaces.md` for the sweep trigger table, the places drift
+hides and the per-fact authority map. The list is the minimum, not the maximum:
+search for the literal old value, symbol, flag, wording or shape.
 
 ## Process
 

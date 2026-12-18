@@ -87,6 +87,9 @@ not know, a strict one rejects them, so an addition is safe only for consumers
 that tolerate it — a fact to check, not to assume. Removal, renaming and narrowing
 break outright; a changed default silently alters behavior for every caller that
 omitted the value; stricter validation rejects input that used to pass.
+`references/breaking-change-catalog.md` lists common breaking differences per surface
+with the comparison that detects each; `references/comparison-harness.md` provides a
+corpus layout, capture format and classification sheet for running the comparison.
 
 ### 5. Check the semantics callers rely on
 

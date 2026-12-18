@@ -70,7 +70,9 @@ the people who depend on the tree the most.
 Map each intent to the closest semantic element: button, link, label, input, select,
 textarea, fieldset and legend, heading, table header, dialog. Native elements arrive
 with a role, keyboard behavior, focusability and state handling already correct, while
-custom replacements must rebuild all of it by hand.
+custom replacements must rebuild all of it by hand. Use
+`references/pattern-checklist.md` to check the required semantics, keyboard contract and
+names for each control pattern before building or reviewing it.
 
 ### 3. Give every control an accurate name
 
@@ -105,8 +107,10 @@ weaker one or use a native element instead.
 Run the project's own accessibility tooling and treat its findings as a floor rather
 than a pass. Automated rules miss focus order, keyboard traps and announcement quality,
 so add a keyboard-only pass and a screen-reader spot check of the changed surface, then
-record which checks ran and which were skipped. When a specific failure can be checked
-mechanically, leave a regression check behind; otherwise document the manual protocol.
+record which checks ran and which were skipped. `references/testing-matrix.md` lists the
+layers per pattern, the verification protocol and the recording template. When a
+specific failure can be checked mechanically, leave a regression check behind; otherwise
+document the manual protocol.
 
 ## Interaction with other skills
 

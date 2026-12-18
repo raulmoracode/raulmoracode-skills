@@ -119,6 +119,10 @@ Work down this list before retyping anything:
 5. **Untracked files deleted by `git clean`** — normally unrecoverable. Editor local
    history, OS snapshots or backups sometimes hold a copy; say plainly when they do not.
 
+For command-level recipes — undoing a reset, recovering a deleted branch or stash,
+aborting an interrupted rebase/merge, recovering from detached HEAD or a force-pushed
+branch — read `references/recovery-recipes.md`.
+
 ## Interaction with other skills
 
 - `git-workflow` — owns the full flow for committed changes; this skill owns repository

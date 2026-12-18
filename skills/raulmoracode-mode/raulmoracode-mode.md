@@ -67,59 +67,47 @@ not cost an extra read.
 
 | The request is | The owner |
 | --- | --- |
-| Any change that will be committed — feat, fix, hotfix, bugfix, refactor, chore, docs, test, style, perf, build, ci, revert, release, spike, experiment | `git-workflow` |
-| "Show me the structure" / "what does each folder do" | `project-structure` |
-| "How does X work?" / "trace this" / "walk me through it" | `how` |
-| "Why is it like this?" / "why does this exist?" | `why` |
-| "Fix this bug" / "it is broken" / "it crashes" | `debug-properly` — diagnoses and fixes; inside a committed change, `git-workflow` wraps it |
-| "Add X" / "implement X" / "change this behavior" | `code` — implements the change; inside a committed change, `git-workflow` wraps it |
-| "Refactor" / "clean this up" / "this file is bloated" | `unslop` — removes the mess; inside a committed change, `git-workflow` wraps it |
-| An ask that names an activity, not a result / scope is drifting | `define-the-outcome` |
-| "Should we use A or B?" / a design decision | `software-architect` |
-| "What breaks if I change this?" | `blast-radius` |
-| "Review my changes" / "is this diff good?" | `review-your-work` |
-| "Write tests" / "how should I test this?" | `dad-always-say-the-same` |
-| "Run the tests" / "does it build?" | `test-before-finishing` |
-| "Find the edge cases" | `break-the-edge` |
-| "Is this safe?" / auth, secrets, untrusted input | `security-first` |
-| "Which library should I use?" / maintenance and fit | `research-first` |
-| "What does this API do?" / exact flags, defaults, versions | `read-the-f-docs` |
-| "Open a PR" / "prepare a pull request" | `git-pr` |
-| "Merge a pull request" / "land this reviewed PR" | `git-merge` |
-| "Create an issue" / "file a bug" | `git-issues` |
-| "Start a branch" / "move this work aside" | `git-branch` |
-| "Reset" / "rebase" / "undo" / "my git is a mess" | `git-safe` |
-| "What did we do last time?" / resuming after a break | `how-was-last-night` |
-| "The docs are wrong" / "update the README" | `mom-always-say-the-same` |
-| "Show me the branch landscape" / what branches exist | `git-tree` |
-| "This only breaks in production" / behavior below application code | `low-level-engineering` |
-| "The query is slow" / schema, index, transaction or migration work | `database-engineering` |
-| "Design or verify this API" / HTTP, event, schema or CLI contracts | `api-contracts` |
-| "Rename this field" / "deprecate this flag" / evolving a shipped contract | `contract-and-migration` |
-| "Will this break existing users?" / compare old and new behavior | `backward-compatibility` |
-| "Is this dependency safe?" / versions, licenses, vulnerabilities, provenance | `dependency-audit` |
-| "We cannot see why this fails in production" / logs, metrics, traces, alerts | `observability` |
-| "This only works in one environment" / configuration sources, defaults, precedence | `configuration-management` |
-| "Cut a release" / versions, tags, artifacts, changelog, rollback | `release-engineering` |
-| "Make it faster" / profiling, benchmarks, regressions | `performance-engineering` |
-| "Fix the frontend" / state, rendering, forms, loading and error states | `frontend-engineering` |
-| "Only happens in the browser" / DOM, event loop, rendering, storage, workers | `browser-engineering` |
-| "The page is slow" / Core Web Vitals, bundles, caching, waterfalls | `web-performance` |
-| "Is this accessible?" / keyboard, focus, ARIA, screen readers | `accessibility-engineering` |
-| "Set up or fix the pipeline" / CI jobs, runners, gates, promotion, rollback | `ci-cd` |
-| "Organize this work" / objectives, scope, priorities, dependencies, blockers | `project-manager` |
-| "Follow this call" / trace an execution path end to end | `trace-the-call` |
-| "Where does this break between services?" / boundary assumptions and failures | `check-the-boundary` |
-| "What is actually inside this package?" / artifact contents and metadata | `inspect-the-artifact` |
-| "It works locally but not in CI" / compare environments | `compare-environments` |
-| "Show me the catalogue" / "what skills are there?" | `raulmoracode-catalogue` |
-| "Does this route work?" / evaluating a skill, its boundaries or its cost | `skill-evaluation` |
-| "Create, edit, rename or retire a catalog skill" / authoring a skill for this catalog | `skill-authoring` |
-| "Record this decision" / "write an ADR" / reading recorded architecture decisions | `architecture-decision-records` |
-| "What is the current way to do X on the web?" / platform pattern, native API, Baseline | `modern-web-guidance` |
-| "Scaffold this repository" / missing README, AGENTS.md, SECURITY, CONTRIBUTING | `repo-setup` |
-| "Create a project with raulmoracode-create" / scaffold a React + Vite or Next.js project | `raulmoracode-create` |
-| Routine engineering with no single named concern | `software-engineer` — the working posture; for anything that will be committed, `git-workflow` owns the flow |
+| Any change that will be committed (feat, fix, docs, refactor, test, release, etc.) | `git-workflow` |
+| Show structure / explain mechanism / why it exists | `project-structure` / `how` / `why` |
+| Fix a bug or crash | `debug-properly` |
+| Add or change behavior | `code` |
+| Refactor or clean up bloat | `unslop` |
+| Vague activity with no testable outcome | `define-the-outcome` |
+| A vs B design decision | `software-architect` |
+| What a change affects | `blast-radius` |
+| Review a diff / hunt edge cases | `review-your-work` / `break-the-edge` |
+| Write or design tests | `dad-always-say-the-same` |
+| Run tests, build or verify | `test-before-finishing` |
+| Auth, secrets, untrusted input | `security-first` |
+| Which library or option to choose | `research-first` |
+| Exact API, flag, default or version | `read-the-f-docs` |
+| Open a PR / create an issue / start a branch | `git-pr` / `git-issues` / `git-branch` |
+| Merge a named PR | `git-merge` |
+| Reset, rebase, undo or dirty tree | `git-safe` |
+| Branch landscape | `git-tree` |
+| Resume a previous session | `how-was-last-night` |
+| Wrong docs or README update | `mom-always-say-the-same` |
+| Production-only failure below app code / missing production signals | `low-level-engineering` / `observability` |
+| Slow query / schema, index, transaction or migration | `database-engineering` |
+| Design or verify an API, event or CLI contract | `api-contracts` |
+| Rename, deprecate or evolve a shipped contract | `contract-and-migration` |
+| Will this break existing users? | `backward-compatibility` |
+| Dependency versions, licenses, provenance | `dependency-audit` |
+| Works in one environment / locally but not in CI | `configuration-management` / `compare-environments` |
+| Cut a release | `release-engineering` |
+| Make it faster | `performance-engineering` |
+| Fix frontend / browser-only / page slow / accessibility | `frontend-engineering` / `browser-engineering` / `web-performance` / `accessibility-engineering` |
+| Set up or fix a CI/CD pipeline | `ci-cd` |
+| Organize work, scope, risks or blockers | `project-manager` |
+| Follow an execution path | `trace-the-call` |
+| Where a boundary breaks between services | `check-the-boundary` |
+| What is inside a package or artifact | `inspect-the-artifact` |
+| Current web-platform pattern, API or Baseline | `modern-web-guidance` |
+| Author or change a catalog skill / evaluate a route | `skill-authoring` / `skill-evaluation` |
+| Record or read an architectural decision (ADR) | `architecture-decision-records` |
+| Show the catalogue | `raulmoracode-catalogue` |
+| Scaffold missing repo files / create a new project | `repo-setup` / `raulmoracode-create` |
+| Routine engineering with no single named concern | `software-engineer` |
 
 The first row takes precedence for any change that will be committed. The rows for `code`,
 `debug-properly`, `unslop` and `software-engineer` are stage owners, not alternate entry
@@ -129,6 +117,7 @@ explicit single-stage asks; a merge is not a committed-change request and must n
 routed to `git-workflow`. Every other row applies only when the user asks for that stage
 alone or the work is read-only.
 
+Read `references/routing-examples.md` for ambiguous mixed requests and worked routes.
 Read `references/skill-selection.md` only when the table above does not decide: it holds
 the full inventory, the risk tiers, the uncertainty tiers, and the pairs that get
 confused with each other. It is a lookup, not a required part of routing.
