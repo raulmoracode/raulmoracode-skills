@@ -67,7 +67,9 @@ system packages, a tree export for source archives. For images, read the manifes
 config and layer list before starting a container, and inspect layers with a dedicated
 tool when their contents matter. When extraction is unavoidable, do it in a disposable
 directory or container as a non-privileged user, and never run an artifact to find out
-what it does.
+what it does. Ready-to-adapt commands for archives, wheels, images, digests, SBOMs and
+binaries are in `references/inspection-commands.md`, including how to report a missing
+tool as not run.
 
 ### 3. Check required files, permissions and metadata
 

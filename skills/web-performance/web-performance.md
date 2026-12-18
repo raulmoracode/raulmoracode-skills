@@ -55,7 +55,9 @@ Do not use to:
 Decide which vital the complaint maps to: LCP for loading, INP for responsiveness,
 CLS for visual stability, with TTFB as the common upstream suspect. Name the
 population that matters — device classes, network profiles, cold versus repeat
-visits — because a page can pass for one group and fail another.
+visits — because a page can pass for one group and fail another. Use
+`references/cwv-playbook.md` for the metric table, field thresholds and diagnosis
+sequences per vital.
 
 ### 2. Read the waterfall before touching code
 

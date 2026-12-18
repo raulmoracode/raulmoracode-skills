@@ -60,7 +60,7 @@ rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.5.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
+| `raulmoracode-mode` | 1.6.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.0 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.0.3 | Understanding and planning | Investigates the environment before any change is made |
@@ -82,11 +82,11 @@ rest own one responsibility each.
 | `dont-ask-shit` | 1.0.2 | Behavior and efficiency | Investigates and infers before asking, and asks only when a wrong guess would be expensive |
 | `show-your-work` | 1.0.2 | Behavior and efficiency | Makes important decisions, assumptions, findings and verification results visible while the work happens |
 | `simplify` | 1.0.2 | Behavior and efficiency | Removes unnecessary complexity from the solution and from the way the solution is reached |
-| `code` | 1.0.2 | Development and code quality | Writes implementations that are correct, readable, maintainable and secure |
+| `code` | 1.0.3 | Development and code quality +1 ref | Writes implementations that are correct, readable, maintainable and secure |
 | `minimal-changes` | 1.0.2 | Development and code quality | Keeps a change limited to what the request actually requires |
-| `debug-properly` | 1.0.5 | Development and code quality | Diagnoses and fixes the root cause of a defect instead of its symptom |
+| `debug-properly` | 1.0.6 | Development and code quality +1 ref | Diagnoses and fixes the root cause of a defect instead of its symptom |
 | `security-first` | 1.0.7 | Development and code quality +1 ref | Folds security into the decisions a change makes, at a scale that matches the risk |
-| `mom-always-say-the-same` | 1.0.2 | Development and code quality | Keeps code, comments, documentation, examples and configuration telling the same story |
+| `mom-always-say-the-same` | 1.0.3 | Development and code quality +1 ref | Keeps code, comments, documentation, examples and configuration telling the same story |
 | `unslop` | 1.0.1 | Development and code quality +1 ref | Detects and removes low-quality AI-generated code and prose |
 | `dad-always-say-the-same` | 1.0.3 | Testing and verification +1 ref | Designs tests that are useful, deterministic and maintainable |
 | `test-before-finishing` | 1.0.3 | Testing and verification | Runs the checks that apply to a change before declaring the work done, and reports honestly what executed |
@@ -95,13 +95,13 @@ rest own one responsibility each.
 | `no-made-up-results` | 1.0.1 | Testing and verification | Forbids fabricating evidence |
 | `verify-before-claiming` | 1.0.2 | Testing and verification +1 ref | Sets the evidence standard a claim must clear before it is stated |
 | `clear-final-report` | 1.0.2 | Testing and verification +1 ref | Produces the final report the user reads |
-| `git-workflow` | 1.1.2 | Git and repository +2 ref | Default owner of every committed change: issue → branch → PR, authorization, labels; the flow ends at the PR |
-| `git-safe` | 1.1.0 | Git and repository | Protects repository state and uncommitted work during any Git operation |
+| `git-workflow` | 1.1.3 | Git and repository +3 ref | Default owner of every committed change: issue → branch → PR, authorization, labels; the flow ends at the PR |
+| `git-safe` | 1.1.1 | Git and repository +1 ref | Protects repository state and uncommitted work during any Git operation |
 | `git-branch` | 1.0.7 | Git and repository | Manages Git branches; every branch it creates uses a fixed prefix table and name format, keeping the issue's prefix when the work starts from one |
 | `git-pr` | 1.0.6 | Git and repository +1 ref | Prepares, opens and manages pull requests; titles repeat the branch's prefix and everything is written in English |
-| `git-merge` | 1.0.2 | Git and repository +1 ref | Owns the merge standard and remote PR merges: merge commit default, hard gates, explicit authorization, no branch deletion |
+| `git-merge` | 1.0.3 | Git and repository +2 ref | Owns the merge standard and remote PR merges: merge commit default, hard gates, explicit authorization, no branch deletion |
 | `git-issues` | 1.0.8 | Git and repository +2 ref | Creates, triages and updates repository issues when explicitly requested; titles carry the workflow prefix |
-| `repo-setup` | 1.0.0 | Git and repository +2 ref | Audits and creates the standard repository files, from detected values only |
+| `repo-setup` | 1.0.1 | Git and repository +3 ref | Audits and creates the standard repository files, from detected values only |
 | `define-the-outcome` | 1.0.1 | Understanding and planning | Turns an ambiguous request into a precise, testable outcome before implementation |
 | `contract-and-migration` | 1.0.4 | Engineering domains | Guides safe evolution of API, CLI, configuration, schema and persisted contracts |
 | `skill-evaluation` | 1.0.4 | Orchestration +2 ref | Evaluates catalog routing and composition with representative tasks and evidence |
@@ -109,8 +109,8 @@ rest own one responsibility each.
 | `git-tree` | 1.0.1 | Git and repository | Inspects all local and remote branches and groups them into a tree by naming prefixes |
 | `low-level-engineering` | 1.0.2 | Engineering domains | Investigates how software executes through memory, CPU, ABI, compilers and runtimes |
 | `database-engineering` | 1.0.3 | Engineering domains +1 ref | Analyzes schemas, queries, migrations, indexes, transactions, locks and integrity |
-| `api-contracts` | 1.0.2 | Engineering domains | Designs and verifies HTTP, event, schema, CLI and service contracts |
-| `backward-compatibility` | 1.0.0 | Engineering domains | Compares current and proposed behavior across APIs, configuration, schemas and data formats |
+| `api-contracts` | 1.0.3 | Engineering domains +2 ref | Designs and verifies HTTP, event, schema, CLI and service contracts |
+| `backward-compatibility` | 1.0.1 | Engineering domains +2 ref | Compares current and proposed behavior across APIs, configuration, schemas and data formats |
 | `dependency-audit` | 1.0.1 | Engineering domains +1 ref | Reviews direct and transitive dependencies: versions, licenses, vulnerabilities, provenance |
 | `observability` | 1.0.1 | Engineering domains | Designs and uses structured logs, metrics, traces, correlation identifiers and alerts |
 | `configuration-management` | 1.0.2 | Engineering domains | Manages configuration sources, defaults, validation, precedence and secret references |
@@ -118,14 +118,14 @@ rest own one responsibility each.
 | `performance-engineering` | 1.0.3 | Engineering domains | Measures and improves performance with profiling, benchmarks and regression checks |
 | `frontend-engineering` | 1.1.0 | Engineering domains | Handles frontend state, rendering, events, forms, loading and error states and API integration |
 | `browser-engineering` | 1.1.0 | Engineering domains | Analyzes the DOM, event loop, rendering pipeline, workers, storage and permissions |
-| `web-performance` | 1.0.1 | Engineering domains | Measures and improves Core Web Vitals, bundles, caching and network waterfalls |
-| `accessibility-engineering` | 1.1.0 | Engineering domains | Implements and verifies semantic HTML, keyboard navigation, focus, ARIA and screen-reader behavior |
+| `web-performance` | 1.0.2 | Engineering domains +1 ref | Measures and improves Core Web Vitals, bundles, caching and network waterfalls |
+| `accessibility-engineering` | 1.1.1 | Engineering domains +2 ref | Implements and verifies semantic HTML, keyboard navigation, focus, ARIA and screen-reader behavior |
 | `modern-web-guidance` | 1.0.0 | Engineering domains | Retrieves current web-platform patterns from the official guidance corpus instead of restating them |
 | `platform-engineer` | 1.0.1 | Personas | Focuses on CI/CD, environments, developer tooling and development infrastructure |
 | `project-manager` | 1.0.0 | Personas | Organizes objectives, scope, priorities, dependencies, risks and blockers |
 | `trace-the-call` | 1.0.0 | Utilities | Follows execution from an entry point through calls, events, transformations and side effects |
 | `check-the-boundary` | 1.0.0 | Utilities | Reviews contracts and failure behavior at module, process, service and database boundaries |
-| `inspect-the-artifact` | 1.0.0 | Utilities | Inspects the contents, metadata and reproducibility of builds, packages, images and bundles |
+| `inspect-the-artifact` | 1.0.1 | Utilities +1 ref | Inspects the contents, metadata and reproducibility of builds, packages, images and bundles |
 | `compare-environments` | 1.0.0 | Utilities | Compares local, CI, staging and production versions, configuration and permissions |
 | `raulmoracode-create` | 1.0.0 | Utilities +2 ref | Scaffolds a standalone React + Vite or Next.js project non-interactively with the raulmoracode-create CLI |
 

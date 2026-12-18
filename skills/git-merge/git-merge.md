@@ -205,7 +205,9 @@ deployment succeeded; report what was observed.
 
 ### 8. Report
 
-Use the report template in `references/merge-standard.md`. The report names the PR, the
+Use the report template in `references/merge-examples.md` (these are the report and
+worked-examples calls; the gates and procedures live in `references/merge-standard.md`).
+The report names the PR, the
 base, the authorization, the profile, the pinned SHA, the method and its source, each
 gate and its observed value, the merge result and commit, the issues checked, the checks
 and deploy triggers observed, the branch state and the untouched local state. Deviations

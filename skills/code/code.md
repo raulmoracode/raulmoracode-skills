@@ -64,7 +64,9 @@ Never write the first line before reading the neighborhood.
   Use the project's existing type vocabulary, not a parallel one.
 - **Handle failure explicitly.** No swallowed exceptions, no ignored return values, no
   empty catch blocks. Fail in the idiom the project already uses: throw, return a result,
-  or emit an error. Preserve the cause when wrapping.
+  or emit an error. Preserve the cause when wrapping. Read `references/error-handling.md`
+  for typed errors and result types, retry/backoff and circuit-breaker rules, boundary
+  mapping and user-versus-developer messages.
 - **Release what you acquire.** Files, sockets, locks, subscriptions and temporary state
   must be released on every path, including the failure path.
 - **Enumerate the states.** Default, loading, empty, error, disabled, permission-denied,

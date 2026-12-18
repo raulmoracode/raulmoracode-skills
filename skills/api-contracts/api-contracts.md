@@ -75,7 +75,11 @@ identifier opacity, money as integer minor units, booleans as booleans. State
 pagination shape, sort stability, ordering guarantees and default limits. State
 which fields are stable for the consumer and which are informational. Encoding,
 compression and content type belong in the contract too, not in whichever client
-happened to arrive first.
+happened to arrive first. `references/conventions.md` collects default conventions for
+resources, status codes, envelopes, pagination, idempotency and versioning; adapt them
+to the project's established style. Use `references/contract-skeleton.md` as the
+fill-in artifact for one contract, with fields, error mapping, compatibility promises
+and contract-test coverage.
 
 ### 4. Specify validation and errors explicitly
 

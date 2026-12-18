@@ -115,7 +115,8 @@ keep the flow's scope intact:
 - Commit on the branch with a Conventional Commit message that keeps the same prefix.
   Read `references/commit-messages.md` for measuring the repository's own subject
   convention, splitting concerns into separate commits, body guidance and breaking
-  change markers.
+  change markers. When deciding scope, verification depth or PR labels, use
+  `references/change-risk-rubric.md` to classify the change's risk level.
 - Do not open the pull request until there is a real diff to propose. If no implementation
   owner is active, name it and stop; do not invent a change here.
 

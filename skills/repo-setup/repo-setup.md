@@ -70,9 +70,12 @@ the license and the copyright holder are decisions, not inferences.
 ### 4. Create in dependency order
 
 Read `references/file-contracts.md` for the content each file must carry and the check
-that proves it. Write `README.md`, `CONTRIBUTING.md`, `ARCHITECTURE.md`,
-`CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, `.editorconfig` and
-`CODEOWNERS` first, in that order of dependency rather than importance.
+that proves it. Use `references/file-templates.md` for minimal fill-in skeletons and
+placeholder conventions for each of the ten files; every placeholder must be filled from
+detection or confirmed owner input. Write `README.md`, `CONTRIBUTING.md`,
+`ARCHITECTURE.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE`,
+`.editorconfig` and `CODEOWNERS` first, in that order of dependency rather than
+importance.
 
 ### 5. Write `AGENTS.md` last
 
