@@ -78,6 +78,11 @@ no stated losing option is a preference, not an analysis.
 Walk each option against step 1 and mark the ones it fails. Then walk the whole design
 against the four failure shapes below: growth, change, failure, and loss of a person.
 
+When the chosen design is durable and hard to reverse, hand the decision to
+`architecture-decision-records` for recording; the ADR preserves the alternatives and
+trade-offs after this session ends. Do not create ADR files in this skill without the
+user's consent.
+
 ## Scaling and maintainability
 
 - **Find the resource that actually binds.** Connections, memory, a single hot row, a
@@ -122,6 +127,8 @@ later change has to cross it.
 - `minimal-changes` decides the size of the diff; a sound design still lands small.
 - `security-first` owns the threat model once a trust boundary exists.
 - `dont-dance-for-me` owns saying plainly when the recommendation is unwelcome.
+- `architecture-decision-records` owns recording the chosen decision, alternatives and
+  consequences as an ADR when the user asks; architecture evaluation stays here.
 
 ## Anti-patterns
 

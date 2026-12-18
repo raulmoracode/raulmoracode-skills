@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "raulmoracode-mode",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "files": ["raulmoracode-mode.md", "references/skill-selection.md"]
     },
     {
@@ -14,6 +14,14 @@
       "name": "skill-authoring",
       "version": "1.0.0",
       "files": ["skill-authoring.md", "references/skill-template.md"]
+    },
+    {
+      "name": "architecture-decision-records",
+      "version": "1.0.0",
+      "files": [
+        "architecture-decision-records.md",
+        "references/adr-template.md"
+      ]
     },
     {
       "name": "understand-before-acting",
@@ -79,12 +87,12 @@
     },
     {
       "name": "why",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["why.md"]
     },
     {
       "name": "software-architect",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["software-architect.md", "references/decision-criteria.md"]
     },
     {
