@@ -248,12 +248,15 @@ Rules (enforced by `scripts/validate.mjs`):
 2. Update `index.json`: add or edit the entry and **bump its `version`**.
 3. Run `node scripts/validate.mjs` locally and fix anything it reports.
 4. Open a pull request. CI runs the same validation plus a version-bump guard
-   that fails if a skill changed without a version bump.
-5. Merge to `main`. The deploy workflow validates, runs the version-bump guard
-   again, builds `_site/` and publishes it to GitHub Pages automatically. The
-   guard runs on both paths, so a commit pushed straight to `main` is checked
-   too — it would stop the catalog from being republished rather than shipping a
-   changed skill under its old version.
+   that fails if a skill changed without a version bump. `main` is protected: the
+   pull request needs the `validate` check and at least one approving review
+   (stale reviews are dismissed on push, the last push must be approved and
+   review threads must be resolved).
+5. Merge to `main` once the required check and approval are green. The deploy
+   workflow validates, runs the version-bump guard again, builds `_site/` and
+   publishes it to GitHub Pages automatically. Direct pushes, force pushes and
+   branch deletion are blocked, so the guard always runs on a pull request and
+   again on deploy before a changed skill can ship under its old version.
 6. Consumers run `opencode reload` (or restart OpenCode) to pull the new
    version.
 

@@ -12,6 +12,13 @@ The central skills catalog consumed natively by OpenCode v2 over HTTP from GitHu
 Markdown skills plus `index.json` and the served `catalog-version.json`, validated and
 published by zero-dependency Node scripts.
 
+## Branch protection
+
+`main` is protected by an active ruleset: changes require a pull request with the
+`validate` check and at least one approving review (stale reviews are dismissed on push,
+the last push must be approved and review threads must be resolved). Force pushes and
+branch deletion are blocked and there are no bypass actors.
+
 ## Repository structure
 
 - `index.json` — the catalog manifest; the only contract OpenCode reads.

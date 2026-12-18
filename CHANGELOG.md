@@ -70,6 +70,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Documented the active `main` branch ruleset: pull requests require the `validate`
+  check and at least one approving review (stale reviews dismissed on push, last push
+  approved, threads resolved), with force pushes and branch deletion blocked and no
+  bypass actors.
 - Inverted the label policy's precedence: the catalog schema now wins over the
   repository's instead of deferring to it. `labels.md` loses the "existing schema" branch
   and its equivalence table and gains Convergence — snapshot, mapping dry run, rewrite of
