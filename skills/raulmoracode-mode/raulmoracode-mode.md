@@ -119,6 +119,7 @@ not cost an extra read.
 | "It works locally but not in CI" / compare environments | `compare-environments` |
 | "Show me the catalogue" / "what skills are there?" | `raulmoracode-catalogue` |
 | "Does this route work?" / evaluating a skill, its boundaries or its cost | `skill-evaluation` |
+| "Create, edit, rename or retire a catalog skill" / authoring a skill for this catalog | `skill-authoring` |
 | "What is the current way to do X on the web?" / platform pattern, native API, Baseline | `modern-web-guidance` |
 | "Scaffold this repository" / missing README, AGENTS.md, SECURITY, CONTRIBUTING | `repo-setup` |
 | "Create a project with raulmoracode-create" / scaffold a React + Vite or Next.js project | `raulmoracode-create` |
@@ -212,6 +213,8 @@ owners of each concern are:
   `git-pr` or `git-workflow` once a pull request is ready, not a support of either.
 - `modern-web-guidance` — current web-platform patterns, retrieved at the point of use
   rather than restated in the skill that asks for them.
+- `skill-authoring` — owns creating, editing, renaming and retiring skills in this
+  catalog: the OpenCode contract, entry shape, references, wiring and verification.
 
 Standing rules that apply to orchestrated work without loading another skill:
 
