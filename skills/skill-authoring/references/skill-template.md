@@ -120,13 +120,16 @@ Reference rules:
 - [ ] Version bumped for every skill whose files changed; new skill starts at `1.0.0`.
 - [ ] `catalog-version.json` bumped only for inventory, contract or published-layout changes.
 - [ ] `README.md`: table row with matching version and description short form; skill count
-      updated.
+      updated; `+N ref` markers match the listed support files.
 - [ ] `raulmoracode-mode.md`: routing row and interaction mention when the skill handles
       a request shape.
 - [ ] `raulmoracode-mode/references/skill-selection.md`: inventory entry and confusable
       pair.
 - [ ] Sibling `## Interaction with other skills` sections updated when ownership moves.
-- [ ] `CHANGELOG.md`: `[Unreleased]` entry with skill name, version and wiring.
+- [ ] `CHANGELOG.md`: `[Unreleased]` entry with skill name, version and wiring; a section
+      for the current catalog version when the catalog release moves.
+- [ ] Release tag `v<catalog-version>` exists, matches `catalog-version.json` and is an
+      ancestor of `HEAD` when the catalog version changes.
 - [ ] `rg -w <old-name>` returns nothing outside `CHANGELOG.md` after a rename or
       retirement.
 
@@ -135,6 +138,8 @@ Reference rules:
 ```sh
 node scripts/validate.mjs
 BASE_REF=main node scripts/check-version-bump.mjs
+node scripts/check-release-tag.mjs
+node --test tests/*.test.mjs
 node scripts/build-site.mjs
 ```
 

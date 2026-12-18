@@ -62,7 +62,7 @@ rest own one responsibility each.
 | --- | --- | --- | --- |
 | `raulmoracode-mode` | 1.7.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
-| `skill-authoring` | 1.0.0 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
+| `skill-authoring` | 1.0.1 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.0.4 | Understanding and planning +1 ref | Investigates the environment before any change is made |
 | `plan-before-coding` | 1.0.3 | Understanding and planning +1 ref | Produces a practical implementation plan before non-trivial code is written |
 | `research-first` | 1.0.4 | Understanding and planning +1 ref | Answers open questions with evidence before a decision is made |
@@ -163,12 +163,16 @@ explicit operational targets in its compact `## Composition` metadata. The
 │   ├── validate.mjs            # Catalog validation (zero dependencies)
 │   ├── build-site.mjs          # Builds _site/ for GitHub Pages
 │   ├── build-catalogue.mjs     # Generates _site/catalogue.html from the catalog
-│   └── check-version-bump.mjs  # Guard: a changed skill must bump its version
+│   ├── check-version-bump.mjs  # Guard: changed skill versions + catalog-version on inventory change
+│   └── check-release-tag.mjs   # Verifies v<catalog-version> tag exists and matches
+├── tests/
+│   └── catalog-scripts.test.mjs # Node built-in tests for the catalog scripts
+├── .dockerignore               # Keeps .git, _site, node_modules and .DS_Store out of Docker builds
 ├── Dockerfile                  # Builds and serves the catalog image
 ├── docker-compose.yml          # Runs a redundant local catalog service
 └── .github/workflows/
-    ├── deploy.yml              # Validate + version guard + build + deploy on push
-    └── validate.yml            # PR validation + version-bump guard
+    ├── deploy.yml              # Validate + version/release guards + tests + build + deploy on push
+    └── validate.yml            # PR validation + version/release guards + tests
 ```
 
 Most skills are a single file. A `references/` directory exists only where the detail is
@@ -223,9 +227,19 @@ Rules (enforced by `scripts/validate.mjs`):
 - `files` lists every file that belongs to the skill, as safe relative paths.
   It must include `<name>.md` (or `SKILL.md`); the skill ID derives from that
   filename.
+- No directory under `skills/` is missing from `index.json`, and no file under
+  `skills/<name>/` is missing from that skill's `files` list.
+- `README.md` lists every catalog skill with the same `version`, its `+N ref`
+  marker matches the listed support files, and its stated skill count matches
+  `index.json`.
+- `CHANGELOG.md` contains a section for the current `catalog-version.json`
+  version, and every catalog inventory change requires bumping the catalog
+  version (checked by `check-version-bump.mjs`).
+- A release tag `v<catalog-version>` exists, points to a commit whose
+  `catalog-version.json` matches, and is an ancestor of `HEAD`
+  (`check-release-tag.mjs`).
 - Each entry markdown starts with YAML frontmatter containing `name` and
   `description` (at most 1024 characters).
-- No directory under `skills/` is missing from `index.json`.
 - Every listed support file is named by its relative path somewhere in the skill
   body. OpenCode does not auto-load support files, so an unreferenced one is dead
   weight the agent will never read.
@@ -248,15 +262,19 @@ reference shape, wiring, version bumps and verification. In short:
    the catalog shape and its compact `## Composition` contract.
 2. Update `index.json`: add or edit the entry and **bump its `version`**.
 3. Wire the inventory in `raulmoracode-mode` routing and `references/skill-selection.md`,
-   `README.md` and `CHANGELOG.md`; bump `catalog-version.json` when the inventory changes.
-4. Run `node scripts/validate.mjs` locally and fix anything it reports.
-5. Open a pull request. CI runs the same validation plus a version-bump guard
-   that fails if a skill changed without a version bump.
-6. Merge to `main`. The deploy workflow validates, runs the version-bump guard
-   again, builds `_site/` and publishes it to GitHub Pages automatically. The
-   guard runs on both paths, so a commit pushed straight to `main` is checked
-   too — it would stop the catalog from being republished rather than shipping a
-   changed skill under its old version.
+   `README.md` (rows, versions, `+N ref` markers and count) and `CHANGELOG.md`; bump
+   `catalog-version.json` when the inventory changes, add its CHANGELOG section and
+   tag the release commit `v<catalog-version>`.
+4. Run `node scripts/validate.mjs`, `node --test tests/*.test.mjs` and
+   `node scripts/check-release-tag.mjs` locally and fix anything they report.
+5. Open a pull request. CI runs validation, script tests, the release-tag check and
+   the version-bump guard that fails if a skill changed without a version bump or the
+   inventory changed without a catalog-version bump.
+6. Merge to `main`. The deploy workflow validates, runs the guards and tests,
+   builds `_site/` and publishes it to GitHub Pages automatically. The guards run
+   on both paths, so a commit pushed straight to `main` is checked too — it would
+   stop the catalog from being republished rather than shipping a changed skill
+   under its old version or an untagged catalog version.
 7. Consumers run `opencode reload` (or restart OpenCode) to pull the new
    version.
 
@@ -265,6 +283,9 @@ reference shape, wiring, version bumps and verification. In short:
 ```sh
 node scripts/validate.mjs                    # validate the catalog
 node scripts/validate.mjs --strict-composition # explicit alias of the strict check
+node scripts/check-version-bump.mjs          # skill + catalog-version bump guard
+node scripts/check-release-tag.mjs           # verify v<catalog-version> tag
+node --test tests/*.test.mjs                 # run catalog script tests
 node scripts/build-site.mjs                  # build _site/ exactly as deployed
 node scripts/build-catalogue.mjs             # regenerate only _site/catalogue.html
 python3 -m http.server 8000 --directory _site  # preview the deployed site
@@ -276,7 +297,14 @@ It validates the catalog and builds the site inside the image, then serves the
 static files with Nginx. Set `SKILLS_SITE_PORT` to use another host port, for
 example `SKILLS_SITE_PORT=8081 docker compose up --build -d`.
 
-The scripts are plain Node 24 ESM with zero dependencies.
+The scripts are plain Node 24 ESM with zero dependencies. The script tests use Node's
+built-in test runner (`node --test tests/*.test.mjs`), with no npm dependencies.
+
+Release policy: `catalog-version.json` changes when the catalog inventory, contract or
+published layout changes; the release commit is tagged `v<catalog-version>`,
+`CHANGELOG.md` carries a corresponding `[<catalog-version>]` section, and
+`scripts/check-release-tag.mjs` verifies the tag exists, matches `catalog-version.json`
+and is an ancestor of `HEAD`.
 
 ## License
 
