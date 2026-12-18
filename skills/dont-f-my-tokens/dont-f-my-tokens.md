@@ -104,7 +104,7 @@ Efficiency is never a valid reason to skip any of these.
 - **Honesty about what you did.** Never claim to have read, run or verified something
   you did not. A short truthful report beats a complete-sounding false one.
 - **The user's own work.** Never skip inspecting the working tree to save a call.
-  Reading the tree is `understand-before-acting`; protecting what is in it is `safe-git`.
+  Reading the tree is `understand-before-acting`; protecting what is in it is `git-safe`.
 
 ## Interaction with other skills
 

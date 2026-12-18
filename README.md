@@ -55,35 +55,35 @@ OpenCode then:
 
 ## Skills
 
-72 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
+68 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
 rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.4.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
+| `raulmoracode-mode` | 1.5.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.0 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
-| `understand-before-acting` | 1.0.2 | Understanding and planning | Investigates the environment before any change is made |
+| `understand-before-acting` | 1.0.3 | Understanding and planning | Investigates the environment before any change is made |
 | `plan-before-coding` | 1.0.2 | Understanding and planning | Produces a practical implementation plan before non-trivial code is written |
 | `research-first` | 1.0.3 | Understanding and planning | Answers open questions with evidence before a decision is made |
 | `read-the-f-docs` | 1.0.2 | Understanding and planning | Consults authoritative documentation for a specific technology at a specific version |
 | `follow-project-conventions` | 1.0.3 | Understanding and planning +1 ref | Matches the way an existing project already does things |
-| `how-was-last-night` | 1.0.2 | Understanding and planning +1 ref | Reconstructs context from previous work by reading version-control and repository artifacts |
-| `blast-radius` | 1.0.2 | Understanding and planning +1 ref | Evaluates the forward-looking impact of a proposed change before and during it |
-| `project-structure` | 1.0.1 | Understanding and planning +2 ref | Reads the project it is in and produces an annotated directory tree |
+| `how-was-last-night` | 1.0.3 | Understanding and planning +1 ref | Reconstructs context from previous work by reading version-control and repository artifacts |
+| `blast-radius` | 1.0.3 | Understanding and planning +1 ref | Evaluates the forward-looking impact of a proposed change before and during it |
+| `project-structure` | 1.0.2 | Understanding and planning +2 ref | Reads the project it is in and produces an annotated directory tree |
 | `how` | 1.0.3 | Understanding and planning | Explains how a system, component or process works |
 | `why` | 1.0.3 | Understanding and planning | Investigates why a decision, implementation or behavior exists |
 | `architecture-decision-records` | 1.0.0 | Understanding and planning +1 ref | Records and reads numbered architecture decision records with context, alternatives and consequences |
 | `software-architect` | 1.0.3 | Personas +1 ref | Evaluates system design and architectural decisions before they are built |
-| `software-engineer` | 1.0.4 | Personas | Practical working posture for day-to-day engineering |
+| `software-engineer` | 1.1.0 | Personas | Practical working posture for day-to-day engineering |
 | `dont-dance-for-me` | 1.0.2 | Behavior and efficiency | Agrees with nobody by default |
-| `dont-f-my-tokens` | 1.0.2 | Behavior and efficiency | Spends tokens, time and tool calls deliberately while working |
+| `dont-f-my-tokens` | 1.0.3 | Behavior and efficiency | Spends tokens, time and tool calls deliberately while working |
 | `subagent-task-as-crazy` | 1.0.2 | Behavior and efficiency | Runs independent parts of a task in parallel with subagents instead of one at a time |
-| `dont-ask-shit` | 1.0.1 | Behavior and efficiency | Investigates and infers before asking, and asks only when a wrong guess would be expensive |
-| `show-your-work` | 1.0.1 | Behavior and efficiency | Makes important decisions, assumptions, findings and verification results visible while the work happens |
-| `simplify` | 1.0.1 | Behavior and efficiency | Removes unnecessary complexity from the solution and from the way the solution is reached |
+| `dont-ask-shit` | 1.0.2 | Behavior and efficiency | Investigates and infers before asking, and asks only when a wrong guess would be expensive |
+| `show-your-work` | 1.0.2 | Behavior and efficiency | Makes important decisions, assumptions, findings and verification results visible while the work happens |
+| `simplify` | 1.0.2 | Behavior and efficiency | Removes unnecessary complexity from the solution and from the way the solution is reached |
 | `code` | 1.0.2 | Development and code quality | Writes implementations that are correct, readable, maintainable and secure |
-| `minimal-changes` | 1.0.1 | Development and code quality | Keeps a change limited to what the request actually requires |
+| `minimal-changes` | 1.0.2 | Development and code quality | Keeps a change limited to what the request actually requires |
 | `debug-properly` | 1.0.5 | Development and code quality | Diagnoses and fixes the root cause of a defect instead of its symptom |
 | `security-first` | 1.0.6 | Development and code quality +1 ref | Folds security into the decisions a change makes, at a scale that matches the risk |
 | `mom-always-say-the-same` | 1.0.2 | Development and code quality | Keeps code, comments, documentation, examples and configuration telling the same story |
@@ -91,40 +91,36 @@ rest own one responsibility each.
 | `dad-always-say-the-same` | 1.0.2 | Testing and verification +1 ref | Designs tests that are useful, deterministic and maintainable |
 | `test-before-finishing` | 1.0.2 | Testing and verification | Runs the checks that apply to a change before declaring the work done, and reports honestly what executed |
 | `break-the-edge` | 1.0.1 | Testing and verification +1 ref | Hunts the edge cases, unusual inputs and failure conditions that could break a change |
-| `review-your-work` | 1.0.1 | Testing and verification +2 ref | Reviews the changes you just made before treating the task as finished |
+| `review-your-work` | 1.0.2 | Testing and verification +2 ref | Reviews the changes you just made before treating the task as finished |
 | `no-made-up-results` | 1.0.1 | Testing and verification | Forbids fabricating evidence |
 | `verify-before-claiming` | 1.0.2 | Testing and verification +1 ref | Sets the evidence standard a claim must clear before it is stated |
 | `clear-final-report` | 1.0.2 | Testing and verification +1 ref | Produces the final report the user reads |
-| `git-workflow` | 1.1.0 | Git and repository +1 ref | Default owner of every committed change: issue → branch → PR, authorization, labels; the flow ends at the PR |
-| `safe-git` | 1.0.3 | Git and repository | Protects repository state and uncommitted work during any Git operation |
-| `git-branch` | 1.0.6 | Git and repository | Manages Git branches; every branch it creates uses a fixed prefix table and name format, keeping the issue's prefix when the work starts from one |
-| `git-pr` | 1.0.5 | Git and repository +1 ref | Prepares, opens and manages pull requests; titles repeat the branch's prefix and everything is written in English |
-| `git-merge` | 1.0.1 | Git and repository +1 ref | Owns the merge standard and remote PR merges: merge commit default, hard gates, explicit authorization, no branch deletion |
-| `git-issues` | 1.0.6 | Git and repository +1 ref | Creates, triages and updates repository issues when explicitly requested; titles carry the workflow prefix |
+| `git-workflow` | 1.1.1 | Git and repository +1 ref | Default owner of every committed change: issue → branch → PR, authorization, labels; the flow ends at the PR |
+| `git-safe` | 1.1.0 | Git and repository | Protects repository state and uncommitted work during any Git operation |
+| `git-branch` | 1.0.7 | Git and repository | Manages Git branches; every branch it creates uses a fixed prefix table and name format, keeping the issue's prefix when the work starts from one |
+| `git-pr` | 1.0.6 | Git and repository +1 ref | Prepares, opens and manages pull requests; titles repeat the branch's prefix and everything is written in English |
+| `git-merge` | 1.0.2 | Git and repository +1 ref | Owns the merge standard and remote PR merges: merge commit default, hard gates, explicit authorization, no branch deletion |
+| `git-issues` | 1.0.7 | Git and repository +1 ref | Creates, triages and updates repository issues when explicitly requested; titles carry the workflow prefix |
 | `repo-setup` | 1.0.0 | Git and repository +2 ref | Audits and creates the standard repository files, from detected values only |
 | `define-the-outcome` | 1.0.1 | Understanding and planning | Turns an ambiguous request into a precise, testable outcome before implementation |
 | `contract-and-migration` | 1.0.4 | Engineering domains | Guides safe evolution of API, CLI, configuration, schema and persisted contracts |
-| `skill-evaluation` | 1.0.2 | Orchestration +1 ref | Evaluates catalog routing and composition with representative tasks and evidence |
+| `skill-evaluation` | 1.0.3 | Orchestration +1 ref | Evaluates catalog routing and composition with representative tasks and evidence |
 | `ci-cd` | 1.0.4 | Engineering domains | Designs, reviews and troubleshoots provider-agnostic CI/CD workflows |
-| `git-tree` | 1.0.0 | Git and repository | Inspects all local and remote branches and groups them into a tree by naming prefixes |
-| `low-level-engineering` | 1.0.1 | Engineering domains | Investigates how software executes through memory, CPU, ABI, compilers and runtimes |
-| `database-engineering` | 1.0.1 | Engineering domains | Analyzes schemas, queries, migrations, indexes, transactions, locks and integrity |
+| `git-tree` | 1.0.1 | Git and repository | Inspects all local and remote branches and groups them into a tree by naming prefixes |
+| `low-level-engineering` | 1.0.2 | Engineering domains | Investigates how software executes through memory, CPU, ABI, compilers and runtimes |
+| `database-engineering` | 1.0.2 | Engineering domains | Analyzes schemas, queries, migrations, indexes, transactions, locks and integrity |
 | `api-contracts` | 1.0.2 | Engineering domains | Designs and verifies HTTP, event, schema, CLI and service contracts |
 | `backward-compatibility` | 1.0.0 | Engineering domains | Compares current and proposed behavior across APIs, configuration, schemas and data formats |
 | `dependency-audit` | 1.0.0 | Engineering domains | Reviews direct and transitive dependencies: versions, licenses, vulnerabilities, provenance |
 | `observability` | 1.0.1 | Engineering domains | Designs and uses structured logs, metrics, traces, correlation identifiers and alerts |
 | `configuration-management` | 1.0.2 | Engineering domains | Manages configuration sources, defaults, validation, precedence and secret references |
-| `release-engineering` | 1.0.4 | Engineering domains | Plans and executes versioned releases, artifacts, tags, publication and rollback |
-| `performance-engineering` | 1.0.2 | Engineering domains | Measures and improves performance with profiling, benchmarks and regression checks |
+| `release-engineering` | 1.0.5 | Engineering domains | Plans and executes versioned releases, artifacts, tags, publication and rollback |
+| `performance-engineering` | 1.0.3 | Engineering domains | Measures and improves performance with profiling, benchmarks and regression checks |
 | `frontend-engineering` | 1.1.0 | Engineering domains | Handles frontend state, rendering, events, forms, loading and error states and API integration |
 | `browser-engineering` | 1.1.0 | Engineering domains | Analyzes the DOM, event loop, rendering pipeline, workers, storage and permissions |
 | `web-performance` | 1.0.1 | Engineering domains | Measures and improves Core Web Vitals, bundles, caching and network waterfalls |
 | `accessibility-engineering` | 1.1.0 | Engineering domains | Implements and verifies semantic HTML, keyboard navigation, focus, ARIA and screen-reader behavior |
 | `modern-web-guidance` | 1.0.0 | Engineering domains | Retrieves current web-platform patterns from the official guidance corpus instead of restating them |
-| `low-level-engineer` | 1.0.0 | Personas | Applies a systems-level perspective to memory, CPU, ABI, compilers, runtimes and operating systems |
-| `database-engineer` | 1.0.0 | Personas | Applies database expertise to modeling, SQL, transactions, indexes, locks and migrations |
-| `performance-engineer` | 1.0.0 | Personas | Focuses on measurement, profiling, benchmarks, latency, throughput and regressions |
-| `release-engineer` | 1.0.1 | Personas | Focuses on versions, changelogs, artifacts, tags, publishing and reproducibility |
 | `platform-engineer` | 1.0.1 | Personas | Focuses on CI/CD, environments, developer tooling and development infrastructure |
 | `project-manager` | 1.0.0 | Personas | Organizes objectives, scope, priorities, dependencies, risks and blockers |
 | `trace-the-call` | 1.0.0 | Utilities | Follows execution from an entry point through calls, events, transformations and side effects |

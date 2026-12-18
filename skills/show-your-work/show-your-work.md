@@ -112,7 +112,7 @@ meet is `verify-before-claiming`. Do not restate their rules here.
 - `blast-radius` — owns the forward-looking impact analysis you may surface as a finding.
 - `dont-dance-for-me` — surfaces disagreement and honest pushback instead of agreement.
 - `subagent-task-as-crazy` — owns the partition; surface it when it shapes the work.
-- `safe-git` — authorization boundaries and anything destructive are never routine steps.
+- `git-safe` — authorization boundaries and anything destructive are never routine steps.
 
 ## Anti-patterns
 

@@ -104,7 +104,7 @@ than stalling the whole task on one question.
 - `understand-before-acting` is the inspection step that answers most unknowns before
   you reach for a question.
 - `research-first` investigates open questions with evidence instead of asking.
-- `safe-git` owns the destructive operations that always require authorization.
+- `git-safe` owns the destructive operations that always require authorization.
 - `verify-before-claiming` forbids asserting an unverified value as if it were known.
 - `show-your-work` is where an inference you made gets stated in one line.
 

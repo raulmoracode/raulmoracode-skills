@@ -141,7 +141,7 @@ deleted, no dependencies installed, no formatting run, no documentation rewritte
 
 Writing the tree to a file happens only because the user asked for it, and then it is
 one file at a destination you have confirmed. Anything else the user asks to change is a
-different task, with its own authorization — see `safe-git` and `minimal-changes`.
+different task, with its own authorization — see `git-safe` and `minimal-changes`.
 
 ## Secrets
 

@@ -13,7 +13,7 @@ Work from the shape of the request, not from a skill you already had in mind:
   then add others only under the rules in the entry's step 3. Read "Working the pairs that
   overlap" below before loading two skills that sound similar.
 - **It is a request to build something new that no skill names.** Start with
-  `understand-before-acting`, then `software-engineer`, which routes onward from there.
+  `understand-before-acting`, then let `raulmoracode-mode` name the owner.
 - **It is really a question, not a task.** `how` if the answer is in the code, `why` if it
   is in the history, `research-first` if it is in the world, `read-the-f-docs` if it is in
   the documentation, `project-structure` if it is in the layout.
@@ -77,7 +77,7 @@ These get confused most often. When two apply, load both — they do different w
 | `git-workflow` / `git-pr` | The full flow. The pull request stage alone. |
 | `git-workflow` / `git-merge` | The flow ends at the pull request. `git-merge` merges it under the standard. |
 | `git-pr` / `git-merge` | Prepare and verify the pull request. Execute the merge. |
-| `safe-git` / `git-merge` | Local history and recovery. The remote pull request merge. |
+| `git-safe` / `git-merge` | Local history and recovery. The remote pull request merge. |
 | `git-workflow` / `software-engineer` | The Git/GitHub flow around a committed change. The engineering posture inside it. |
 | `git-workflow` / `code` | The flow and its gates. The implementation craft inside it. |
 | `plan-before-coding` / `software-architect` | Plan sequences this task. Architecture evaluates the design. |
@@ -149,18 +149,6 @@ These get confused most often. When two apply, load both — they do different w
   simplest architecture that fits.
 - **software-engineer** — the practical working posture across implement, debug, maintain
   and validate; routes to the specific skills.
-
-- **low-level-engineer** — the systems-level posture for hardware, runtime and
-  architecture-dependent behavior.
-
-- **database-engineer** — the database posture: modeling, SQL, transactions, indexes, locks
-  and query performance.
-
-- **performance-engineer** — the measurement posture: profiling, benchmarks, latency,
-  throughput and regressions.
-
-- **release-engineer** — the release posture: versions, changelogs, artifacts, tags,
-  publishing and reproducibility.
 
 - **platform-engineer** — the platform posture: CI/CD, environments, developer tooling and
   development infrastructure.
@@ -256,7 +244,7 @@ These get confused most often. When two apply, load both — they do different w
 - **git-workflow** — default owner of any committed change: issue → branch, implementation
   handoff → verification → pull request, with the 29-label policy; the flow ends at the
   pull request.
-- **safe-git** — protect repository state and uncommitted work; destructive operations need
+- **git-safe** — protect repository state and uncommitted work; destructive operations need
   authorization.
 - **git-branch** — branch lifecycle and isolation; branches start from updated `main`
   and follow the mandatory prefix table and fixed name format.

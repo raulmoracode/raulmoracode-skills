@@ -9,7 +9,7 @@ role: specialist
 direct-invocation: yes
 support-limit: 0-2
 max-depth: 1
-supports: [`ci-cd`, `safe-git`]
+supports: [`ci-cd`, `git-safe`]
 ```
 
 Operational metadata only; related skills are conceptual unless listed here.
@@ -23,7 +23,9 @@ users and a path back. A pipeline executes releases; this skill decides what a r
 means and proves that each one is what it claims to be before anyone consumes it.
 
 **Core rule:** every release is one immutable artifact built from one known revision,
-and nothing about it may require reconstructing the workspace afterwards.
+and a published version is a promise to whoever installs it: artifact, version, notes
+and status must describe one thing before anything is published. Nothing about a
+release may require reconstructing the workspace afterwards.
 
 ## When to use
 
@@ -51,10 +53,12 @@ Do not use to:
 
 ### 1. Fix the release identity first
 
-Write down the version, the target revision, the tag name, the package names and the
-artifact names before building anything. Every later step refers to this identity: the
-changelog, the checksums, the registry entry, the rollout and the rollback. An identity
-invented after the build describes whatever happened; it does not constitute a release.
+One accountable person answers for the release even when the labor is shared; they own
+the final status language and the decision to delay. Write down the version, the target
+revision, the tag name, the package names and the artifact names before building
+anything. Every later step refers to this identity: the changelog, the checksums, the
+registry entry, the rollout and the rollback. An identity invented after the build
+describes whatever happened; it does not constitute a release.
 
 ### 2. Derive the version from the diff
 
@@ -124,8 +128,6 @@ record is what someone reconstructs the release from once memory has moved on.
   release reads; nothing environment-specific is baked into the artifact.
 - `dependency-audit` — supplies license and vulnerability findings that may block or
   annotate a release.
-- `release-engineer` — the working posture that applies this skill: versions,
-  changelogs, artifacts, tags, publishing and rollback.
 - `inspect-the-artifact` — opens the built artifact itself: contents, metadata and
   reproducibility, so a release ships what the source promised.
 - `repo-setup` — supplies an empty `CHANGELOG.md` when the repository has none; the

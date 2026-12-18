@@ -3,7 +3,7 @@
 Read-only commands for reconstructing prior context, used by `how-was-last-night`.
 Run what the step needs, read the output, and stop when the state is clear. Every
 command here is non-destructive: none writes, none moves a ref, none touches the
-working tree. Anything that does is the job of `safe-git`, with authorization.
+working tree. Anything that does is the job of `git-safe`, with authorization.
 
 ## Start here
 

@@ -88,7 +88,7 @@ not cost an extra read.
 | "Merge a pull request" / "land this reviewed PR" | `git-merge` |
 | "Create an issue" / "file a bug" | `git-issues` |
 | "Start a branch" / "move this work aside" | `git-branch` |
-| "Reset" / "rebase" / "undo" / "my git is a mess" | `safe-git` |
+| "Reset" / "rebase" / "undo" / "my git is a mess" | `git-safe` |
 | "What did we do last time?" / resuming after a break | `how-was-last-night` |
 | "The docs are wrong" / "update the README" | `mom-always-say-the-same` |
 | "Show me the branch landscape" / what branches exist | `git-tree` |
@@ -106,11 +106,6 @@ not cost an extra read.
 | "Only happens in the browser" / DOM, event loop, rendering, storage, workers | `browser-engineering` |
 | "The page is slow" / Core Web Vitals, bundles, caching, waterfalls | `web-performance` |
 | "Is this accessible?" / keyboard, focus, ARIA, screen readers | `accessibility-engineering` |
-| Systems-level posture: memory, CPU, ABI, compilers, runtimes | `low-level-engineer` |
-| Database posture: modeling, SQL, transactions, indexes, locks | `database-engineer` |
-| Performance posture: measurement, profiling, benchmarks, regressions | `performance-engineer` |
-| Release posture: versions, artifacts, tags, publishing, rollback | `release-engineer` |
-| Platform posture: CI/CD, environments, tooling, developer infrastructure | `platform-engineer` |
 | "Set up or fix the pipeline" / CI jobs, runners, gates, promotion, rollback | `ci-cd` |
 | "Organize this work" / objectives, scope, priorities, dependencies, blockers | `project-manager` |
 | "Follow this call" / trace an execution path end to end | `trace-the-call` |
@@ -208,7 +203,7 @@ owners of each concern are:
   implementation handoff → verification → pull request, with the 29-label policy. The
   flow ends at the pull request; merges go to `git-merge`.
 - `git-issues`, `git-branch`, `git-pr` — the stages `git-workflow` composes, each within
-  its own scope and authorization rules. `safe-git` — repairing repository state when
+  its own scope and authorization rules. `git-safe` — repairing repository state when
   something has gone wrong.
 - `git-merge` — owner of remote pull request merges and the merge standard. A handoff from
   `git-pr` or `git-workflow` once a pull request is ready, not a support of either.
@@ -221,7 +216,7 @@ owners of each concern are:
 
 Standing rules that apply to orchestrated work without loading another skill:
 
-- Preserve the user's uncommitted work. See `safe-git` before anything destructive.
+- Preserve the user's uncommitted work. See `git-safe` before anything destructive.
 - Never push, merge, publish, comment or close anything without explicit authorization.
   Authorization for a merge names the pull request.
 - Report only what was executed. A check that could not run is reported as not run.

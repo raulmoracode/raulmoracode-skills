@@ -26,7 +26,8 @@ This skill is the descent: it takes a symptom that survived source-level reasoni
 follows it to the mechanism producing it, with a measurement at every step.
 
 **Core rule:** descend to the layer that actually produces the observed behavior, and
-prove the explanation with a measurement rather than with plausibility.
+prove the explanation with a measurement rather than with plausibility; a source-level
+story is never evidence of a machine-level mechanism.
 
 ## When to use
 
@@ -126,8 +127,6 @@ with the probe that would confirm it.
   instructions, memory, scheduling and the runtime.
 - `read-the-f-docs` — owns version-specific documentation for compilers, runtimes,
   kernels and drivers; a flag semantic recalled from memory is not evidence.
-- `low-level-engineer` — the working posture that applies this skill: systems-level
-  reasoning about memory, CPU, GPU, ABI, compilers, runtimes and operating systems.
 
 ## Anti-patterns
 

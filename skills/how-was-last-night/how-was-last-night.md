@@ -103,7 +103,7 @@ what it tells you. Every command listed there is read-only.
 
 ## Interaction with other skills
 
-- `safe-git` — owns repository safety. This skill only reads; never reset, checkout
+- `git-safe` — owns repository safety. This skill only reads; never reset, checkout
   over, restore, stash-pop or clean in order to reconstruct history.
 - `understand-before-acting` — inspects the environment when the change is clean;
   this one reconstructs where prior work stopped.

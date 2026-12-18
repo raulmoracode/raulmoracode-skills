@@ -152,7 +152,7 @@ obtain it privately instead of pasting it.
 - `git-branch` — owns branch naming; a branch born from an issue keeps the issue's title
   prefix (`feat: User auth` → `feat/user-auth` standalone, `feat/123-user-auth` in the
   full flow).
-- `safe-git` — owns repository state and any destructive operation. Issue work never
+- `git-safe` — owns repository state and any destructive operation. Issue work never
   touches branches or history; if it appears to need to, that is a separate task.
 - `debug-properly` — owns reproduction and root cause. A filed bug is the artifact, not
   the investigation.

@@ -35,7 +35,7 @@ the full flow. For the complete code-change flow — issue, branch, implementati
 request — use `git-workflow`; this skill covers only the PR at the end of it.
 
 Do not use to: the complete flow → `git-workflow`; a merge or its authorization →
-`git-merge`; branch lifecycle → `git-branch`; repository safety → `safe-git`; reviewing
+`git-merge`; branch lifecycle → `git-branch`; repository safety → `git-safe`; reviewing
 the diff for defects → `review-your-work`; filing a bug or feature request →
 `git-issues`.
 
@@ -136,7 +136,7 @@ reconstructing a PR for someone who was not in this session.
 - `git-merge` — owns remote PR merges and the merge standard. It revalidates the gates
   and merges under explicit authorization. This skill prepares the PR and leaves it
   unmerged.
-- `safe-git` — owns repository state and the history behind the branch; force-pushing a
+- `git-safe` — owns repository state and the history behind the branch; force-pushing a
   PR branch is its territory, not this skill's.
 - `git-branch` — owns branch naming and base selection; this skill assumes the branch
   exists, is clean and is based on the right line.
@@ -152,7 +152,7 @@ reconstructing a PR for someone who was not in this session.
 
 - Reporting "PR created" after a command that failed or was never run.
 - Claiming CI is green because the previous run was green.
-- Pushing to a branch someone else owns, or force-pushing a PR branch (`safe-git`).
+- Pushing to a branch someone else owns, or force-pushing a PR branch (`git-safe`).
 - Merging or enabling auto-merge because checks passed; a merge belongs to `git-merge`.
 - Building the body by concatenating commit messages.
 - Using `Fixes` instead of `Closes` to link the issue.
