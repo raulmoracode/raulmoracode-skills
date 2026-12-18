@@ -80,7 +80,7 @@ Know what you are standing on before you build on it:
 
 - Uncommitted changes, staged, unstaged and untracked. These are someone's work —
   yours or the user's. Never discard, stash away or overwrite them to simplify your
-  own task; `safe-git` owns that protection.
+  own task; `git-safe` owns that protection.
 - The current branch, whether the tree is ahead or behind, and whether a rebase, merge
   or cherry-pick is in progress.
 - Whether the tree was already broken. Run the project's check command once, so you
@@ -134,7 +134,7 @@ to get wrong, in which case investigate or ask before editing.
 - `why` — explains the rationale behind code you have just read.
 - `project-structure` — when the task needs a written map of what lives where, rather
   than context held in your head. It produces the tree; this skill gathers enough to act.
-- `safe-git` — owns protection of uncommitted work and destructive operations.
+- `git-safe` — owns protection of uncommitted work and destructive operations.
 - `code` — the implementation craft, once the context is in hand.
 
 ## Anti-patterns

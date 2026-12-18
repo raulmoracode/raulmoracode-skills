@@ -26,7 +26,7 @@ as for a migration.
 standard in `references/merge-standard.md`, and only when the request names that merge.
 Green checks, an approval and a clean diff are inputs to the decision, never the
 authorization for it. The local `git merge` command is not this skill's subject;
-`safe-git` owns it. Small changes do not get a lighter standard; the gates scale with
+`git-safe` owns it. Small changes do not get a lighter standard; the gates scale with
 the repository's policy, not with the author's confidence.
 
 ## When to use
@@ -41,7 +41,7 @@ the repository's policy, not with the author's confidence.
 
 Do not use to:
 
-- Run a local `git merge`, rebase, cherry-pick, reset or conflict recovery → `safe-git`.
+- Run a local `git merge`, rebase, cherry-pick, reset or conflict recovery → `git-safe`.
 - Create or update the PR, its title, its body or its CI status → `git-pr`.
 - Create, rename or delete branches → `git-branch`.
 - Create, close, reopen or triage issues → `git-issues`.
@@ -295,7 +295,7 @@ Stop and report, without merging, when:
   flag and leaves the local branch alone.
 - `git-issues` — owns issue creation, updates and state; this skill verifies closure but
   never closes or reopens an issue.
-- `safe-git` — owns local state, local merges, rebases, resets and recovery; this skill
+- `git-safe` — owns local state, local merges, rebases, resets and recovery; this skill
   never fetches, switches or updates the local repository.
 - `release-engineering` — owns tags, versions, publishing and rollback; this skill only
   reports deployment triggers it observed.

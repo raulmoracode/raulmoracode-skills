@@ -12,7 +12,7 @@ applies.
   waive the hard gates below.
 - It covers GitHub pull requests merged through `gh`. It does not cover local `git
   merge`, rebase, cherry-pick, conflict resolution, branch deletion, release tagging or
-  deployment. Those belong to `safe-git`, `git-branch` and `release-engineering`.
+  deployment. Those belong to `git-safe`, `git-branch` and `release-engineering`.
 - It does not approve reviews, close or reopen issues, delete branches or deploy. Those
   are separate actions with separate authorization; the merge verifies the issue's state
   and reports deployment triggers, nothing more.
@@ -37,7 +37,7 @@ applies.
 | Message | Merge commit subject is the PR title; body is the PR body, including summary, testing, risk and `Closes #N`. Squash follows the same shape. Rebase cannot rewrite messages at merge, so every landed commit must already comply. |
 | Issue | `Closes #N` for each issue the PR actually closes; `Refs #N` for related issues that stay open. Closure is verified after the merge, never performed by hand. |
 | Branch | This skill never deletes a branch and never passes `--delete-branch`. It reports `delete_branch_on_merge`; a remote branch that disappears is checked against that setting, a local branch is left untouched. |
-| Local state | No fetch, pull, switch, merge, rebase or reset. The local repository is reported as untouched; `safe-git` owns it. |
+| Local state | No fetch, pull, switch, merge, rebase or reset. The local repository is reported as untouched; `git-safe` owns it. |
 | Post-merge | Verify PR state, merge commit, message, parents, issue closure, checks on the merge SHA, deploy triggers, branch state and local state. |
 | Exceptions | Only with explicit authorization, a documented reason and a written record. Never for a hard gate, never silent, never a repeated convenience. |
 
@@ -167,7 +167,7 @@ to report, not an implied approval.
   times with a short wait, then stop if it stays unknown. Do not poll indefinitely.
 - `CONFLICTING` or `mergeStateStatus: DIRTY` means the merge would need conflict
   resolution. That is local history work, not a merge decision; stop and route it to
-  `safe-git` or `git-branch`.
+  `git-safe` or `git-branch`.
 - `BEHIND` stops when the repository requires branches to be up to date. Updating the
   branch changes its head and requires a new review and authorization; do not update it
   here.
@@ -227,7 +227,7 @@ repository requires and a new authorization covers it.
 Base movement is different: the head can stay the same while the base advances. That
 does not void the authorization by itself, but it reopens mergeability and may make the
 branch behind. Re-read the state; if the repository requires up to date, stop and route
-the update to `git-branch` and `safe-git`; the update changes the head, so reauthorize
+the update to `git-branch` and `git-safe`; the update changes the head, so reauthorize
 afterwards.
 
 ## Head SHA pinning and race handling
@@ -325,7 +325,7 @@ Read each result:
   deleted.
 - **Local state.** No fetch, pull or switch was run. `git status --short --branch` is
   read-only, and its ahead/behind counts use the last fetch, not the merge. Report the
-  local repository as untouched; `safe-git` owns any later sync.
+  local repository as untouched; `git-safe` owns any later sync.
 
 ## Exception and deviation record
 

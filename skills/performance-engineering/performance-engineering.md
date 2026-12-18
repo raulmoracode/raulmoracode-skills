@@ -84,10 +84,12 @@ cost is saturation, contention, dependency latency or repeated wasted work.
 
 ### 4. State a hypothesis that can fail
 
-Write the predicted effect before editing: which resource, which operation, the
-expected delta and the mechanism linking the change to the number. Removing a duplicate
-parse from a request path should cut its CPU by roughly the share that step owns; that
-is a hypothesis. Something should feel faster is a wish.
+State a hypothesis that can fail, and price it before writing it: which resource, which
+operation, the expected delta, the mechanism linking the change to the number and the
+complexity it adds. Removing a duplicate parse from a request path should cut its CPU
+by roughly the share that step owns; that is a hypothesis. An optimization is not
+approved because its explanation sounds plausible — when the expected gain sits inside
+the noise or the price outweighs the benefit, recommend not doing it and say why.
 
 If the prediction misses, the model is wrong. Return to the profile instead of stacking
 another change on an unexplained result.
@@ -126,8 +128,6 @@ next investigation starts from evidence rather than rebuilding the setup.
   makes a benchmark valid.
 - `web-performance` — the web-specific measurement surface: Core Web Vitals, bundle
   size, loading order, caching and network waterfalls.
-- `performance-engineer` — the working posture that applies this skill: measurement,
-  profiling, benchmarks and regression discipline.
 
 ## Anti-patterns
 

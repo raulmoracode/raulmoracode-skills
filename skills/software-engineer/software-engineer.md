@@ -68,23 +68,9 @@ The things no skill will do for you:
 
 ## Interaction with other skills
 
-Load the owner of the concern rather than improvising the process here.
-
-| The work is | Load |
-| --- | --- |
-| Orienting in an unfamiliar repository, or needing the layout described | `understand-before-acting`, `project-structure` |
-| Writing or changing code | `code`, `follow-project-conventions` |
-| Something is broken and the cause is unknown | `debug-properly` |
-| Designing a boundary, pattern or structure | `software-architect` |
-| Untrusted input, auth, secrets, dependencies | `security-first` |
-| Designing tests | `dad-always-say-the-same` |
-| Running checks and reporting results | `test-before-finishing` |
-| Reviewing the finished diff | `review-your-work` |
-| Keeping code, docs and comments consistent | `mom-always-say-the-same` |
-| A hard decision you are unsure about | `dont-dance-for-me` |
-| Hardware, runtime, database, performance, release or platform specifics | the matching domain persona: `low-level-engineer`, `database-engineer`, `performance-engineer`, `release-engineer`, `platform-engineer` |
-| Objectives, scope, priorities, dependencies, risks or blockers | `project-manager` |
-| A detail you cannot determine yourself | `dont-ask-shit` |
+Route the concern through `raulmoracode-mode`; it owns the routing table and names the
+owner for each kind of work. This skill keeps the practical working posture and
+judgment, not a second routing copy.
 
 ## Anti-patterns
 

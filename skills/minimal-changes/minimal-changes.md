@@ -58,7 +58,7 @@ Required and consequential changes go in the diff. Optional findings go in your 
 
 - **Uncommitted work belongs to the user.** Read the status and the diff before you
   edit. If a file you must touch already has changes, keep them and add yours on top.
-  Never restore, stash, check out, or run a formatter over them. See `safe-git` before
+  Never restore, stash, check out, or run a formatter over them. See `git-safe` before
   anything destructive.
 - **Existing behavior survives** unless the request changes it. Do not improve error
   messages, rename parameters, swap a library call for an equivalent one, or change a
@@ -129,7 +129,7 @@ silently hides a decision you made on their behalf.
   reformatting files you were not asked to touch.
 - `mom-always-say-the-same` — owns cross-artifact consistency; a documentation sweep a
   change forces is required work, and it still ships in this diff.
-- `safe-git` — owns protecting uncommitted work and any destructive git operation.
+- `git-safe` — owns protecting uncommitted work and any destructive git operation.
 - `review-your-work` — owns the full review of the finished diff.
 
 ## Anti-patterns

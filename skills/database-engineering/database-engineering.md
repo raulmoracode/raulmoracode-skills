@@ -28,8 +28,9 @@ schema diagram. Every claim it makes about a query or a change should trace to a
 a row count, a lock mode or a measured timing.
 
 **Core rule:** justify every schema, query, index and migration decision with the data,
-access pattern and concurrency it will actually meet, and know what undoing it would
-cost before the change starts.
+access pattern and concurrency it will actually meet; treat stored data as the durable
+artifact that outlives deployments, reason in row counts, lock modes and transaction
+lifetimes, and know what undoing the change would cost before it starts.
 
 ## When to use
 
@@ -119,8 +120,6 @@ Record what ran, on what data, and what remains unchecked.
   about the data.
 - `low-level-engineering` — explains buffer management, write-ahead logging and page
   behavior when a plan or a timing cannot be explained from SQL.
-- `database-engineer` — the working posture that applies this skill: data modeling, SQL,
-  transactions, indexes, locks and query performance.
 
 ## Anti-patterns
 

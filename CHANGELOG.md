@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** cleaned up catalog skill identities. Removed the four persona wrapper
+  skills — `performance-engineer`, `database-engineer`, `release-engineer` and
+  `low-level-engineer` — and absorbed their unique judgment into the owning domain skills:
+  `performance-engineering` (`1.0.3`) prices a change against its baseline instead of
+  approving a plausible explanation; `database-engineering` (`1.0.2`) treats stored data
+  as the durable artifact and reasons in row counts, lock modes and transaction
+  lifetimes; `release-engineering` (`1.0.5`) treats a published version as a promise
+  with one accountable owner; `low-level-engineering` (`1.0.2`) refuses a plausible
+  story without low-level evidence. `software-engineer` (`1.1.0`) drops its duplicated
+  routing table and points at `raulmoracode-mode`, keeping its posture and judgment.
+- **Breaking:** renamed `safe-git` to `git-safe` (`1.1.0`) across the catalog. Updated
+  every mention in the surviving skills, `README.md`, `skill-selection.md`, the three
+  references (`how-was-last-night`, `git-merge`, `skill-evaluation`) and the
+  `Composition` supports of `git-branch` and `release-engineering`. Bumped every skill
+  whose file changed (`blast-radius`, `dont-ask-shit`, `dont-f-my-tokens`, `git-branch`,
+  `git-issues`, `git-merge`, `git-pr`, `git-tree`, `git-workflow`,
+  `how-was-last-night`, `minimal-changes`, `project-structure`,
+  `release-engineering`, `review-your-work`, `show-your-work`, `simplify`,
+  `skill-evaluation`, `understand-before-acting`, `raulmoracode-mode` `1.5.0`).
+  Corrected `references/skill-selection.md` so new work routes through
+  `raulmoracode-mode`. `catalog-version.json` moves to `2.0.0` for the breaking identity
+  change.
+
 ### Added
 
 - Added `architecture-decision-records` (`1.0.0`) as the owner of lightweight ADRs:

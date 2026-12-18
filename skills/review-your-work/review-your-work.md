@@ -50,7 +50,7 @@ started from, and say which ref you used. Never guess which lines are yours.
 A surprising result here is information, not noise. If the diff contains files you do
 not remember touching, or is much larger than the task deserved, stop and understand
 it before you review anything else. Something happened that you did not authorize;
-`safe-git` decides what to do about repo state.
+`git-safe` decides what to do about repo state.
 
 ## Process
 
@@ -139,7 +139,7 @@ to look at.
 - `code` — owns the craft of the implementation; a finding about how it is written
   goes there.
 - `unslop` — owns detection of low-quality generated output in your own diff.
-- `safe-git` — owns what to do when the diff contains changes you did not intend.
+- `git-safe` — owns what to do when the diff contains changes you did not intend.
 
 ## Anti-patterns
 

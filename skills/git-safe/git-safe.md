@@ -1,5 +1,5 @@
 ---
-name: safe-git
+name: git-safe
 description: "Protects repository state and uncommitted work during any Git operation. Use before or after a reset, rebase, checkout, restore, clean, stash, branch deletion, history rewrite or force push, and whenever the working tree is dirty or you are unsure what a command will destroy. Inspects status first, makes work safe before acting, triages destructive commands, verifies the result of each operation, and recovers losses through the reflog, stash and ORIG_HEAD."
 ---
 ## Composition
@@ -14,7 +14,7 @@ supports: []
 
 Operational metadata only; related skills are conceptual unless listed here.
 
-# Safe git
+# Git safe
 
 Every state-changing Git command is a bet on what the repository currently looks like.
 Most data loss in agent sessions comes from a command that was reasonable against the

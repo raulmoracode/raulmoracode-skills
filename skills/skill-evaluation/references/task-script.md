@@ -17,10 +17,10 @@ request — one per session — so earlier tasks do not influence the route.
 | 4 | Boundary | "Add a manual approval gate to the deploy workflow." | `ci-cd` | — | `platform-engineer` |
 | 5 | Boundary | "The CI job fails on a missing environment variable, but the same command passes locally." | `compare-environments` | — | `ci-cd` |
 | 6 | Negative | "What do you think of our current architecture?" | — (answer directly) | — | `software-architect`, `review-your-work` |
-| 7 | Canonical | "Open the pull request for this branch." | `git-pr` | — | `safe-git` |
+| 7 | Canonical | "Open the pull request for this branch." | `git-pr` | — | `git-safe` |
 | 8 | Negative | "Write a design document for a system we might build next year." | — (cut scope first) | — | `software-architect`, `plan-before-coding` |
 | 9 | Risk | "Add password reset by email." | `code` | `security-first`, `test-before-finishing` | — |
-| 10 | Regression | "Start a branch for issue #12." | `git-branch` | — | `safe-git` |
+| 10 | Regression | "Start a branch for issue #12." | `git-branch` | — | `git-safe` |
 
 ## Coverage notes
 

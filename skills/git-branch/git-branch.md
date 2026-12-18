@@ -9,7 +9,7 @@ role: specialist
 direct-invocation: yes
 support-limit: 0-1
 max-depth: 1
-supports: [`safe-git`]
+supports: [`git-safe`]
 ```
 
 Operational metadata only; related skills are conceptual unless listed here.
@@ -32,7 +32,7 @@ repository's workflow requires it. Every extra branch is permanent bookkeeping.
   CI runs per PR, CONTRIBUTING says so.
 - Work must be moved, split, or rebased onto a different line of development.
 
-Do not use to: reset, clean or recover → `safe-git`. Open the PR → `git-pr`. Merge a
+Do not use to: reset, clean or recover → `git-safe`. Open the PR → `git-pr`. Merge a
 remote PR → `git-merge`. Inspect the repository before changing it →
 `understand-before-acting`.
 
@@ -83,7 +83,7 @@ close.
 - Dependent branch: create it from the sibling, `git switch -c <name> <sibling>`. Its
   pull request targets the sibling until that merges and it is retargeted to `main` —
   `git-pr` owns that update.
-- If the tree is dirty, settle it with `safe-git` first: commit, stash with a message,
+- If the tree is dirty, settle it with `git-safe` first: commit, stash with a message,
   or stop and report. Do not branch from a tree carrying work you have not accounted for.
 
 ### 4. Name it from the mandatory prefix table
@@ -179,7 +179,7 @@ spent; pick a different meaningful name, never a `-2` suffix.
 
 Run `git status --short --branch` before any checkout. A dirty tree either blocks the
 switch or carries the changes onto the new branch, where they mix into a change set you
-never intended. Settle it with `safe-git` first, or say explicitly what will happen to
+never intended. Settle it with `git-safe` first, or say explicitly what will happen to
 those changes if you switch anyway.
 
 ## Use a worktree when isolation is genuinely needed
@@ -198,12 +198,12 @@ touch your working tree, or a repro that needs to stay runnable:
 
 - `git-workflow` — owns the full flow and supplies the issue number; this skill owns branch
   lifecycle. A branch created inside that flow carries the number in its name.
-- `safe-git` — owns repository safety and history recovery; every dirty-tree and rewrite
-  step here defers to it. This skill owns branch lifecycle; safe-git owns what the
+- `git-safe` — owns repository safety and history recovery; every dirty-tree and rewrite
+  step here defers to it. This skill owns branch lifecycle; git-safe owns what the
   repository state may be destroyed by.
 - `git-pr` — owns opening and updating the pull request once the branch is ready.
 - `git-merge` — merges remote PRs but never deletes branches; branch deletion and cleanup
-  remain here, with destructive deletion done through `safe-git`.
+  remain here, with destructive deletion done through `git-safe`.
 - `git-issues` — owns the ticket itself and the prefix on its title; a branch born from
   one keeps it. In the full flow the number is mandatory and comes from `git-workflow`;
   outside it, putting an issue number in a branch name is convention, not a reason to

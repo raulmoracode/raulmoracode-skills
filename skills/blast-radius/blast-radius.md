@@ -101,7 +101,7 @@ Every safeguard you add is itself surface. Do not add three when one is enough.
 Say who is affected, what breaks, how it will be detected, in what order it ships,
 and how it is rolled back. If the answer is "this cannot be reversed", get explicit
 authorization before proceeding; external actions belong to `git-pr`, `git-issues`
-and `safe-git`.
+and `git-safe`.
 
 ### 8. Re-run the pass as the change grows
 

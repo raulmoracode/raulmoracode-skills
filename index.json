@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "raulmoracode-mode",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "files": ["raulmoracode-mode.md", "references/skill-selection.md"]
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "name": "understand-before-acting",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["understand-before-acting.md"]
     },
     {
@@ -58,12 +58,12 @@
     },
     {
       "name": "how-was-last-night",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["how-was-last-night.md", "references/recovery-commands.md"]
     },
     {
       "name": "blast-radius",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["blast-radius.md", "references/impact-surfaces.md"]
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "name": "project-structure",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": [
         "project-structure.md",
         "references/tree-format.md",
@@ -97,7 +97,7 @@
     },
     {
       "name": "software-engineer",
-      "version": "1.0.4",
+      "version": "1.1.0",
       "files": ["software-engineer.md"]
     },
     {
@@ -107,7 +107,7 @@
     },
     {
       "name": "dont-f-my-tokens",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["dont-f-my-tokens.md"]
     },
     {
@@ -117,17 +117,17 @@
     },
     {
       "name": "dont-ask-shit",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": ["dont-ask-shit.md"]
     },
     {
       "name": "show-your-work",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": ["show-your-work.md"]
     },
     {
       "name": "simplify",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": ["simplify.md"]
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "name": "minimal-changes",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": ["minimal-changes.md"]
     },
     {
@@ -180,7 +180,7 @@
     },
     {
       "name": "review-your-work",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": [
         "review-your-work.md",
         "references/review-passes.md",
@@ -207,32 +207,32 @@
     },
     {
       "name": "git-workflow",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "files": ["git-workflow.md", "references/labels.md"]
     },
     {
-      "name": "safe-git",
-      "version": "1.0.3",
-      "files": ["safe-git.md"]
+      "name": "git-safe",
+      "version": "1.1.0",
+      "files": ["git-safe.md"]
     },
     {
       "name": "git-branch",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "files": ["git-branch.md"]
     },
     {
       "name": "git-pr",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "files": ["git-pr.md", "references/pr-template.md"]
     },
     {
       "name": "git-merge",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": ["git-merge.md", "references/merge-standard.md"]
     },
     {
       "name": "git-issues",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "files": ["git-issues.md", "references/issue-templates.md"]
     },
     {
@@ -242,7 +242,7 @@
     },
     {
       "name": "skill-evaluation",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["skill-evaluation.md", "references/task-script.md"]
     },
     {
@@ -252,17 +252,17 @@
     },
     {
       "name": "git-tree",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "files": ["git-tree.md"]
     },
     {
       "name": "low-level-engineering",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": ["low-level-engineering.md"]
     },
     {
       "name": "database-engineering",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": ["database-engineering.md"]
     },
     {
@@ -292,12 +292,12 @@
     },
     {
       "name": "release-engineering",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "files": ["release-engineering.md"]
     },
     {
       "name": "performance-engineering",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": ["performance-engineering.md"]
     },
     {
@@ -324,26 +324,6 @@
       "name": "modern-web-guidance",
       "version": "1.0.0",
       "files": ["modern-web-guidance.md"]
-    },
-    {
-      "name": "low-level-engineer",
-      "version": "1.0.0",
-      "files": ["low-level-engineer.md"]
-    },
-    {
-      "name": "database-engineer",
-      "version": "1.0.0",
-      "files": ["database-engineer.md"]
-    },
-    {
-      "name": "performance-engineer",
-      "version": "1.0.0",
-      "files": ["performance-engineer.md"]
-    },
-    {
-      "name": "release-engineer",
-      "version": "1.0.1",
-      "files": ["release-engineer.md"]
     },
     {
       "name": "platform-engineer",

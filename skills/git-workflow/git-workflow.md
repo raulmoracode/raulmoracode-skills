@@ -52,7 +52,7 @@ anything else.
 - Creating labels is a repository-configuration write. Every label created is named in the
   final report.
 - Never commit to the default branch. If the change is already there, stop and repair the
-  state with `safe-git` before continuing.
+  state with `git-safe` before continuing.
 - If a stage cannot be completed — no permission to create issues, issues disabled, no
   push access — stop and report. Never fall back silently to a branch without an issue
   number or to a pull request without an issue.
@@ -74,7 +74,7 @@ Read the state before writing anything:
 - `gh auth status`, so a missing scope or login fails before the first external write.
 
 Classify the change: one type from the title prefix, zero to two affected areas, and a
-risk level. If the working tree is dirty, settle it with `safe-git` before creating
+risk level. If the working tree is dirty, settle it with `git-safe` before creating
 anything.
 
 ### 2. Create or reuse the issue
@@ -203,7 +203,7 @@ secrets, customer data or internal hostnames in a public issue or pull request.
   This skill owns the flow around it.
 - `git-merge` — owns remote PR merges and their authorization. This flow prepares the PR
   and applies its labels; `git-merge` verifies the merge standard and merges.
-- `safe-git` — owns repository safety, dirty trees, rebases, resets and history repair.
+- `git-safe` — owns repository safety, dirty trees, rebases, resets and history repair.
   Any destructive step in the flow defers to it.
 - `code` — owns implementation for a feature or a behavior change inside this flow.
 - `debug-properly` — owns diagnosis and the fix for a defect inside this flow.

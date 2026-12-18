@@ -89,7 +89,7 @@ When a unit passes the test, keep it and stop revisiting it.
 - **Evidence.** If you claim a result, the claim keeps the evidence
   `verify-before-claiming` requires, and invented output stays forbidden.
 - **User authorization and repo state.** Never simplify away a confirmation before a
-  destructive or external action → `safe-git`.
+  destructive or external action → `git-safe`.
 
 ## Interaction with other skills
 

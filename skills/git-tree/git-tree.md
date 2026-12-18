@@ -41,7 +41,7 @@ Do not use to:
 
 - Create, name, switch, rename, rebase or delete a branch → `git-branch`.
 - Reconstruct what previous work changed or where it stopped → `how-was-last-night`.
-- Remove branches, prune refs or force-update anything → `safe-git`.
+- Remove branches, prune refs or force-update anything → `git-safe`.
 - Decide whether a branch's diff is the change that was asked for → `minimal-changes`.
 
 ## Process
@@ -122,7 +122,7 @@ branch lifecycle work or a destructive ref change, each with its own checks.
   rebasing, deleting. This skill only reads the refs those operations leave behind.
 - `how-was-last-night` — reconstructs what was done and where work stopped; this
   skill answers what exists, not what happened.
-- `safe-git` — owns repository safety and destructive commands; nothing in a tree
+- `git-safe` — owns repository safety and destructive commands; nothing in a tree
   report authorizes deleting or pruning a ref.
 - `minimal-changes` — owns the scope of a diff; membership in the tree never argues
   that one branch's diff belongs in the current change.
@@ -144,4 +144,4 @@ once, grouped by a prefix the repository actually uses or under an explicit
 unprefixed label; local and remote are distinguished, the current branch and gone
 upstreams are marked, and the report states which remote, fetch and base the view
 came from. Nothing in the text implies ancestry from the grouping, and any change to
-a branch is left to `git-branch` and `safe-git`.
+a branch is left to `git-branch` and `git-safe`.
