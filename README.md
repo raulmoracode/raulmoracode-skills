@@ -60,7 +60,7 @@ rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.6.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work |
+| `raulmoracode-mode` | 1.7.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.0 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.0.4 | Understanding and planning +1 ref | Investigates the environment before any change is made |

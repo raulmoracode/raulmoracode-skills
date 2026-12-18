@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Restored the `platform-engineer` routing row in `raulmoracode-mode` (`1.7.0`): the
+  identity cleanup dropped it along with the four persona rows, leaving the catalog's
+  platform posture without a direct trigger despite still being listed in README and
+  `references/skill-selection.md`.
+
 ### Changed
 
 - Added lookup references for git-adjacent, domain and utility skills with no
