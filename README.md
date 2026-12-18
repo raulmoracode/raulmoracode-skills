@@ -55,13 +55,14 @@ OpenCode then:
 
 ## Skills
 
-70 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
+71 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
 rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.2.1 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
+| `raulmoracode-mode` | 1.3.0 | Orchestration +1 ref | Central orchestrator for AI-assisted work |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
+| `skill-authoring` | 1.0.0 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.0.2 | Understanding and planning | Investigates the environment before any change is made |
 | `plan-before-coding` | 1.0.2 | Understanding and planning | Produces a practical implementation plan before non-trivial code is written |
 | `research-first` | 1.0.3 | Understanding and planning | Answers open questions with evidence before a decision is made |
@@ -243,18 +244,23 @@ Rules (enforced by `scripts/validate.mjs`):
 
 ## Adding or updating a skill
 
-1. Create or edit `skills/<name>/<name>.md` (plus optional reference files), including
-   its compact `## Composition` contract.
+Load `skill-authoring` for the full procedure: choosing an owner, the entry and
+reference shape, wiring, version bumps and verification. In short:
+
+1. Create or edit `skills/<name>/<name>.md` (plus optional reference files), following
+   the catalog shape and its compact `## Composition` contract.
 2. Update `index.json`: add or edit the entry and **bump its `version`**.
-3. Run `node scripts/validate.mjs` locally and fix anything it reports.
-4. Open a pull request. CI runs the same validation plus a version-bump guard
+3. Wire the inventory in `raulmoracode-mode` routing and `references/skill-selection.md`,
+   `README.md` and `CHANGELOG.md`; bump `catalog-version.json` when the inventory changes.
+4. Run `node scripts/validate.mjs` locally and fix anything it reports.
+5. Open a pull request. CI runs the same validation plus a version-bump guard
    that fails if a skill changed without a version bump.
-5. Merge to `main`. The deploy workflow validates, runs the version-bump guard
+6. Merge to `main`. The deploy workflow validates, runs the version-bump guard
    again, builds `_site/` and publishes it to GitHub Pages automatically. The
    guard runs on both paths, so a commit pushed straight to `main` is checked
    too — it would stop the catalog from being republished rather than shipping a
    changed skill under its old version.
-6. Consumers run `opencode reload` (or restart OpenCode) to pull the new
+7. Consumers run `opencode reload` (or restart OpenCode) to pull the new
    version.
 
 ## Local commands

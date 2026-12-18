@@ -85,6 +85,7 @@ These get confused most often. When two apply, load both — they do different w
 | `api-contracts` / `contract-and-migration` | Design and verify the contract. Sequence its safe evolution across versions. |
 | `platform-engineer` / `ci-cd` | Platform posture over time. The delivery path being changed right now. |
 | `raulmoracode-mode` / `skill-evaluation` | Route the current task. Evaluate whether past routes worked, from observed runs. |
+| `skill-authoring` / `skill-evaluation` | Author the skill and its wiring. Evaluate whether the route, description and cost work from observed runs. |
 | `research-first` / `read-the-f-docs` | Research compares and concludes. Docs lookup returns an authoritative fact for a version. |
 | `blast-radius` / `review-your-work` | Impact looks forward before and during. Review looks back at the finished diff. |
 | `review-your-work` / `break-the-edge` | Review finds defects in the change. Edge hunting attacks the change's assumptions. |
@@ -111,6 +112,8 @@ These get confused most often. When two apply, load both — they do different w
   name, version and description, plus install and reload instructions.
 - **skill-evaluation** — evaluate whether routing sends work to the right skills, from
   representative tasks, observed routes, measured cost and bounded refinements.
+- **skill-authoring** — create, edit, rename and retire catalog skills: OpenCode contract,
+  entry shape, references, wiring and verification.
 
 ### Understanding and planning
 

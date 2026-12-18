@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `skill-authoring` (`1.0.0`) as the owner of creating, editing, renaming and
+  retiring catalog skills: the OpenCode v2 contract, frontmatter and description rules,
+  Composition metadata, canonical sections, reference placement, wiring across
+  `index.json`, `README.md`, routing and `CHANGELOG.md`, and the required verification
+  commands. Ships `references/skill-template.md` with fill-in entry, reference, description
+  and wiring checklists.
+  - `raulmoracode-mode` (`1.3.0`) routes catalog authoring to it and lists it in the
+    interaction section; `references/skill-selection.md` adds its inventory entry and the
+    `skill-authoring` / `skill-evaluation` pair; `README.md` lists it and points its
+    adding-or-updating section at the skill.
+  - `catalog-version.json` moves to `1.4.0` for the inventory change.
 - Added `raulmoracode-create` (`1.0.0`) as the skill for scaffolding standalone React +
   Vite and Next.js projects with the `@raulmoracode/create` CLI. It documents the
   non-interactive flags (`--yes`, `--no-open`, `--framework`, `--name`, `--github`,
