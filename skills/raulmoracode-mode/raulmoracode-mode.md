@@ -98,6 +98,7 @@ not cost an extra read.
 | Make it faster | `performance-engineering` |
 | Fix frontend / browser-only / page slow / accessibility | `frontend-engineering` / `browser-engineering` / `web-performance` / `accessibility-engineering` |
 | Set up or fix a CI/CD pipeline | `ci-cd` |
+| Platform posture: environments, developer tooling, delivery infrastructure | `platform-engineer` |
 | Organize work, scope, risks or blockers | `project-manager` |
 | Follow an execution path | `trace-the-call` |
 | Where a boundary breaks between services | `check-the-boundary` |
