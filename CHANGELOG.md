@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `raulmoracode-mode` (`1.8.0`): the `code` skill is mandatory for every code change and its Definition of done is the compliance gate; `references/skill-selection.md` and `references/routing-examples.md` updated to match.
+- `git-workflow` (`1.2.0`): added a scope check that splits mixed-scope work into smaller PRs, each with its own full `git-workflow` run; implementation is always handed to `code`.
+- `git-pr` (`1.1.0`), `debug-properly` (`1.1.0`), `code` (`1.1.0`) and `software-engineer` (`1.2.0`): aligned to return mixed-scope PRs to `git-workflow` and route every code change through `code`.
 - Extended `scripts/validate.mjs` to reject orphan files under `skills/` that are not listed in `index.json`, validate `README.md` skill rows, versions, `+N ref` markers and skill count, and require a `CHANGELOG.md` section for the current catalog version.
 - Extended `scripts/check-version-bump.mjs` to require a `catalog-version.json` bump when the skill inventory in `index.json` changes.
 - Hardened CI and tooling: pinned GitHub Actions to full commit SHAs, added the script test run and release-tag check to both workflows, added `.dockerignore`, and added `scripts/check-release-tag.mjs` verifying that tag `v<catalog-version>` exists, matches `catalog-version.json` and is an ancestor of `HEAD`.

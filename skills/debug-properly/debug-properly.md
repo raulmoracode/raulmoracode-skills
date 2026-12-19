@@ -95,7 +95,9 @@ Change the thing that is actually wrong — not the thing closest to the symptom
 the level where the fault originates: fix the shared helper, not its five callers; fix
 the validation at the boundary, not each invalid input downstream.
 
-Keep the probe instrumentation out of the final diff.
+Load `code` for the edit: diagnosis owns what to change, `code` owns how the fix is
+written, and its Definition of done must be satisfied. Keep the probe instrumentation out
+of the final diff.
 
 ### 7. Prove the fix
 
@@ -141,7 +143,8 @@ These produce changes without understanding:
 
 ## Interaction with other skills
 
-- `code` — owns the craft of the fix once the cause is known.
+- `code` — mandatory implementation owner for the fix once the cause is known; load it
+  and follow its Definition of done.
 - `minimal-changes` — owns the size of the diff; a fix that reaches every caller of a
   shared cause is still one change, not five.
 - `how` — explains how the system works; use it when tracing the flow is the open

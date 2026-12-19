@@ -15,7 +15,8 @@ it is related. For a committed change the first row of the routing table always 
 
 | Request | Primary | Supports (why) | Not loaded (why) |
 | --- | --- | --- | --- |
-| "Fix the crash when the export path has spaces." | `debug-properly` | `test-before-finishing` (verification gate) | `code` (the fix is part of debugging), `git-workflow` (read-only unless the user asks to commit) |
+| "Fix the crash when the export path has spaces." | `debug-properly`, with `code` mandatory for the fix | `test-before-finishing` (verification gate) | `git-workflow` (read-only unless the user asks to commit) |
+| "Open one PR with the dependency bump and the login fix." | `git-workflow`, splitting it into two focused flows with `code` mandatory for the fix | `git-pr` (each PR stage) | `dependency-audit` unless the bump's safety is in question |
 | "Rework the onboarding flow so it feels better." | `define-the-outcome` | `frontend-engineering` only after success criteria exist | `code` (no implementation yet), `frontend-design` does not exist in this catalog |
 | "We need the response shape of `/users` changed; clients are in production." | `contract-and-migration` | `api-contracts` (define new shape), `blast-radius` (consumer impact) | `code` until the migration plan exists |
 | "CI fails on a missing env var but the command passes locally." | `compare-environments` | `ci-cd` if the pipeline stage itself is wrong | `code` (no code change identified) |
@@ -53,3 +54,6 @@ it is related. For a committed change the first row of the routing table always 
    is `git-merge`.
 7. **When nothing fits**: say so and do the task directly; a wrong skill is worse than
    no skill.
+8. **Code always loads `code`**: every task that writes or modifies code loads `code` and
+   meets its Definition of done, whether `code` is the primary owner or the implementation
+   handoff inside `git-workflow` or `debug-properly`.

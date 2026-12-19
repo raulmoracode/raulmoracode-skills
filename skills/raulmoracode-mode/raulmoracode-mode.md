@@ -118,6 +118,13 @@ explicit single-stage asks; a merge is not a committed-change request and must n
 routed to `git-workflow`. Every other row applies only when the user asks for that stage
 alone or the work is read-only.
 
+**Mandatory `code` rule:** any task that creates or modifies executable code — a feature,
+a bug fix, a refactor, a script, a test or configuration that changes behavior — must
+load `code` and meet its Definition of done. This is mandatory and no stage skill
+replaces it: `git-workflow` hands implementation to `code`, and `debug-properly`
+diagnoses the cause before `code` applies the fix. A code change without `code` loaded is
+an incomplete route.
+
 Read `references/routing-examples.md` for ambiguous mixed requests and worked routes.
 Read `references/skill-selection.md` only when the table above does not decide: it holds
 the full inventory, the risk tiers, the uncertainty tiers, and the pairs that get
@@ -183,7 +190,8 @@ owners of each concern are:
   continuously; loaded only when a task is genuinely over-scoped.
 - `software-architect` — whether the design itself is right. `software-engineer` — the
   day-to-day working posture when no single concern is named.
-- `code` — the implementation craft. `minimal-changes` — how much of it there is.
+- `code` — mandatory implementation owner for every code change; its Definition of done
+  is the compliance gate. `minimal-changes` — how much of it there is.
 - `debug-properly` — a defect whose cause is not yet known.
 - `security-first` — untrusted input, auth, secrets, dependencies.
 - `dad-always-say-the-same` — designing tests. `test-before-finishing` — running them.
@@ -218,6 +226,7 @@ Standing rules that apply to orchestrated work without loading another skill:
 - Loading `simplify` on a task that is already one line.
 - Reading the routing reference to decide a case the table above already answers.
 - Activating every skill whose description loosely matches the prompt.
+- Writing or changing code without loading `code` or enforcing its Definition of done.
 - Producing a ten-step plan for a one-line fix.
 - Treating the orchestrator as a substitute for the skill it selects.
 - Delegating work that is faster to do directly.
@@ -229,6 +238,6 @@ Standing rules that apply to orchestrated work without loading another skill:
 
 The task was cut down before it was routed; one owner was chosen and loaded; any second
 skill was justified by risk rather than habit; the process matched the size of the work;
-a committed change went through `git-workflow` without collapsing its stages; the
-applicable checks actually ran; and the report states what happened, including what was
-not verified.
+a committed change went through `git-workflow` without collapsing its stages; every code
+change loaded `code` and satisfies its Definition of done; the applicable checks actually
+ran; and the report states what happened, including what was not verified.

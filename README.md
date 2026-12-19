@@ -60,7 +60,7 @@ rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.7.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work |
+| `raulmoracode-mode` | 1.8.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work; makes `code` mandatory for every code change |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.1 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.0.4 | Understanding and planning +1 ref | Investigates the environment before any change is made |
@@ -75,16 +75,16 @@ rest own one responsibility each.
 | `why` | 1.0.4 | Understanding and planning +1 ref | Investigates why a decision, implementation or behavior exists |
 | `architecture-decision-records` | 1.0.0 | Understanding and planning +1 ref | Records and reads numbered architecture decision records with context, alternatives and consequences |
 | `software-architect` | 1.0.4 | Personas +2 ref | Evaluates system design and architectural decisions before they are built |
-| `software-engineer` | 1.1.0 | Personas | Practical working posture for day-to-day engineering |
+| `software-engineer` | 1.2.0 | Personas | Practical working posture for day-to-day engineering |
 | `dont-dance-for-me` | 1.0.3 | Behavior and efficiency +1 ref | Agrees with nobody by default |
 | `dont-f-my-tokens` | 1.0.4 | Behavior and efficiency +1 ref | Spends tokens, time and tool calls deliberately while working |
 | `subagent-task-as-crazy` | 1.0.3 | Behavior and efficiency +1 ref | Runs independent parts of a task in parallel with subagents instead of one at a time |
 | `dont-ask-shit` | 1.0.3 | Behavior and efficiency +1 ref | Investigates and infers before asking, and asks only when a wrong guess would be expensive |
 | `show-your-work` | 1.0.3 | Behavior and efficiency +1 ref | Makes important decisions, assumptions, findings and verification results visible while the work happens |
 | `simplify` | 1.0.3 | Behavior and efficiency +1 ref | Removes unnecessary complexity from the solution and from the way the solution is reached |
-| `code` | 1.0.3 | Development and code quality +1 ref | Writes implementations that are correct, readable, maintainable and secure |
+| `code` | 1.1.0 | Development and code quality +1 ref | Writes implementations that are correct, readable, maintainable and secure; mandatory for every code change |
 | `minimal-changes` | 1.0.3 | Development and code quality +1 ref | Keeps a change limited to what the request actually requires |
-| `debug-properly` | 1.0.6 | Development and code quality +1 ref | Diagnoses and fixes the root cause of a defect instead of its symptom |
+| `debug-properly` | 1.1.0 | Development and code quality +1 ref | Diagnoses and fixes the root cause of a defect instead of its symptom; hands the fix to `code` |
 | `security-first` | 1.0.7 | Development and code quality +1 ref | Folds security into the decisions a change makes, at a scale that matches the risk |
 | `mom-always-say-the-same` | 1.0.3 | Development and code quality +1 ref | Keeps code, comments, documentation, examples and configuration telling the same story |
 | `unslop` | 1.0.2 | Development and code quality +1 ref | Detects and removes low-quality AI-generated code and prose |
@@ -95,10 +95,10 @@ rest own one responsibility each.
 | `no-made-up-results` | 1.0.2 | Testing and verification +1 ref | Forbids fabricating evidence |
 | `verify-before-claiming` | 1.0.2 | Testing and verification +1 ref | Sets the evidence standard a claim must clear before it is stated |
 | `clear-final-report` | 1.0.2 | Testing and verification +1 ref | Produces the final report the user reads |
-| `git-workflow` | 1.1.3 | Git and repository +3 ref | Default owner of every committed change: issue → branch → PR, authorization, labels; the flow ends at the PR |
+| `git-workflow` | 1.2.0 | Git and repository +3 ref | Default owner of every committed change: issue → branch → PR, authorization, labels; splits mixed-scope work into focused PRs; the flow ends at the PR |
 | `git-safe` | 1.1.1 | Git and repository +1 ref | Protects repository state and uncommitted work during any Git operation |
 | `git-branch` | 1.0.8 | Git and repository +1 ref | Manages Git branches; every branch it creates uses a fixed prefix table and name format, keeping the issue's prefix when the work starts from one |
-| `git-pr` | 1.0.7 | Git and repository +2 ref | Prepares, opens and manages pull requests; titles repeat the branch's prefix and everything is written in English |
+| `git-pr` | 1.1.0 | Git and repository +2 ref | Prepares, opens and manages pull requests; titles repeat the branch's prefix, mixed scope returns to `git-workflow`; everything is written in English |
 | `git-merge` | 1.0.3 | Git and repository +2 ref | Owns the merge standard and remote PR merges: merge commit default, hard gates, explicit authorization, no branch deletion |
 | `git-issues` | 1.0.8 | Git and repository +2 ref | Creates, triages and updates repository issues when explicitly requested; titles carry the workflow prefix |
 | `repo-setup` | 1.0.1 | Git and repository +3 ref | Audits and creates the standard repository files, from detected values only |
@@ -140,8 +140,9 @@ frontmatter is the authoritative text and the activation surface.
 
 `raulmoracode-mode` chooses one primary specialist for a request and may add up to two
 justified support skills; the catalog allows a specialist up to three. `git-workflow`
-composes the three Git stage skills; implementation and verification are handoffs, not
-supports, and merge is a separate specialist handoff to `git-merge`. Composition is
+composes the three Git stage skills; implementation (always through `code` for code
+changes) and verification are handoffs, not supports, and merge is a separate specialist
+handoff to `git-merge`. Composition is
 operationally shallow: support skills do not load other support skills, the maximum
 composition depth is one, and related skills are not loaded merely because they are
 conceptually adjacent. Each entry declares one layer-1 role — `orchestrator`,

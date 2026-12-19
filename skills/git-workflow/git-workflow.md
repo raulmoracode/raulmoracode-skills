@@ -106,8 +106,10 @@ that follows.
 
 ### 4. Hand off the implementation
 
-This skill does not implement the change. The implementation owner is `code` for a
-feature or a behavior change, and `debug-properly` for a defect. Hand the work over and
+This skill does not implement the change. The implementation owner is `code` for every
+code change: a feature or behavior change starts there, and a defect goes through
+`debug-properly` to establish the cause before `code` writes the fix. Loading `code` is
+mandatory and its Definition of done is the implementation gate. Hand the work over and
 keep the flow's scope intact:
 
 - One logical change per branch. No drive-by fixes, formatting sweeps or dependency
@@ -137,6 +139,8 @@ No pull request is opened on unverified work.
 
 Load `git-pr` for the pull-request stage.
 
+- Run the scope check in "Scope check and splitting" first: the diff must match the title
+  and issue, or the work is split into smaller PRs.
 - Check for an existing pull request for this branch and update it instead of opening a
   duplicate.
 - Use the correct base: the default branch, or the sibling for stacked work.
@@ -171,6 +175,30 @@ The final report names the issue, the branch and the pull request with the URLs 
 commands actually returned. It lists the labels applied, the labels created, the checks
 that ran and their results, and what was not done — merge, approval, review. If the flow
 stopped, it says at which step and why.
+
+## Scope check and splitting
+
+A pull request is one focused change, not a container for everything that was touched. Its
+title and issue define what belongs in it; a change the title does not name belongs in its
+own PR.
+
+- Before opening or updating a PR, compare the branch diff (`git diff --stat
+  <base>...HEAD`, `git log --oneline <base>..HEAD`) with the PR title and issue. If the
+  diff contains unrelated work — another feature, a fix, a refactor, a formatting sweep or
+  a dependency bump — stop and split it.
+- Every split piece gets its own full `git-workflow` run: its own issue, branch from an
+  updated base, implementation handoff, verification evidence, pull request and labels.
+  Never open a mixed PR to avoid running the flow twice, and never widen the title to
+  cover work it does not describe.
+- Before the branch is pushed, move the unrelated changes out of the branch (into their
+  own branch created from the default branch) and keep the original issue and branch on
+  the titled change.
+- After the branch is pushed or the PR is open, do not rewrite shared history silently;
+  follow `git-safe`. Open the split PRs on separate branches from the default branch,
+  narrow the original PR to its title when authorized, and report what was moved and what
+  remains mixed. Closing or superseding the original PR requires explicit authorization.
+- If the split cannot be done — no permission, a dirty tree, commits already merged — stop
+  and report the mixed scope instead of opening or updating the mixed PR.
 
 ## Type changes
 
@@ -209,8 +237,10 @@ secrets, customer data or internal hostnames in a public issue or pull request.
   and applies its labels; `git-merge` verifies the merge standard and merges.
 - `git-safe` — owns repository safety, dirty trees, rebases, resets and history repair.
   Any destructive step in the flow defers to it.
-- `code` — owns implementation for a feature or a behavior change inside this flow.
-- `debug-properly` — owns diagnosis and the fix for a defect inside this flow.
+- `code` — owns implementation for every code change inside this flow; loading it is
+  mandatory and its Definition of done is the implementation gate.
+- `debug-properly` — owns diagnosis for a defect inside this flow before `code` applies
+  the fix.
 - `test-before-finishing` — owns the verification gate this flow requires before the pull
   request.
 - `review-your-work` — reviews the finished diff when the risk justifies it.
@@ -240,6 +270,9 @@ secrets, customer data or internal hostnames in a public issue or pull request.
 - Merging, enabling auto-merge or approving — a merge request goes to `git-merge`.
 - Implementing the change inside this skill.
 - Opening a pull request without verification evidence.
+- Opening or updating a PR whose diff mixes work the title and issue do not name.
+- Widening a PR title to absorb unrelated changes instead of splitting into smaller PRs.
+- Treating `code` as optional because `git-workflow` or `debug-properly` is active.
 - Renaming a pushed branch to repair a type change.
 - Applying a mark without diff evidence.
 
@@ -248,7 +281,8 @@ secrets, customer data or internal hostnames in a public issue or pull request.
 The issue exists or was reused, carries one `type:` and zero to two `area:` labels, and its
 number is known; the branch is `<prefix>/<number>-<slug>` from an updated base — release
 branches keep their version dots — and no commit landed on the default branch; the
-implementation was handed to its owner and the diff contains only this change;
+implementation was handed to `code` and its Definition of done is satisfied; the diff
+matches the PR's title and issue, or mixed work was split into its own full flows;
 `test-before-finishing` ran and its evidence is named; the
 pull request is open or updated against the correct base, carries `Closes #N` and the
 required labels, and every label created is listed in the report; and nothing was merged,
