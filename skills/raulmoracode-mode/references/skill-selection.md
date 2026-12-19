@@ -33,8 +33,9 @@ role, whether it may be invoked directly, its support budget and depth, and the 
 may compose. Only those declarations affect composition validation. A primary specialist
 may load up to its declared support budget, at most three; support skills must not compose
 further support skills, and composition depth is at most one. `git-workflow` composes the
-three Git stage skills as supports; implementation and verification are handoffs, not
-supports, and merge is a separate specialist, `git-merge`.
+three Git stage skills as supports; implementation (always through `code` for code
+changes) and verification are handoffs, not supports, and merge is a separate specialist,
+`git-merge`.
 Do not load a related skill merely because it is relevant, and do not reload a skill
 already active.
 
@@ -79,7 +80,7 @@ These get confused most often. When two apply, load both — they do different w
 | `git-pr` / `git-merge` | Prepare and verify the pull request. Execute the merge. |
 | `git-safe` / `git-merge` | Local history and recovery. The remote pull request merge. |
 | `git-workflow` / `software-engineer` | The Git/GitHub flow around a committed change. The engineering posture inside it. |
-| `git-workflow` / `code` | The flow and its gates. The implementation craft inside it. |
+| `git-workflow` / `code` | The flow and its gates. The implementation craft inside it — mandatory for every code change. |
 | `plan-before-coding` / `software-architect` | Plan sequences this task. Architecture evaluates the design. |
 | `define-the-outcome` / `plan-before-coding` | Outcome states what success is. Plan orders the steps that reach it. |
 | `api-contracts` / `contract-and-migration` | Design and verify the contract. Sequence its safe evolution across versions. |

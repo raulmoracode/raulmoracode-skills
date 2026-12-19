@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "raulmoracode-mode",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "files": [
         "raulmoracode-mode.md",
         "references/skill-selection.md",
@@ -109,7 +109,7 @@
     },
     {
       "name": "software-engineer",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": ["software-engineer.md"]
     },
     {
@@ -147,7 +147,7 @@
     },
     {
       "name": "code",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "files": ["code.md", "references/error-handling.md"]
     },
     {
@@ -157,7 +157,7 @@
     },
     {
       "name": "debug-properly",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "files": ["debug-properly.md", "references/debug-playbook.md"]
     },
     {
@@ -223,7 +223,7 @@
     },
     {
       "name": "git-workflow",
-      "version": "1.1.3",
+      "version": "1.2.0",
       "files": [
         "git-workflow.md",
         "references/labels.md",
@@ -243,7 +243,7 @@
     },
     {
       "name": "git-pr",
-      "version": "1.0.7",
+      "version": "1.1.0",
       "files": [
         "git-pr.md",
         "references/pr-template.md",

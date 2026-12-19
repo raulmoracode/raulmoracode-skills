@@ -75,6 +75,9 @@ execution; `git-merge` revalidates them at merge time.
 - The one exception: a branch stacked on an unmerged sibling targets that sibling as its
   PR base, not the default branch. Once the sibling merges, retarget the PR —
   `gh pr edit <pr> --base <default>` — so the comparison stays meaningful.
+- If the diff contains changes the PR's title and issue do not name, stop and return the
+  work to `git-workflow` to split it into smaller PRs; never open or update a mixed PR
+  and never widen the title to cover it.
 - If the base has moved or the branch is behind, say so and propose the update rather
   than rebasing silently.
 
@@ -163,6 +166,7 @@ reconstructing a PR for someone who was not in this session.
   one exception is a documented post-push type change: the branch keeps its published
   prefix, the title carries the new type, and the body records the mismatch.
 - A 3,000-line diff described as a small refactor.
+- Widening a PR title to cover unrelated changes instead of splitting via `git-workflow`.
 - Opening a duplicate PR without checking for an existing one.
 - A stacked PR pointed at the default branch while its sibling is unmerged, or still
   pointed at the sibling after it merges.
@@ -172,9 +176,10 @@ reconstructing a PR for someone who was not in this session.
 ## Definition of done
 
 The base, the commit list and the diff were read, and the PR carries only this task's
-scope; the title repeats the branch's prefix — except a documented post-push type change,
-where the title carries the new type and the body records the old prefix and why it was
-not renamed — the title and body are in English and follow the repository template,
+scope — mixed scope was stopped and split via `git-workflow`; the title repeats the
+branch's prefix — except a documented post-push type change, where the title carries the
+new type and the body records the old prefix and why it was not renamed — the title and
+body are in English and follow the repository template,
 naming the checks actually run; the body links the closed issue with `Closes #N`; the PR
 was left unmerged for `git-merge`; and the PR number, URL and CI status in the report all
 come from real command output.

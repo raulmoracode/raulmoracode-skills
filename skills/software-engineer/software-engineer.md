@@ -39,7 +39,9 @@ Do not use to:
 1. **Read before writing.** The requirement, the neighborhood, the conventions, the
    current state of the working tree. Nothing here is new; it is in sibling skills.
 2. **Route the concern, then load it.** Identify what kind of work you are doing and
-   open the owning skill. Naming a skill in prose does nothing — load it.
+   open the owning skill. Naming a skill in prose does nothing — load it. Any task that
+   writes or modifies code loads `code`; it is mandatory and its Definition of done
+   applies.
 3. **Make the smallest change that solves it.** Trace every line to the request or to a
    correctness need.
 4. **Validate behavior, not intention.** Run what runs. Report what could not run as not

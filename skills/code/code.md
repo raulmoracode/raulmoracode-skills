@@ -26,7 +26,9 @@ was asked — no more.
 ## When to use
 
 Use when you are about to create or modify executable code: a function, class, module,
-endpoint, component, script, migration or configuration that changes behavior.
+endpoint, component, script, migration or configuration that changes behavior. This skill
+is mandatory for every code change: no stage skill replaces it, and `git-workflow` and
+`debug-properly` hand the actual edit here.
 
 Do not use to:
 
@@ -117,6 +119,7 @@ If the change touches anything a person sees or operates:
 ## Anti-patterns
 
 - Writing code before reading the two closest existing examples.
+- Skipping this skill because a flow or diagnosis skill is already active.
 - Inventing a helper, util or base class that the codebase already has.
 - A new dependency when the standard library or an existing dependency does the job.
 - Optional parameters everywhere "for flexibility", each one a compatibility promise.
