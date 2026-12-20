@@ -78,11 +78,11 @@ rest own one responsibility each.
 | `software-engineer` | 1.2.0 | Personas | Practical working posture for day-to-day engineering |
 | `dont-dance-for-me` | 1.0.3 | Behavior and efficiency +1 ref | Agrees with nobody by default |
 | `dont-f-my-tokens` | 1.0.4 | Behavior and efficiency +1 ref | Spends tokens, time and tool calls deliberately while working |
-| `subagent-task-as-crazy` | 1.0.3 | Behavior and efficiency +1 ref | Runs independent parts of a task in parallel with subagents instead of one at a time |
+| `subagent-task-as-crazy` | 1.1.0 | Behavior and efficiency +1 ref | Runs independent parts of a task in parallel with subagents instead of one at a time; mandatory for large implementations under `code` |
 | `dont-ask-shit` | 1.0.3 | Behavior and efficiency +1 ref | Investigates and infers before asking, and asks only when a wrong guess would be expensive |
 | `show-your-work` | 1.0.3 | Behavior and efficiency +1 ref | Makes important decisions, assumptions, findings and verification results visible while the work happens |
 | `simplify` | 1.0.3 | Behavior and efficiency +1 ref | Removes unnecessary complexity from the solution and from the way the solution is reached |
-| `code` | 1.1.0 | Development and code quality +1 ref | Writes implementations that are correct, readable, maintainable and secure; mandatory for every code change |
+| `code` | 1.2.0 | Development and code quality +1 ref | Writes implementations that are correct, readable, maintainable and secure; mandatory for every code change and loads `subagent-task-as-crazy` for large implementations |
 | `minimal-changes` | 1.0.3 | Development and code quality +1 ref | Keeps a change limited to what the request actually requires |
 | `debug-properly` | 1.2.0 | Development and code quality +1 ref | Diagnoses and fixes the root cause of a defect instead of its symptom; hands the fix to `code` |
 | `security-first` | 1.0.7 | Development and code quality +1 ref | Folds security into the decisions a change makes, at a scale that matches the risk |

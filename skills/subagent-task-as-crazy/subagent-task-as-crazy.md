@@ -1,6 +1,6 @@
 ---
 name: subagent-task-as-crazy
-description: "Runs independent parts of a task in parallel with subagents instead of one at a time. Use when a request has two or more parts that do not depend on each other, when the same investigation must be repeated across modules, when several files or areas need the same treatment, or when wall-clock time is the thing being optimized. Partitions work into disjoint scopes with one writer per file, writes delegation prompts that produce a usable deliverable, then reviews and integrates every result before reporting."
+description: "Runs independent parts of a task in parallel with subagents instead of one at a time. Use when a request has two or more parts that do not depend on each other, when the same investigation must be repeated across modules, when several files or areas need the same treatment, or when wall-clock time is the thing being optimized. Loaded mandatorily by code for large implementations, where it decides whether work splits into parallel lanes. Partitions work into disjoint scopes with one writer per file, writes delegation prompts that produce a usable deliverable, then reviews and integrates every result before reporting."
 ---
 ## Composition
 
@@ -28,6 +28,9 @@ coordination cost for work you could finish faster by doing it yourself.
 Use when the request splits into two or more parts with no data, decision or file
 overlap, when the same question must be answered in several places, or when a broad
 survey is more useful answered in parallel.
+
+Use also when `code` requires this skill for a large implementation: run the independence
+test and return a lane matrix even when the result is one sequential lane.
 
 Do not use to:
 
@@ -149,6 +152,8 @@ do not need.
 
 ## Interaction with other skills
 
+- `code` — requires this skill for large implementations; when no independent lanes
+  exist, return the single-lane rationale instead of forcing parallel work.
 - `dont-f-my-tokens` — owns the token and call budget; this skill spends that budget on
   parallelism deliberately.
 - `understand-before-acting` — inspect the environment yourself before delegating
@@ -172,11 +177,14 @@ do not need.
 - Accepting returned work without reading it.
 - Reporting "parallelized across subagents" when nothing was invoked.
 - Spawning an agent to investigate something a single grep answers.
+- Forcing parallel lanes when `code` loads this skill for a large implementation but no
+  independent lane exists.
 
 ## Definition of done
 
 Every part that was genuinely independent was delegated or done directly, and the
-choice was made against the decision test rather than by reflex; no two parts shared a
-file; each prompt named a checkable deliverable; every returned result was read and
-integrated before it was used; and the report states what was delegated, what was done
-in the main thread, and what remains unverified.
+choice was made against the decision test rather than by reflex; when no parts are
+independent, the single-lane decision and why are stated; no two parts shared a file;
+each prompt named a checkable deliverable; every returned result was read and integrated
+before it was used; and the report states what was delegated, what was done in the main
+thread, and what remains unverified.

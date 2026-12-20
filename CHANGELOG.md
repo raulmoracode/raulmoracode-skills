@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `code` (`1.2.0`) and `subagent-task-as-crazy` (`1.1.0`): large implementations must
+  load `subagent-task-as-crazy`, record a lane matrix and delegate independent lanes, or
+  record why the work is a single sequential lane.
+
 ## [2.1.0] - 2026-12-20
 
 ### Fixed

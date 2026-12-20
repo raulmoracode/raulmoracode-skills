@@ -124,7 +124,7 @@
     },
     {
       "name": "subagent-task-as-crazy",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "files": [
         "subagent-task-as-crazy.md",
         "references/delegation-prompt-template.md"
@@ -147,7 +147,7 @@
     },
     {
       "name": "code",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": ["code.md", "references/error-handling.md"]
     },
     {

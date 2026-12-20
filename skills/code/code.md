@@ -1,15 +1,15 @@
 ---
 name: code
-description: "Writes implementations that are correct, readable, maintainable and secure. Use when creating or modifying application code in any language: new features, bug fixes, functions, modules, API endpoints, components or scripts. Discovers the project's existing conventions and closest analog before writing, mirrors their structure, handles errors and edge states explicitly, and keeps the implementation proportional to the requirement instead of building speculative abstractions."
+description: "Writes implementations that are correct, readable, maintainable and secure. Use when creating or modifying application code in any language: new features, bug fixes, functions, modules, API endpoints, components or scripts. Discovers the project's existing conventions and closest analog before writing, mirrors their structure, handles errors and edge states explicitly, and keeps the implementation proportional to the requirement instead of building speculative abstractions. Large implementations must load subagent-task-as-crazy before writing and partition independent work into lanes."
 ---
 ## Composition
 
 ```yaml
 role: specialist
 direct-invocation: yes
-support-limit: 0-2
+support-limit: 0-3
 max-depth: 1
-supports: [`understand-before-acting`, `follow-project-conventions`]
+supports: [`understand-before-acting`, `follow-project-conventions`, `subagent-task-as-crazy`]
 ```
 
 Operational metadata only; related skills are conceptual unless listed here.
@@ -21,14 +21,16 @@ cleverness: it is whether the next person can read it, trust it, and change it w
 fear.
 
 **Core rule:** write code that looks like the code around it, and make it do exactly what
-was asked — no more.
+was asked — no more. A large implementation also loads `subagent-task-as-crazy` before
+writing.
 
 ## When to use
 
 Use when you are about to create or modify executable code: a function, class, module,
 endpoint, component, script, migration or configuration that changes behavior. This skill
 is mandatory for every code change: no stage skill replaces it, and `git-workflow` and
-`debug-properly` hand the actual edit here.
+`debug-properly` hand the actual edit here. If the implementation is large, load
+`subagent-task-as-crazy` before writing as required below.
 
 Do not use to:
 
@@ -37,6 +39,28 @@ Do not use to:
 - Review someone else's diff → `review-your-work`.
 - Diagnose a defect whose cause is unknown → `debug-properly`.
 - Evaluate whether the design itself is right → `software-architect`.
+
+## Large implementations (mandatory)
+
+An implementation is large when any of these is true:
+
+- it spans two or more modules, services or components with independently separable work;
+- the same edit must be repeated across several files or modules;
+- the estimated diff is more than 200 changed lines or touches 5 or more files;
+- the plan has three or more implementation steps with no shared design decision.
+
+Before writing code in a large implementation, load `subagent-task-as-crazy` if it is not
+already in context. Run its independence test and record a lane matrix, even when it has
+a single lane.
+
+- If two or more independent lanes exist, delegate them in parallel with one writer per
+  file and review and integrate every result.
+- If no lanes are independent, record `single lane / no safe parallelism` with the reason
+  and implement sequentially.
+
+Loading `subagent-task-as-crazy` is mandatory for a large implementation; forcing unsafe
+parallelism is not. A large implementation that skipped the load, the lane matrix or the
+no-parallel rationale does not meet this skill's Definition of done.
 
 ## Before writing
 
@@ -113,12 +137,17 @@ If the change touches anything a person sees or operates:
 - **Conventions are `follow-project-conventions`.** When a project convention is
   demonstrably unsafe or incompatible with the requirement, say so explicitly and deviate
   deliberately rather than silently.
+- **Large implementations are `subagent-task-as-crazy`:** load it before writing when the
+  size trigger above matches, even if the result is one sequential lane; its independence
+  test and lane matrix decide the split.
 - **The frontend surface is `frontend-engineering`:** state, rendering, event handling,
   forms, validation, loading and error states, and the technical tests around them.
 
 ## Anti-patterns
 
 - Writing code before reading the two closest existing examples.
+- Starting a large implementation without loading `subagent-task-as-crazy` or recording
+  why no lane is independent.
 - Skipping this skill because a flow or diagnosis skill is already active.
 - Inventing a helper, util or base class that the codebase already has.
 - A new dependency when the standard library or an existing dependency does the job.
@@ -133,4 +162,6 @@ If the change touches anything a person sees or operates:
 
 The behavior matches the stated requirement and its error paths are handled deliberately;
 the change reads like the code around it; nothing speculative was added; the project's
-checks pass; and every line in the diff can be justified against the request.
+checks pass; every line in the diff can be justified against the request; and, for a large
+implementation, `subagent-task-as-crazy` was loaded, the lane matrix is recorded, and
+parallel lanes were delegated or the no-parallel rationale was stated.
