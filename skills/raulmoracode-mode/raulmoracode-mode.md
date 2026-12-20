@@ -74,6 +74,7 @@ not cost an extra read.
 | Refactor or clean up bloat | `unslop` |
 | Vague activity with no testable outcome | `define-the-outcome` |
 | A vs B design decision | `software-architect` |
+| Write or model-check a TLA+ or PlusCal design, invariants, safety or liveness | `tla-plus` |
 | What a change affects | `blast-radius` |
 | Review a diff / hunt edge cases | `review-your-work` / `break-the-edge` |
 | Write or design tests | `dad-always-say-the-same` |
@@ -211,6 +212,9 @@ owners of each concern are:
   catalog: the OpenCode contract, entry shape, references, wiring and verification.
 - `architecture-decision-records` — records durable architecture decisions as ADRs and
   reads them for rationale; evaluating a design stays with `software-architect`.
+- `tla-plus` — formal modeling and model checking of concurrent, distributed and
+  protocol designs; complements `software-architect`'s design evaluation and
+  `break-the-edge`'s edge hunting.
 
 Standing rules that apply to orchestrated work without loading another skill:
 

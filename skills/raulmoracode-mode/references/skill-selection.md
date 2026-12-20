@@ -105,6 +105,9 @@ These get confused most often. When two apply, load both — they do different w
 | `modern-web-guidance` / `web-performance` | The current implementation pattern. The measurement and the budget. |
 | `modern-web-guidance` / `read-the-f-docs` | The recommended pattern for a capability. One exact signature or default. |
 | `raulmoracode-create` / `repo-setup` | The CLI that scaffolds a new project and its baseline. The audit-and-create pass for standard files in an existing repository. |
+| `software-architect` / `tla-plus` | Architecture evaluates the design trade-offs. Formal modeling checks safety and liveness properties of the design. |
+| `break-the-edge` / `tla-plus` | Edge hunting finds realistic triggers in a concrete change. Formal modeling exhaustively checks all interleavings of an abstract finite model. |
+| `dad-always-say-the-same` / `tla-plus` | Tests prove the implementation. Formal modeling checks the design model. |
 
 ## Full inventory
 
@@ -189,6 +192,10 @@ These get confused most often. When two apply, load both — they do different w
 
 - **api-contracts** — design and verify HTTP, event, schema, CLI and service contracts,
   including validation and compatibility rules.
+
+- **tla-plus** — specify and model-check concurrent, distributed and protocol designs
+  with TLA+ and PlusCal, including invariants, fairness, counterexamples and bounded
+  model limits.
 
 - **contract-and-migration** — evolve a shipped API, CLI, config, schema, event or
   persisted contract: compatibility, deprecation, staged migration and rollback.

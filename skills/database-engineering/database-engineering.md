@@ -125,6 +125,8 @@ Use `references/query-review.md` for the evidence capture, plan-reading checks a
   about the data.
 - `low-level-engineering` — explains buffer management, write-ahead logging and page
   behavior when a plan or a timing cannot be explained from SQL.
+- `tla-plus` — models a custom transaction, locking or retry protocol whose design needs
+  exhaustive checking; this skill owns the engine's locks, isolation, schema and queries.
 
 ## Anti-patterns
 
