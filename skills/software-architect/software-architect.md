@@ -37,6 +37,7 @@ Do not use to:
 - Write the implementation → `code`.
 - Explain how the system works today → `how`; explain why it is shaped this way → `why`.
 - Choose a library for a known job → `research-first` and `read-the-f-docs`.
+- Verify a concurrency or protocol design's correctness properties → `tla-plus`.
 
 ## Process
 
@@ -131,6 +132,9 @@ later change has to cross it.
 - `dont-dance-for-me` owns saying plainly when the recommendation is unwelcome.
 - `architecture-decision-records` owns recording the chosen decision, alternatives and
   consequences as an ADR when the user asks; architecture evaluation stays here.
+- `tla-plus` — models and model-checks concurrency and protocol designs when correctness
+  properties must be verified; this skill evaluates architectural trade-offs and does
+  not check a behavioral specification.
 
 ## Anti-patterns
 

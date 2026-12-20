@@ -246,9 +246,15 @@ test("check-version-bump.mjs requires catalog-version bump on inventory changes"
 
 test("check-release-tag.mjs fails when the release tag is missing", (t) => {
   const { dir } = initGitFixture(t);
+  const version = JSON.parse(
+    readFileSync(join(dir, "catalog-version.json"), "utf8"),
+  ).version;
   const result = runNode(dir, "check-release-tag.mjs");
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /release tag v2\.0\.0 exists/);
+  assert.match(
+    result.stderr,
+    new RegExp(`release tag v${escapeRegExp(version)} exists`),
+  );
 });
 
 test("check-release-tag.mjs passes when the tag matches and is an ancestor", (t) => {

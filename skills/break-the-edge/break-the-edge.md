@@ -40,6 +40,7 @@ Do not use to:
 - Run them → `test-before-finishing`.
 - Full threat modeling of auth, secrets and injection → `security-first` (this skill
   cross-references it and does not duplicate its checklist).
+- Model-check every interleaving of a concurrency design → `tla-plus`.
 
 ## Process
 
@@ -116,6 +117,8 @@ produces the same findings twice and no additional coverage.
   follow-up.
 - `simplify` — strips the parts of the plan that a full edge-case sweep does not
   justify.
+- `tla-plus` — exhaustively checks all interleavings of a finite design model; this
+  skill finds realistic failure triggers in a concrete change.
 
 ## Anti-patterns
 

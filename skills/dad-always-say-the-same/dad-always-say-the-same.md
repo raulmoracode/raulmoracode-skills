@@ -37,6 +37,7 @@ Do not use to:
 - Fix the bug the test should have caught → `debug-properly`.
 - Decide whether the evidence you have supports a claim → `verify-before-claiming`.
 - Remove test bloat and meaningless assertions → `unslop`.
+- Verify a concurrency design exhaustively → `tla-plus`.
 
 ## Process
 
@@ -173,6 +174,8 @@ For every bug fixed in this session:
 - `minimal-changes` — owns whether a test file may be reorganized while adding a test.
 - `accessibility-engineering` — defines the accessible behaviors worth a test and how
   they are verified, including automated checks.
+- `tla-plus` — checks design-level safety and liveness over a finite model; tests here
+  remain the evidence for the implementation.
 
 ## Anti-patterns
 

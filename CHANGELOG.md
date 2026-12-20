@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-20
+
 ### Fixed
 
+- Updated the missing-release-tag test in `tests/catalog-scripts.test.mjs` to derive the expected version from `catalog-version.json` instead of hardcoding `2.0.0`, so catalog version bumps do not break the suite.
 - Restored the `platform-engineer` routing row in `raulmoracode-mode` (`1.7.0`): the
   identity cleanup dropped it along with the four persona rows, leaving the catalog's
   platform posture without a direct trigger despite still being listed in README and
@@ -23,9 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Extended `scripts/check-version-bump.mjs` to require a `catalog-version.json` bump when the skill inventory in `index.json` changes.
 - Hardened CI and tooling: pinned GitHub Actions to full commit SHAs, added the script test run and release-tag check to both workflows, added `.dockerignore`, and added `scripts/check-release-tag.mjs` verifying that tag `v<catalog-version>` exists, matches `catalog-version.json` and is an ancestor of `HEAD`.
 - Updated `README.md` and `AGENTS.md` to document the README, changelog, catalog-version and release-tag invariants; `skill-authoring` (`1.0.1`) documents the new checks and release tag policy in its entry and `references/skill-template.md`.
+- Bumped catalog version to `2.1.0` for the new skill inventory and wired `tla-plus` into `README.md`, `raulmoracode-mode` (`1.9.0`), `references/skill-selection.md` and the neighboring skills: `software-architect` (`1.1.0`), `break-the-edge` (`1.1.0`), `api-contracts` (`1.1.0`), `database-engineering` (`1.1.0`), `debug-properly` (`1.2.0`) and `dad-always-say-the-same` (`1.1.0`).
 
 ### Added
 
+- Added `tla-plus` (`1.0.0`) specialist skill for formal modeling and model checking of concurrent, distributed and protocol designs with TLA+ and PlusCal, plus `references/tla-toolchain.md` and `references/modeling-patterns.md`.
+- Added release tag `v2.1.0` for the catalog release.
 - Added `tests/catalog-scripts.test.mjs` (Node built-in test runner) covering validation failures for orphan files, README drift and missing changelog sections; version-bump and catalog-version inventory rules; release tag checks; and site/catalogue generation with HTML escaping.
 - Added release tag `v2.0.0` and the `[2.0.0]` changelog release section for the published catalog version.
 
@@ -614,6 +620,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions workflows: Pages deployment on `main` and PR validation with
   a mandatory version-bump guard.
 
-[Unreleased]: https://github.com/raulmoracode/raulmoracode-skills/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/raulmoracode/raulmoracode-skills/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/raulmoracode/raulmoracode-skills/releases/tag/v2.1.0
 [2.0.0]: https://github.com/raulmoracode/raulmoracode-skills/releases/tag/v2.0.0
 [1.0.0]: https://github.com/raulmoracode/raulmoracode-skills/releases/tag/v1.0.0

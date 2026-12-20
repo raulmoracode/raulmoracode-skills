@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "raulmoracode-mode",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "files": [
         "raulmoracode-mode.md",
         "references/skill-selection.md",
@@ -100,7 +100,7 @@
     },
     {
       "name": "software-architect",
-      "version": "1.0.4",
+      "version": "1.1.0",
       "files": [
         "software-architect.md",
         "references/decision-criteria.md",
@@ -157,7 +157,7 @@
     },
     {
       "name": "debug-properly",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": ["debug-properly.md", "references/debug-playbook.md"]
     },
     {
@@ -177,7 +177,7 @@
     },
     {
       "name": "dad-always-say-the-same",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "files": [
         "dad-always-say-the-same.md",
         "references/test-quality.md"
@@ -190,7 +190,7 @@
     },
     {
       "name": "break-the-edge",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "files": ["break-the-edge.md", "references/edge-catalog.md"]
     },
     {
@@ -304,16 +304,25 @@
     },
     {
       "name": "database-engineering",
-      "version": "1.0.4",
+      "version": "1.1.0",
       "files": ["database-engineering.md", "references/migrations.md", "references/query-review.md"]
     },
     {
       "name": "api-contracts",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "files": [
         "api-contracts.md",
         "references/conventions.md",
         "references/contract-skeleton.md"
+      ]
+    },
+    {
+      "name": "tla-plus",
+      "version": "1.0.0",
+      "files": [
+        "tla-plus.md",
+        "references/tla-toolchain.md",
+        "references/modeling-patterns.md"
       ]
     },
     {

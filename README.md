@@ -55,12 +55,12 @@ OpenCode then:
 
 ## Skills
 
-68 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
+69 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
 rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.8.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work; makes `code` mandatory for every code change |
+| `raulmoracode-mode` | 1.9.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work; makes `code` mandatory for every code change |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.1 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.0.4 | Understanding and planning +1 ref | Investigates the environment before any change is made |
@@ -74,7 +74,7 @@ rest own one responsibility each.
 | `how` | 1.0.4 | Understanding and planning +1 ref | Explains how a system, component or process works |
 | `why` | 1.0.4 | Understanding and planning +1 ref | Investigates why a decision, implementation or behavior exists |
 | `architecture-decision-records` | 1.0.0 | Understanding and planning +1 ref | Records and reads numbered architecture decision records with context, alternatives and consequences |
-| `software-architect` | 1.0.4 | Personas +2 ref | Evaluates system design and architectural decisions before they are built |
+| `software-architect` | 1.1.0 | Personas +2 ref | Evaluates system design and architectural decisions before they are built |
 | `software-engineer` | 1.2.0 | Personas | Practical working posture for day-to-day engineering |
 | `dont-dance-for-me` | 1.0.3 | Behavior and efficiency +1 ref | Agrees with nobody by default |
 | `dont-f-my-tokens` | 1.0.4 | Behavior and efficiency +1 ref | Spends tokens, time and tool calls deliberately while working |
@@ -84,13 +84,13 @@ rest own one responsibility each.
 | `simplify` | 1.0.3 | Behavior and efficiency +1 ref | Removes unnecessary complexity from the solution and from the way the solution is reached |
 | `code` | 1.1.0 | Development and code quality +1 ref | Writes implementations that are correct, readable, maintainable and secure; mandatory for every code change |
 | `minimal-changes` | 1.0.3 | Development and code quality +1 ref | Keeps a change limited to what the request actually requires |
-| `debug-properly` | 1.1.0 | Development and code quality +1 ref | Diagnoses and fixes the root cause of a defect instead of its symptom; hands the fix to `code` |
+| `debug-properly` | 1.2.0 | Development and code quality +1 ref | Diagnoses and fixes the root cause of a defect instead of its symptom; hands the fix to `code` |
 | `security-first` | 1.0.7 | Development and code quality +1 ref | Folds security into the decisions a change makes, at a scale that matches the risk |
 | `mom-always-say-the-same` | 1.0.3 | Development and code quality +1 ref | Keeps code, comments, documentation, examples and configuration telling the same story |
 | `unslop` | 1.0.2 | Development and code quality +1 ref | Detects and removes low-quality AI-generated code and prose |
-| `dad-always-say-the-same` | 1.0.3 | Testing and verification +1 ref | Designs tests that are useful, deterministic and maintainable |
+| `dad-always-say-the-same` | 1.1.0 | Testing and verification +1 ref | Designs tests that are useful, deterministic and maintainable |
 | `test-before-finishing` | 1.0.3 | Testing and verification | Runs the checks that apply to a change before declaring the work done, and reports honestly what executed |
-| `break-the-edge` | 1.0.2 | Testing and verification +1 ref | Hunts the edge cases, unusual inputs and failure conditions that could break a change |
+| `break-the-edge` | 1.1.0 | Testing and verification +1 ref | Hunts the edge cases, unusual inputs and failure conditions that could break a change |
 | `review-your-work` | 1.0.3 | Testing and verification +3 ref | Reviews the changes you just made before treating the task as finished |
 | `no-made-up-results` | 1.0.2 | Testing and verification +1 ref | Forbids fabricating evidence |
 | `verify-before-claiming` | 1.0.2 | Testing and verification +1 ref | Sets the evidence standard a claim must clear before it is stated |
@@ -108,8 +108,9 @@ rest own one responsibility each.
 | `ci-cd` | 1.0.5 | Engineering domains +2 ref | Designs, reviews and troubleshoots provider-agnostic CI/CD workflows |
 | `git-tree` | 1.0.2 | Git and repository +1 ref | Inspects all local and remote branches and groups them into a tree by naming prefixes |
 | `low-level-engineering` | 1.0.3 | Engineering domains +2 ref | Investigates how software executes through memory, CPU, ABI, compilers and runtimes |
-| `database-engineering` | 1.0.4 | Engineering domains +2 ref | Analyzes schemas, queries, migrations, indexes, transactions, locks and integrity |
-| `api-contracts` | 1.0.3 | Engineering domains +2 ref | Designs and verifies HTTP, event, schema, CLI and service contracts |
+| `database-engineering` | 1.1.0 | Engineering domains +2 ref | Analyzes schemas, queries, migrations, indexes, transactions, locks and integrity |
+| `api-contracts` | 1.1.0 | Engineering domains +2 ref | Designs and verifies HTTP, event, schema, CLI and service contracts |
+| `tla-plus` | 1.0.0 | Engineering domains +2 ref | Models and model-checks concurrent, distributed and protocol designs with TLA+ and PlusCal |
 | `backward-compatibility` | 1.0.1 | Engineering domains +2 ref | Compares current and proposed behavior across APIs, configuration, schemas and data formats |
 | `dependency-audit` | 1.0.2 | Engineering domains +2 ref | Reviews direct and transitive dependencies: versions, licenses, vulnerabilities, provenance |
 | `observability` | 1.0.2 | Engineering domains +2 ref | Designs and uses structured logs, metrics, traces, correlation identifiers and alerts |

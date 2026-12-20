@@ -170,6 +170,8 @@ These produce changes without understanding:
   generic application bug.
 - `trace-the-call` — follows execution from an entry point through every call, event and
   side effect; use it when the defect needs a full path, not a suspect function.
+- `tla-plus` — models an algorithm or protocol when a concurrency defect suggests the
+  design itself is wrong; this skill diagnoses the concrete runtime defect.
 
 ## Anti-patterns
 

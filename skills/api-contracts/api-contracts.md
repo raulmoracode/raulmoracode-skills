@@ -47,6 +47,7 @@ Do not use to:
 - Enumerate every consumer that would feel the change → `blast-radius`.
 - Design tables, indexes, constraints and transactions → `database-engineering`.
 - Confirm what a protocol, platform or framework guarantees → `read-the-f-docs`.
+- Model a multi-step protocol's concurrent behavior or ordering properties → `tla-plus`.
 
 ## Process
 
@@ -132,6 +133,9 @@ both.
   contract promises; use it before this design is declared stable.
 - `check-the-boundary` — reviews the failure behavior at module, process, service and
   database boundaries this contract spans.
+- `tla-plus` — models multi-step protocols, event ordering, retries and idempotency when
+  concurrency matters; this skill owns the observable shape and error semantics of the
+  contract.
 
 ## Anti-patterns
 
