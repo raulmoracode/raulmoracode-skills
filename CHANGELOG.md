@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `project-structure` trigger wording was narrowed, and the pair boundary in
   `references/skill-selection.md` was strengthened. No inventory change;
   `catalog-version.json` stays `2.2.0`.
+- `understand-project` (`1.3.0`): requires searching and reading the root project files
+  (`README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `SECURITY.md`,
+  `CODEOWNERS`, `.editorconfig`, `CODE_OF_CONDUCT.md`, `LICENSE`, `CONTRIBUTING.md`) and
+  recording absent ones; `references/analysis-lenses.md` adds the per-file extraction
+  table and the brief opens with that evidence inventory. No inventory change;
+  `catalog-version.json` stays `2.2.0`.
 
 ## [2.2.0] - 2026-12-21
 

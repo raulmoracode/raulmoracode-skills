@@ -1,6 +1,6 @@
 ---
 name: understand-project
-description: "Primary skill for understanding a whole project or codebase: analyzes it from evidence and produces one grounded project brief covering purpose, languages and stack, architecture and design patterns, layout, entry points, runtime flows, conventions, interfaces, configuration and data, build/test/delivery, Git workflow (how issues, branches and pull requests work), history, open work/TODOs and unknowns. Use for 'understand this project', 'explain this project', 'analyze this repo', 'give me an overview', 'what is this project?', 'entiende este proyecto', or when onboarding to an unfamiliar repository before substantial work. Not for a directory tree alone — use `project-structure` for that; coordinates the catalog's specialist skills for each remaining part."
+description: "Primary skill for understanding a whole project or codebase: inspects the root project files (README, AGENTS, ARCHITECTURE, CHANGELOG, SECURITY, CODEOWNERS, .editorconfig, CODE_OF_CONDUCT, LICENSE, CONTRIBUTING), analyzes the repository from evidence, and produces one grounded project brief covering purpose, languages and stack, architecture and design patterns, layout, entry points, runtime flows, conventions, interfaces, configuration and data, build/test/delivery, Git workflow (how issues, branches and pull requests work), history, open work/TODOs and unknowns. Use for 'understand this project', 'explain this project', 'analyze this repo', 'give me an overview', 'what is this project?', 'entiende este proyecto', or when onboarding to an unfamiliar repository before substantial work. Not for a directory tree alone — use `project-structure` for that; coordinates the catalog's specialist skills for each remaining part."
 ---
 ## Composition
 
@@ -58,12 +58,32 @@ subsystem, or the minimum context for an upcoming task. Default to a repository 
 when the request is broad and say what you chose. Budget the reads: never read every
 file, and skip generated, vendored, build and cache directories.
 
-### 2. Establish ground truth first
+### 2. Read the root project files and establish ground truth
 
 Load `understand-before-acting` to read the project's own instructions, its current
 state, and the manifests and configuration that define it, including any uncommitted
-work. Treat README and documentation claims as documented until code, manifests or CI
-confirm them. Record which files you actually inspected.
+work.
+
+Before forming any conclusion, search each project root for these root-level documents,
+case-insensitively and also in their conventional `.github/` and `docs/` locations:
+
+- `README.md` — purpose, scope, quickstart, run/test commands and architecture summary.
+- `AGENTS.md` — operating rules for agents and contributors, constraints and commands.
+- `ARCHITECTURE.md` — components, boundaries, data flow and design intent.
+- `CHANGELOG.md` — version history, change categories and current unreleased work.
+- `SECURITY.md` — vulnerability disclosure route, supported versions and policy.
+- `CODEOWNERS` — ownership boundaries and required reviewers by path.
+- `.editorconfig` — indentation, charset, line endings and formatting conventions.
+- `CODE_OF_CONDUCT.md` — community standards and reporting route.
+- `LICENSE` — license type, permissions, obligations and copyright holder.
+- `CONTRIBUTING.md` — contribution workflow, branch/commit/PR expectations and checks.
+
+Read every file that exists and extract what it establishes for the brief. Record every
+file that is absent instead of silently skipping it, and never assume its contents. Treat
+documentation claims as documented until code, manifests, CI or history confirm them,
+and record which files you actually inspected. `references/analysis-lenses.md` has the
+per-file extraction table, common locations and filename variants (`LICENSE.md`,
+`LICENSE.txt`, `COPYING`, `CHANGES`, `HISTORY`, nested monorepo roots).
 
 ### 3. Identify the languages, stack and design patterns
 
@@ -118,13 +138,14 @@ unavailable, and say why.
 
 ### 8. Write the brief
 
-Follow the project brief outline in `references/analysis-lenses.md`: scope and evidence
-base; purpose and users; languages, stack and design patterns; map and entry points; key
-flows; conventions; interfaces, data and configuration; build, test and quality gates;
-collaboration workflow for issues, branches, pull requests and merges; dependencies;
-delivery and releases; history, decisions and open work/TODOs; security and secrets
-handling; unknowns and risks; next steps. Attach a file path or command result to every
-claim, mark observed versus documented versus inferred, and list what was left out.
+Follow the project brief outline in `references/analysis-lenses.md`: root project file
+inventory and scope; purpose and users; languages, stack and design patterns; map and
+entry points; key flows; conventions; interfaces, data and configuration; build, test
+and quality gates; collaboration workflow for issues, branches, pull requests and merges;
+dependencies; delivery and releases; history, decisions and open work/TODOs; security and
+secrets handling; unknowns and risks; next steps. Attach a file path or command result to
+every claim, mark observed versus documented versus inferred, and list what was left
+out.
 Analysis is read-only: write the brief to a file only when the user asks. Point
 follow-up work at the specific catalog skill that owns it.
 
@@ -175,6 +196,9 @@ follow-up work at the specific catalog skill that owns it.
 
 - Summarizing from directory and file names without reading manifests, entry points or
   code.
+- Skipping README, AGENTS, ARCHITECTURE, CHANGELOG, SECURITY, CODEOWNERS, .editorconfig,
+  CODE_OF_CONDUCT, LICENSE or CONTRIBUTING, or missing files without recording them
+  absent.
 - Guessing a language or design pattern from file extensions, folder names or a
   framework's usual shape.
 - Leaving out how issues, branches, pull requests or merges work, or inventing a
@@ -192,11 +216,13 @@ follow-up work at the specific catalog skill that owns it.
 
 ## Definition of done
 
-The analyzed root and scope are named; the brief covers purpose, languages and stack,
-design patterns, entry points, primary flows, conventions, interfaces, data,
-configuration, build/test/quality gates, collaboration workflow for issues, branches
-and pull requests, dependencies, delivery, history, open work/TODOs and unknowns; every
-claim carries a file path or command result and is labeled observed, documented or
-inferred; the relevant catalog owners supplied the sub-analyses; commands are reported
-as run or not run; no project file was modified; and the next steps name the specific
-catalog skills that own them.
+The analyzed root and scope are named; every required root project file (README, AGENTS,
+ARCHITECTURE, CHANGELOG, SECURITY, CODEOWNERS, .editorconfig, CODE_OF_CONDUCT, LICENSE,
+CONTRIBUTING) was searched and either read or recorded as absent; the brief covers
+purpose, languages and stack, design patterns, entry points, primary flows, conventions,
+interfaces, data, configuration, build/test/quality gates, collaboration workflow for
+issues, branches and pull requests, dependencies, delivery, history, open work/TODOs and
+unknowns; every claim carries a file path or command result and is labeled observed,
+documented or inferred; the relevant catalog owners supplied the sub-analyses; commands
+are reported as run or not run; no project file was modified; and the next steps name
+the specific catalog skills that own them.

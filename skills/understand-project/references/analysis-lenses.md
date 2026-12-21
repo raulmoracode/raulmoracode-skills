@@ -36,10 +36,36 @@ The Git workflow lenses describe the project read-only: inspect templates, label
 workflow files, branch listings and merged history, and never create an issue, create or
 delete a branch, commit, push, comment or merge during the analysis.
 
+## Root project files
+
+Search every project root for these files before writing the brief — case-insensitively,
+and also in `.github/` or `docs/` where GitHub conventions place them. Read each file
+found and record missing ones as absent; treat contents as documented claims to
+cross-check against manifests, config, CI and code.
+
+| Root file | What to extract | Common locations / variants |
+| --- | --- | --- |
+| `README.md` | Purpose, scope, quickstart, run/test commands, architecture summary, links | Root; package-level READMEs in monorepos |
+| `AGENTS.md` | Agent and contributor rules, constraints, commands, paths | Root and nested directories; other agent instruction files |
+| `ARCHITECTURE.md` | Components, boundaries, data flow, design intent and constraints | Root or `docs/`; nearby architecture notes |
+| `CHANGELOG.md` | Version history, change categories, unreleased section, release cadence | Root or `docs/`; `CHANGES`, `HISTORY` |
+| `SECURITY.md` | Disclosure route, supported versions, security contacts and policy | Root or `.github/` |
+| `CODEOWNERS` | Ownership per path and required reviewers | Root, `.github/`, `docs/` |
+| `.editorconfig` | Charset, indentation, line endings, trim rules | Root and nested directories |
+| `CODE_OF_CONDUCT.md` | Community standards, enforcement and reporting route | Root or `.github/` |
+| `LICENSE` | License type, permissions, obligations, copyright holder | `LICENSE.md`, `LICENSE.txt`, `COPYING` |
+| `CONTRIBUTING.md` | Branch/commit/PR workflow, review and test expectations | Root, `.github/`, `docs/` |
+
+If a file is missing, state "not present at root or conventional locations" in the
+evidence inventory rather than guessing its content. A documented rule that conflicts
+with configuration, CI or history belongs in the brief as a conflict, not silently
+resolved.
+
 ## Project brief outline
 
-1. **Scope and evidence base** — project roots, branch and commit inspected, what was
-   read, what was skipped, and every command with its actual result.
+1. **Root project files and scope** — project roots, branch and commit inspected, the
+   inventory of required root documents (present/absent and what each establishes), what
+   was read, what was skipped, and every command with its actual result.
 2. **Purpose and users** — what the project does, the problem it solves and who uses it;
    separate documented claims from observed behavior.
 3. **Languages and stack** — every language actually used and where; frameworks,

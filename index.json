@@ -90,7 +90,7 @@
     },
     {
       "name": "understand-project",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "files": [
         "understand-project.md",
         "references/analysis-lenses.md"
