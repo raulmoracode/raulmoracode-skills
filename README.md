@@ -71,7 +71,7 @@ rest own one responsibility each.
 | `how-was-last-night` | 1.0.4 | Understanding and planning +2 ref | Reconstructs context from previous work by reading version-control and repository artifacts |
 | `blast-radius` | 1.0.4 | Understanding and planning +1 ref | Evaluates the forward-looking impact of a proposed change before and during it |
 | `project-structure` | 1.1.0 | Understanding and planning +2 ref | Reads the project it is in and produces an annotated directory tree |
-| `understand-project` | 1.0.0 | Understanding and planning +1 ref | Analyzes an entire project from evidence and coordinates the catalog skills that answer each part |
+| `understand-project` | 1.1.0 | Understanding and planning +1 ref | Analyzes an entire project from evidence — languages, design patterns, flows, Git workflow — and coordinates the catalog skills that answer each part |
 | `how` | 1.1.0 | Understanding and planning +1 ref | Explains how a system, component or process works |
 | `why` | 1.0.4 | Understanding and planning +1 ref | Investigates why a decision, implementation or behavior exists |
 | `architecture-decision-records` | 1.0.0 | Understanding and planning +1 ref | Records and reads numbered architecture decision records with context, alternatives and consequences |

@@ -1,6 +1,6 @@
 ---
 name: understand-project
-description: "Analyzes an entire project or repository from evidence and produces one grounded understanding brief: purpose, stack, entry points, layout, runtime flows, conventions, interfaces, configuration, history and unknowns. Use when asked to understand, explain or onboard to a whole project or codebase ('understand this project', 'how does this repo work?', 'give me an overview', 'explain this codebase'), or before substantial work that needs a whole-project mental model. Coordinates the catalog's specialist skills for each part instead of duplicating them: layout, mechanism, rationale, conventions, dependencies, configuration, contracts, data, delivery and security."
+description: "Analyzes an entire project or repository from evidence and produces one grounded understanding brief covering purpose, languages and stack, architecture and design patterns, layout, entry points, runtime flows, conventions, interfaces, configuration and data, build/test/delivery, issue/branch/pull-request workflow, history, open work and unknowns. Use when asked to understand, explain or onboard to a whole project or codebase ('understand this project', 'how does this repo work?', 'give me an overview', 'explain this codebase'), or before substantial work that needs a whole-project mental model. Coordinates the catalog's specialist skills for each remaining part instead of duplicating them."
 ---
 ## Composition
 
@@ -65,7 +65,22 @@ state, and the manifests and configuration that define it, including any uncommi
 work. Treat README and documentation claims as documented until code, manifests or CI
 confirm them. Record which files you actually inspected.
 
-### 3. Map the parts
+### 3. Identify the languages, stack and design patterns
+
+Establish every language actually used and where — application code, scripts, tests,
+infrastructure, migrations — from manifests, lockfiles, build files and file contents,
+never from folder names or extensions alone. Record frameworks, runtimes and major
+versions, package managers, databases and infrastructure tooling with the file that
+proves each one.
+
+Describe the architectural style and the concrete design patterns the code demonstrates
+— for example layered modules, MVC, dependency injection, repository, adapter, factory,
+event-driven or plugin patterns — citing the directories, files or symbols where each
+appears. Say "general shape only" when the evidence does not justify a specific pattern
+label. This step describes what exists; judging whether the design is sound belongs to
+`software-architect`.
+
+### 4. Map the parts
 
 Load `project-structure` when the user asks for the layout or when a compact component
 map is needed to organize the brief; request the scope and depth you need rather than an
@@ -73,7 +88,7 @@ exhaustive dump. Identify entry points, major modules, boundaries and each part'
 responsibility, with file paths. Do not describe a path whose purpose you did not
 establish.
 
-### 4. Explain the defining flows
+### 5. Explain the defining flows
 
 Load `how` to explain the primary runtime mechanisms: how an instance enters the
 system, which components it crosses, what state is read and written, and which
@@ -81,16 +96,19 @@ boundaries it exits. Use `trace-the-call` when one concrete request or job path 
 followed to settle the explanation. Keep the set of traced flows small — the few paths
 that define what the product does.
 
-### 5. Apply the catalog lenses
+### 6. Apply the catalog lenses
 
 Read `references/analysis-lenses.md` and load the skill named for each remaining
 question instead of improvising. That covers conventions, history, decisions,
 dependencies, configuration, public contracts, persistence, delivery, releases, trust
-boundaries, built artifacts, external documentation and open research questions. Each
-lens must return evidence tied to this repository, not general practice; record which
-skill contributed what.
+boundaries, built artifacts, external documentation and open research questions, plus
+the project's collaboration workflow: how issues, branches, pull requests and merges
+actually work. Inspect issue templates, labels, contribution guides, CI config, branch
+history and recent merged pull requests read-only; never create, comment on, label,
+push or merge anything during analysis. Each lens must return evidence tied to this
+repository, not general practice; record which skill contributed what.
 
-### 6. Check how the project runs
+### 7. Check how the project runs
 
 Collect the build, test and run commands from manifests, task runners and CI
 configuration. Run only read-only or diagnostic commands the project expects; do not
@@ -98,14 +116,17 @@ install dependencies, mutate files, migrate data or start stateful services unle
 user asks. Mark every command as run with its result, documented but not run, or
 unavailable, and say why.
 
-### 7. Write the brief
+### 8. Write the brief
 
 Follow the project brief outline in `references/analysis-lenses.md`: scope and evidence
-base; purpose and stack; map and entry points; key flows; conventions; interfaces, data
-and configuration; delivery and history; unknowns and risks; next steps. Attach a file
-path or command result to every claim, mark observed versus documented versus inferred,
-and list what was left out. Analysis is read-only: write the brief to a file only when
-the user asks. Point follow-up work at the specific catalog skill that owns it.
+base; purpose and users; languages, stack and design patterns; map and entry points; key
+flows; conventions; interfaces, data and configuration; build, test and quality gates;
+collaboration workflow for issues, branches, pull requests and merges; dependencies;
+delivery and releases; history, decisions and open work/TODOs; security and secrets
+handling; unknowns and risks; next steps. Attach a file path or command result to every
+claim, mark observed versus documented versus inferred, and list what was left out.
+Analysis is read-only: write the brief to a file only when the user asks. Point
+follow-up work at the specific catalog skill that owns it.
 
 ## Interaction with other skills
 
@@ -122,6 +143,9 @@ the user asks. Point follow-up work at the specific catalog skill that owns it.
   this skill cites existing records as evidence.
 - `follow-project-conventions` — owns detailed convention discovery for writing new
   code; this skill summarizes conventions the project already demonstrates.
+- `git-workflow`, `git-issues`, `git-branch`, `git-pr` and `git-merge` — own the
+  catalog's flow, issue, branch, pull-request and merge rules; this skill only documents
+  the project's observed workflow and never performs Git writes.
 - `dependency-audit` — reviews dependency versions, licenses, vulnerabilities and
   provenance; this skill only names the dependency landscape.
 - `configuration-management` — owns configuration sources, defaults, precedence and
@@ -151,6 +175,10 @@ the user asks. Point follow-up work at the specific catalog skill that owns it.
 
 - Summarizing from directory and file names without reading manifests, entry points or
   code.
+- Guessing a language or design pattern from file extensions, folder names or a
+  framework's usual shape.
+- Leaving out how issues, branches, pull requests or merges work, or inventing a
+  workflow that repository templates and history do not show.
 - Concatenating several skill outputs without reconciling conflicts or stating what
   remains unknown.
 - Producing a full annotated tree or a long mechanism trace when the user asked for
@@ -164,9 +192,11 @@ the user asks. Point follow-up work at the specific catalog skill that owns it.
 
 ## Definition of done
 
-The analyzed root and scope are named; the brief covers purpose, stack, entry points,
-primary flows, conventions, interfaces, data, configuration, delivery, history and
-unknowns; every claim carries a file path or command result and is labeled observed,
-documented or inferred; the relevant catalog owners supplied the sub-analyses; commands
-are reported as run or not run; no project file was modified; and the next steps name
-the specific catalog skills that own them.
+The analyzed root and scope are named; the brief covers purpose, languages and stack,
+design patterns, entry points, primary flows, conventions, interfaces, data,
+configuration, build/test/quality gates, collaboration workflow for issues, branches
+and pull requests, dependencies, delivery, history, open work/TODOs and unknowns; every
+claim carries a file path or command result and is labeled observed, documented or
+inferred; the relevant catalog owners supplied the sub-analyses; commands are reported
+as run or not run; no project file was modified; and the next steps name the specific
+catalog skills that own them.

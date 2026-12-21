@@ -17,11 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added `understand-project` (`1.0.0`) specialist skill for whole-project analysis: scopes
+- Added `understand-project` (`1.1.0`) specialist skill for whole-project analysis: scopes
   the repository, composes `understand-before-acting`, `project-structure` and `how`,
   routes remaining sub-questions to catalog owners through
   `references/analysis-lenses.md`, and produces one evidence-backed project brief without
-  modifying the project.
+  modifying the project. The brief covers languages and stack, architecture and design
+  patterns, flows, conventions, interfaces, data, configuration, build/test gates,
+  issue/branch/pull-request/merge workflow, dependencies, delivery, history, open work
+  and unknowns.
 - Added release tag `v2.2.0` for the catalog release.
 
 ### Changed
