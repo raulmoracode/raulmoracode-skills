@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `code` (`1.2.0`) and `subagent-task-as-crazy` (`1.1.0`): large implementations must
   load `subagent-task-as-crazy`, record a lane matrix and delegate independent lanes, or
   record why the work is a single sequential lane.
+- `understand-project` (`1.2.0`), `project-structure` (`1.2.0`) and `raulmoracode-mode`
+  (`1.11.0`): disambiguated whole-project understanding from directory-tree generation so
+  "understand this project" routes to `understand-project`. Both descriptions now state
+  the boundary explicitly (including the Spanish trigger), the
+  `understand-project` routing row was moved ahead of the tree row, the
+  `project-structure` trigger wording was narrowed, and the pair boundary in
+  `references/skill-selection.md` was strengthened. No inventory change;
+  `catalog-version.json` stays `2.2.0`.
 
 ## [2.2.0] - 2026-12-21
 

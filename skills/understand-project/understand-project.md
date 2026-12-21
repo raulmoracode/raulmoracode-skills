@@ -1,6 +1,6 @@
 ---
 name: understand-project
-description: "Analyzes an entire project or repository from evidence and produces one grounded understanding brief covering purpose, languages and stack, architecture and design patterns, layout, entry points, runtime flows, conventions, interfaces, configuration and data, build/test/delivery, issue/branch/pull-request workflow, history, open work and unknowns. Use when asked to understand, explain or onboard to a whole project or codebase ('understand this project', 'how does this repo work?', 'give me an overview', 'explain this codebase'), or before substantial work that needs a whole-project mental model. Coordinates the catalog's specialist skills for each remaining part instead of duplicating them."
+description: "Primary skill for understanding a whole project or codebase: analyzes it from evidence and produces one grounded project brief covering purpose, languages and stack, architecture and design patterns, layout, entry points, runtime flows, conventions, interfaces, configuration and data, build/test/delivery, Git workflow (how issues, branches and pull requests work), history, open work/TODOs and unknowns. Use for 'understand this project', 'explain this project', 'analyze this repo', 'give me an overview', 'what is this project?', 'entiende este proyecto', or when onboarding to an unfamiliar repository before substantial work. Not for a directory tree alone — use `project-structure` for that; coordinates the catalog's specialist skills for each remaining part."
 ---
 ## Composition
 
@@ -30,15 +30,15 @@ and label anything you could not verify.
 Use when:
 
 - The user asks to understand, analyze, explain or onboard to a whole project or
-  repository: "understand this project", "what is this repo?", "give me the big picture",
-  "explain this codebase".
+  repository: "understand this project", "entiende este proyecto", "explain this
+  project", "what is this repo?", "give me the big picture", "explain this codebase".
 - Substantial work or a design review starts without a whole-project mental model.
 - You need a reusable project brief to orient a teammate or agent, or to decide which
   specialist skills the next step needs.
 
 Do not use to:
 
-- Produce only a directory tree or onboarding map → `project-structure`.
+- Produce only the annotated directory tree or layout map → `project-structure`.
 - Explain one mechanism, module or concrete execution path in depth → `how` or
   `trace-the-call`.
 - Inspect repository state right before an immediate edit → `understand-before-acting`.

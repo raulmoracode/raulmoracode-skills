@@ -68,8 +68,8 @@ not cost an extra read.
 | The request is | The owner |
 | --- | --- |
 | Any change that will be committed (feat, fix, docs, refactor, test, release, etc.) | `git-workflow` |
-| Show structure / explain mechanism / why it exists | `project-structure` / `how` / `why` |
-| Understand an entire project or repository ("understand this project") | `understand-project` |
+| Understand, analyze or explain an entire project or repository ("understand this project", "entiende este proyecto") | `understand-project` |
+| Show only the directory tree or layout / explain one mechanism / explain rationale | `project-structure` / `how` / `why` |
 | Fix a bug or crash | `debug-properly` |
 | Add or change behavior | `code` |
 | Refactor or clean up bloat | `unslop` |
@@ -187,8 +187,8 @@ owners of each concern are:
 - `understand-before-acting` — inspecting the environment before anything changes.
 - `project-structure` — mapping what lives where, when a repository is to be explained
   rather than changed.
-- `understand-project` — whole-project comprehension and the project brief when no single
-  specialist concern is named.
+- `understand-project` — first owner for whole-project comprehension requests ("understand
+  this project") and the project brief when no single specialist concern is named.
 - `plan-before-coding` — sequencing a multi-step task and defining acceptance criteria.
 - `simplify` — removing unnecessary complexity from the task and the solution. Applied
   continuously; loaded only when a task is genuinely over-scoped.
