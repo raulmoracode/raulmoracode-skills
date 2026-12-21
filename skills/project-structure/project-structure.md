@@ -179,6 +179,8 @@ looks like it exists to hold credentials, describe the directory and move on.
 - `dont-f-my-tokens` — owns the inspection budget; describing 300 files exhaustively is
   the failure this skill most often commits.
 - `minimal-changes` — owns write scope when the user asks for the tree to be saved.
+- `understand-project` — owns whole-project comprehension that may consume a scoped map
+  from this skill; this skill still owns the annotated directory tree as its deliverable.
 
 ## Anti-patterns
 

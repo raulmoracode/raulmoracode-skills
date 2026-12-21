@@ -102,6 +102,9 @@ These get confused most often. When two apply, load both — they do different w
 | `how` / `why` | Mechanism. Rationale. |
 | `project-structure` / `how` | Structure is the map: what lives where. How is the mechanism: what happens, in what order. |
 | `project-structure` / `understand-before-acting` | Both read the repository. Structure ends in an artifact someone reads; understanding ends in readiness to change. |
+| `understand-project` / `project-structure` | Whole-project brief with purpose, flows and context. Only the annotated directory-tree deliverable. |
+| `understand-project` / `understand-before-acting` | Orientation for someone learning the project. Pre-change state gathering for a task already in hand. |
+| `understand-project` / `how` | The whole project's defining parts and flows. One mechanism or flow in depth. |
 | `modern-web-guidance` / `web-performance` | The current implementation pattern. The measurement and the budget. |
 | `modern-web-guidance` / `read-the-f-docs` | The recommended pattern for a capability. One exact signature or default. |
 | `raulmoracode-create` / `repo-setup` | The CLI that scaffolds a new project and its baseline. The audit-and-create pass for standard files in an existing repository. |
@@ -125,6 +128,8 @@ These get confused most often. When two apply, load both — they do different w
 
 - **understand-before-acting** — inspect the environment and current state before changing
   anything; never assume what a read would tell you.
+- **understand-project** — analyze an entire project from evidence, coordinate the catalog
+  skill that owns each part, and produce one grounded project brief.
 - **define-the-outcome** — turn an ambiguous request into a precise, observable outcome:
   success, failure, constraints and the evidence that proves it.
 - **plan-before-coding** — steps, dependencies, acceptance criteria for work that needs

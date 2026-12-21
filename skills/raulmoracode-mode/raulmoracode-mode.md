@@ -69,6 +69,7 @@ not cost an extra read.
 | --- | --- |
 | Any change that will be committed (feat, fix, docs, refactor, test, release, etc.) | `git-workflow` |
 | Show structure / explain mechanism / why it exists | `project-structure` / `how` / `why` |
+| Understand an entire project or repository ("understand this project") | `understand-project` |
 | Fix a bug or crash | `debug-properly` |
 | Add or change behavior | `code` |
 | Refactor or clean up bloat | `unslop` |
@@ -186,6 +187,8 @@ owners of each concern are:
 - `understand-before-acting` — inspecting the environment before anything changes.
 - `project-structure` — mapping what lives where, when a repository is to be explained
   rather than changed.
+- `understand-project` — whole-project comprehension and the project brief when no single
+  specialist concern is named.
 - `plan-before-coding` — sequencing a multi-step task and defining acceptance criteria.
 - `simplify` — removing unnecessary complexity from the task and the solution. Applied
   continuously; loaded only when a task is genuinely over-scoped.
