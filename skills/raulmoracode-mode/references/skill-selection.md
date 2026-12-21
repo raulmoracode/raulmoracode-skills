@@ -16,7 +16,8 @@ Work from the shape of the request, not from a skill you already had in mind:
   `understand-before-acting`, then let `raulmoracode-mode` name the owner.
 - **It is really a question, not a task.** `how` if the answer is in the code, `why` if it
   is in the history, `research-first` if it is in the world, `read-the-f-docs` if it is in
-  the documentation, `project-structure` if it is in the layout.
+  the documentation, `project-structure` if it is in the layout, `understand-project` if
+  the answer is a whole-project brief.
 - **It is mostly a conversation.** Explaining, reviewing an idea, answering "what do you
   think" — do that directly. Not every request needs a skill, and loading one to have an
   opinion is the failure this catalog is most prone to.
@@ -102,7 +103,7 @@ These get confused most often. When two apply, load both — they do different w
 | `how` / `why` | Mechanism. Rationale. |
 | `project-structure` / `how` | Structure is the map: what lives where. How is the mechanism: what happens, in what order. |
 | `project-structure` / `understand-before-acting` | Both read the repository. Structure ends in an artifact someone reads; understanding ends in readiness to change. |
-| `understand-project` / `project-structure` | Whole-project brief with purpose, flows and context. Only the annotated directory-tree deliverable. |
+| `understand-project` / `project-structure` | "Understand this project": whole-project brief with purpose, languages, patterns, flows and Git workflow. "Show the tree/layout": annotated directory-tree deliverable only. |
 | `understand-project` / `understand-before-acting` | Orientation for someone learning the project. Pre-change state gathering for a task already in hand. |
 | `understand-project` / `how` | The whole project's defining parts and flows. One mechanism or flow in depth. |
 | `modern-web-guidance` / `web-performance` | The current implementation pattern. The measurement and the budget. |

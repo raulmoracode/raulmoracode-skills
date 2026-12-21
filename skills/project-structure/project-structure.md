@@ -1,6 +1,6 @@
 ---
 name: project-structure
-description: "Reads the project it is in and produces an annotated directory tree: every listed folder and file gets an inline `#` comment describing its actual responsibility, established from evidence in the code, imports, manifests and config rather than guessed from names. Use when asked to show the project structure, generate or explain a directory tree, explain what each folder or file is for, produce an onboarding map of a repository, document the layout, or save the tree to a file. Excludes generated, vendored and cached directories by default, controls depth on large repositories, never prints secret values, and is read-only unless explicitly asked to save."
+description: "Reads the project it is in and produces an annotated directory tree: every listed folder and file gets an inline `#` comment describing its actual responsibility, established from evidence in the code, imports, manifests and config rather than guessed from names. Use only when the deliverable is the directory tree or layout: 'show me the project structure', 'generate a tree', 'explain what each folder or file is for', 'map the directory layout', or save the tree to a file. Not for understanding a whole project — purpose, languages, design patterns, runtime flows, conventions or Git workflow; use `understand-project` for that. Excludes generated, vendored and cached directories by default, controls depth on large repositories, never prints secret values, and is read-only unless explicitly asked to save."
 ---
 ## Composition
 
@@ -28,11 +28,12 @@ not open gets `# Purpose unclear from available evidence.`
 
 - "Show me the project structure", "generate a tree", "draw the tree".
 - "What does each folder do?", "explain the layout", "where does X live?".
-- Orienting yourself or the user in an unfamiliar repository.
+- Building a directory map to orient yourself in an unfamiliar repository's layout.
 - Documenting a repository's organization, or saving that map to a file.
 
 Do not use to:
 
+- Understand the whole project — purpose, stack, design patterns, flows, conventions or Git workflow → `understand-project`.
 - Explain how a system behaves at runtime → `how`.
 - Gather the context needed before editing → `understand-before-acting`.
 - Judge whether the organization is good → `software-architect`.
@@ -184,6 +185,8 @@ looks like it exists to hold credentials, describe the directory and move on.
 
 ## Anti-patterns
 
+- Answering a whole-project "understand this project" request with a directory tree
+  instead of handing it to `understand-project`.
 - Describing a directory you never listed, from its name alone.
 - Enumerating `node_modules`, build output or caches, then describing them.
 - A tree where every description is a restatement of the path.

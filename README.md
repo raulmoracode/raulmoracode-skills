@@ -60,7 +60,7 @@ rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.10.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work; makes `code` mandatory for every code change |
+| `raulmoracode-mode` | 1.11.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work; makes `code` mandatory for every code change |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.1 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.1.0 | Understanding and planning +1 ref | Investigates the environment before any change is made |
@@ -70,8 +70,8 @@ rest own one responsibility each.
 | `follow-project-conventions` | 1.0.4 | Understanding and planning +1 ref | Matches the way an existing project already does things |
 | `how-was-last-night` | 1.0.4 | Understanding and planning +2 ref | Reconstructs context from previous work by reading version-control and repository artifacts |
 | `blast-radius` | 1.0.4 | Understanding and planning +1 ref | Evaluates the forward-looking impact of a proposed change before and during it |
-| `project-structure` | 1.1.0 | Understanding and planning +2 ref | Reads the project it is in and produces an annotated directory tree |
-| `understand-project` | 1.1.0 | Understanding and planning +1 ref | Analyzes an entire project from evidence — languages, design patterns, flows, Git workflow — and coordinates the catalog skills that answer each part |
+| `project-structure` | 1.2.0 | Understanding and planning +2 ref | Produces an annotated directory tree of the project layout; for whole-project understanding use `understand-project` |
+| `understand-project` | 1.2.0 | Understanding and planning +1 ref | Primary skill for understanding a whole project — languages, design patterns, flows, Git workflow — and coordinating the catalog skills that answer each part |
 | `how` | 1.1.0 | Understanding and planning +1 ref | Explains how a system, component or process works |
 | `why` | 1.0.4 | Understanding and planning +1 ref | Investigates why a decision, implementation or behavior exists |
 | `architecture-decision-records` | 1.0.0 | Understanding and planning +1 ref | Records and reads numbered architecture decision records with context, alternatives and consequences |
