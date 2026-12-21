@@ -55,23 +55,24 @@ OpenCode then:
 
 ## Skills
 
-69 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
+70 skills, organized in nine categories. `raulmoracode-mode` is the entry point; the
 rest own one responsibility each.
 
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
-| `raulmoracode-mode` | 1.9.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work; makes `code` mandatory for every code change |
+| `raulmoracode-mode` | 1.10.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work; makes `code` mandatory for every code change |
 | `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.1 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
-| `understand-before-acting` | 1.0.4 | Understanding and planning +1 ref | Investigates the environment before any change is made |
+| `understand-before-acting` | 1.1.0 | Understanding and planning +1 ref | Investigates the environment before any change is made |
 | `plan-before-coding` | 1.0.3 | Understanding and planning +1 ref | Produces a practical implementation plan before non-trivial code is written |
 | `research-first` | 1.0.4 | Understanding and planning +1 ref | Answers open questions with evidence before a decision is made |
 | `read-the-f-docs` | 1.0.3 | Understanding and planning +1 ref | Consults authoritative documentation for a specific technology at a specific version |
 | `follow-project-conventions` | 1.0.4 | Understanding and planning +1 ref | Matches the way an existing project already does things |
 | `how-was-last-night` | 1.0.4 | Understanding and planning +2 ref | Reconstructs context from previous work by reading version-control and repository artifacts |
 | `blast-radius` | 1.0.4 | Understanding and planning +1 ref | Evaluates the forward-looking impact of a proposed change before and during it |
-| `project-structure` | 1.0.3 | Understanding and planning +2 ref | Reads the project it is in and produces an annotated directory tree |
-| `how` | 1.0.4 | Understanding and planning +1 ref | Explains how a system, component or process works |
+| `project-structure` | 1.1.0 | Understanding and planning +2 ref | Reads the project it is in and produces an annotated directory tree |
+| `understand-project` | 1.0.0 | Understanding and planning +1 ref | Analyzes an entire project from evidence and coordinates the catalog skills that answer each part |
+| `how` | 1.1.0 | Understanding and planning +1 ref | Explains how a system, component or process works |
 | `why` | 1.0.4 | Understanding and planning +1 ref | Investigates why a decision, implementation or behavior exists |
 | `architecture-decision-records` | 1.0.0 | Understanding and planning +1 ref | Records and reads numbered architecture decision records with context, alternatives and consequences |
 | `software-architect` | 1.1.0 | Personas +2 ref | Evaluates system design and architectural decisions before they are built |

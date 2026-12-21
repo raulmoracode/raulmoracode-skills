@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "raulmoracode-mode",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "files": [
         "raulmoracode-mode.md",
         "references/skill-selection.md",
@@ -29,7 +29,7 @@
     },
     {
       "name": "understand-before-acting",
-      "version": "1.0.4",
+      "version": "1.1.0",
       "files": ["understand-before-acting.md", "references/investigation-scopes.md"]
     },
     {
@@ -81,7 +81,7 @@
     },
     {
       "name": "project-structure",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "files": [
         "project-structure.md",
         "references/tree-format.md",
@@ -89,8 +89,16 @@
       ]
     },
     {
+      "name": "understand-project",
+      "version": "1.0.0",
+      "files": [
+        "understand-project.md",
+        "references/analysis-lenses.md"
+      ]
+    },
+    {
       "name": "how",
-      "version": "1.0.4",
+      "version": "1.1.0",
       "files": ["how.md", "references/explanation-template.md"]
     },
     {

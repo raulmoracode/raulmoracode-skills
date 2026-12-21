@@ -138,6 +138,8 @@ Use `references/explanation-template.md` for the fill-in explanation shape and q
 - `clear-final-report` — for delivering a change, not an explanation.
 - `trace-the-call` — produces the concrete execution path when an explanation needs the
   actual call chain rather than the intended flow.
+- `understand-project` — coordinates whole-project comprehension across the catalog; this
+  skill owns the mechanism explanation for each flow it requests.
 
 ## Anti-patterns
 

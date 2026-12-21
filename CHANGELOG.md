@@ -13,6 +13,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   load `subagent-task-as-crazy`, record a lane matrix and delegate independent lanes, or
   record why the work is a single sequential lane.
 
+## [2.2.0] - 2026-12-21
+
+### Added
+
+- Added `understand-project` (`1.0.0`) specialist skill for whole-project analysis: scopes
+  the repository, composes `understand-before-acting`, `project-structure` and `how`,
+  routes remaining sub-questions to catalog owners through
+  `references/analysis-lenses.md`, and produces one evidence-backed project brief without
+  modifying the project.
+- Added release tag `v2.2.0` for the catalog release.
+
+### Changed
+
+- Bumped catalog version to `2.2.0` for the new skill inventory and wired
+  `understand-project` into `README.md`, `raulmoracode-mode` (`1.10.0`),
+  `references/skill-selection.md`, `references/routing-examples.md` and neighboring
+  interaction sections: `project-structure` (`1.1.0`), `how` (`1.1.0`) and
+  `understand-before-acting` (`1.1.0`).
+
 ## [2.1.0] - 2026-12-20
 
 ### Fixed

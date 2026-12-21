@@ -36,6 +36,7 @@ it is related. For a committed change the first row of the routing table always 
 | "Create an issue for this bug and start a branch." | `git-workflow` (full flow) | `git-issues` / `git-branch` are its stages | invoking `git-issues`/`git-branch` as separate primaries |
 | "Merge PR #61 once checks pass." | `git-merge` | — | `git-pr` (PR already exists), `git-workflow` (merge is not part of the flow) |
 | "Document how the system works." | `how` | `project-structure` if the map is missing | `mom-always-say-the-same` unless docs already claim something false |
+| "Understand this project before we change anything." | `understand-project` | `understand-before-acting`, `project-structure`, `how` as its composition supports | `code` (no change requested), `software-architect` (no design judgment asked) |
 
 ## Decision rules distilled
 

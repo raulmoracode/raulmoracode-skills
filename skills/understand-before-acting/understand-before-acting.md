@@ -138,6 +138,8 @@ to get wrong, in which case investigate or ask before editing.
   than context held in your head. It produces the tree; this skill gathers enough to act.
 - `git-safe` — owns protection of uncommitted work and destructive operations.
 - `code` — the implementation craft, once the context is in hand.
+- `understand-project` — produces a whole-project brief when no change is pending; this
+  skill gathers the minimum context required before acting.
 
 ## Anti-patterns
 
