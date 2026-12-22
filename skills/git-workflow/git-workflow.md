@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: "Default owner of every change that will be committed. Use for any feat, fix, hotfix, bugfix, refactor, chore, docs, test, style, perf, build, ci, revert, release, spike or experiment, even when the request names only the change or the issue. Runs the full flow — issue, branch, implementation handoff, verification gate, pull request and the 29-label policy — with explicit authorization for every external write, `Closes #N`, and no direct commits to main. The flow ends at the open or updated PR and never merges: a merge is a separate explicit request routed to `git-merge`. For an explicit single-stage ask use `git-issues`, `git-branch`, `git-pr` or `git-merge`; for read-only work, do not use this skill."
+description: "Default owner of every change that will be committed. Use for any feat, fix, hotfix, bugfix, refactor, chore, docs, test, style, perf, build, ci, revert, release, spike or experiment, even when the request names only the change or the issue. Runs the full flow — issue, branch, implementation handoff, verification gate, pull request and the 29-label policy — with explicit authorization for every external write, `Closes #N`, and no direct commits to main. Requires one focused logical change per PR and diversifies mixed work into separate full flows before opening a PR; when a mixed PR is already open and its changes are covered by split PRs, closes the superseded PR and its original issue and deletes its remote and local branches only with explicit authorization. The flow ends at the open or updated PR and never merges: a merge is a separate explicit request routed to `git-merge`. For an explicit single-stage ask use `git-issues`, `git-branch`, `git-pr` or `git-merge`; for read-only work, do not use this skill."
 ---
 ## Composition
 
@@ -22,9 +22,12 @@ stage does not remove the obligation; it moves the cost to whoever reads the his
 later.
 
 **Core rule:** every change that will be committed goes through issue → branch → pull
-request. The process shrinks with risk; the flow does not. The flow ends at the open or
-updated pull request, and this skill never merges: a merge is a separate explicit request
-routed to `git-merge`.
+request, with one focused logical change per PR. The process shrinks with risk; the flow
+does not. Mixed work is diversified into separate full flows before a PR is opened, and an
+oversized PR whose changes are already covered by split PRs is closed — with its original
+issue and its remote and local branches removed — only after explicit user authorization.
+The flow ends at the open or updated pull request, and this skill never merges: a merge is
+a separate explicit request routed to `git-merge`.
 
 ## When to use
 
@@ -43,12 +46,17 @@ diagnosed by `debug-properly` inside this flow, not by a separate route around i
 
 A request to make a committed change authorizes the full flow: creating or reusing the
 issue, creating the branch, committing on it, pushing it, opening or updating the pull
-request, and creating or applying the labels the flow requires. It does not authorize
-anything else.
+request, and creating or applying the labels the flow requires. It also covers splitting
+the work into several focused flows — multiple issues, branches and pull requests — when
+the request contains independent changes. It does not authorize anything else.
 
 - Merge, auto-merge, approval, closing, reopening, branch deletion, force-push and
   repository-settings changes are separate actions with separate authorization. Merge
   execution goes to `git-merge`; it is not part of this flow.
+- Closing a superseded PR, closing its original issue, and deleting its remote and local
+  branches require explicit user authorization naming that cleanup, given after the user
+  is shown that the split PRs cover every change. The request to make the change or split
+  it never authorizes that cleanup on its own.
 - Creating labels is a repository-configuration write. Every label created is named in the
   final report.
 - Never commit to the default branch. If the change is already there, stop and repair the
@@ -169,34 +177,61 @@ creation and application rules.
   `references/labels.md`'s Convergence step: it runs after the objects are rewritten, and
   it needs explicit authorization.
 
-### 8. Report
+### 8. Retire a superseded oversized PR
+
+When a mixed PR already exists and its changes have been diversified into focused PRs
+under "Scope check and splitting", do not leave the old PR open as a competing record.
+
+- Build and show the coverage map: every commit and hunk of the old PR maps to one of the
+  replacement PRs. Do not propose cleanup while any unique change remains unmapped.
+- Ask the user for explicit authorization naming the cleanup: close the superseded PR,
+  close its original issue, delete its remote branch and delete its local branch. The
+  request to make or split the change does not authorize this cleanup.
+- Only after that authorization: comment on the old PR and issue linking the replacement
+  PRs and issues; use `git-pr` to close the PR; use `git-issues` to close the original
+  issue as superseded; use `git-branch` and `git-safe` to delete the remote branch and
+  the local branch; and read back each result with `gh` and `git branch --list`.
+- Report every action with its real result. If authorization is refused, coverage is
+  incomplete, or any close/delete fails, leave the PR and issue open and report what
+  remains.
+
+### 9. Report
 
 The final report names the issue, the branch and the pull request with the URLs the
 commands actually returned. It lists the labels applied, the labels created, the checks
-that ran and their results, and what was not done — merge, approval, review. If the flow
-stopped, it says at which step and why.
+that ran and their results, and what was not done — merge, approval, review. If a
+superseded PR was retired, the report lists the replacement PRs and issues, the closed PR
+and issue, and the remote and local branch deletion results read back from commands. If
+the flow stopped, it says at which step and why.
 
 ## Scope check and splitting
 
-A pull request is one focused change, not a container for everything that was touched. Its
-title and issue define what belongs in it; a change the title does not name belongs in its
-own PR.
+A pull request is one focused logical change, not a container for everything that was
+touched. Its title and issue define what belongs in it; a change the title does not name
+belongs in its own PR. Do not open a PR with many independent changes and plan to split it
+later.
 
-- Before opening or updating a PR, compare the branch diff (`git diff --stat
-  <base>...HEAD`, `git log --oneline <base>..HEAD`) with the PR title and issue. If the
-  diff contains unrelated work — another feature, a fix, a refactor, a formatting sweep or
-  a dependency bump — stop and split it.
+- Before creating a branch or opening or updating a PR, list the distinct concerns in the
+  work (`git diff --stat <base>...HEAD`, `git log --oneline <base>..HEAD`) and compare
+  them with the title and issue. Split when the work contains more than one independent
+  feature, fix, refactor or behavior change; more than one issue or objective; unrelated
+  surfaces or areas; mixed types or prefixes; or drive-by formatting, dependency bumps or
+  fixes. Split by concern, not by an arbitrary file or line count: a large but cohesive
+  change can stay in one PR.
 - Every split piece gets its own full `git-workflow` run: its own issue, branch from an
   updated base, implementation handoff, verification evidence, pull request and labels.
   Never open a mixed PR to avoid running the flow twice, and never widen the title to
-  cover work it does not describe.
+  cover work it does not describe. The request to make the change authorizes these
+  focused flows; it does not authorize closing or deleting the original PR, issue or
+  branches.
 - Before the branch is pushed, move the unrelated changes out of the branch (into their
-  own branch created from the default branch) and keep the original issue and branch on
+  own branches created from the default branch) and keep the original issue and branch on
   the titled change.
 - After the branch is pushed or the PR is open, do not rewrite shared history silently;
-  follow `git-safe`. Open the split PRs on separate branches from the default branch,
-  narrow the original PR to its title when authorized, and report what was moved and what
-  remains mixed. Closing or superseding the original PR requires explicit authorization.
+  follow `git-safe`. Open the split PRs on separate branches from the default branch and
+  report what was moved and what remains mixed. Once the split PRs cover every change,
+  follow step 8 to close the old PR and issue and delete its remote and local branches,
+  only with explicit authorization.
 - If the split cannot be done — no permission, a dirty tree, commits already merged — stop
   and report the mixed scope instead of opening or updating the mixed PR.
 
@@ -211,7 +246,8 @@ policy in `references/labels.md`:
   request titles and their `type:` labels, and record the old branch prefix and the reason
   it was not renamed in the pull request body.
 - If the scope changed materially, create a new issue, branch and pull request. Close or
-  supersede the old one only with explicit authorization.
+  supersede the old PR and its issue and delete its remote and local branches only with
+  explicit authorization under step 8.
 
 ## Security
 
@@ -227,16 +263,20 @@ secrets, customer data or internal hostnames in a public issue or pull request.
 
 ## Interaction with other skills
 
-- `git-issues` — owns the issue stage: duplicate search, templates, the title prefix and
-  private disclosure. This skill owns the flow around it.
-- `git-branch` — owns branch creation, base selection and naming. This skill supplies the
+- `git-issues` — owns the issue stage: duplicate search, templates, the title prefix,
+  private disclosure and closing the superseded issue after explicit authorization. This
+  skill owns the flow around it.
+- `git-branch` — owns branch creation, base selection, naming and deleting the superseded
+  PR's remote and local branches after explicit authorization. This skill supplies the
   issue number and the full-flow format.
-- `git-pr` — owns the pull request stage: base, title, body, CI status and verification.
-  This skill owns the flow around it.
+- `git-pr` — owns the pull request stage: base, title, body, CI status, verification and
+  closing the superseded PR after explicit authorization. This skill owns the flow around
+  it.
 - `git-merge` — owns remote PR merges and their authorization. This flow prepares the PR
   and applies its labels; `git-merge` verifies the merge standard and merges.
-- `git-safe` — owns repository safety, dirty trees, rebases, resets and history repair.
-  Any destructive step in the flow defers to it.
+- `git-safe` — owns repository safety, dirty trees, rebases, resets, history repair and
+  destructive cleanup of the superseded branches. Any destructive step in the flow defers
+  to it.
 - `code` — owns implementation for every code change inside this flow; loading it is
   mandatory and its Definition of done is the implementation gate.
 - `debug-properly` — owns diagnosis for a defect inside this flow before `code` applies
@@ -271,7 +311,14 @@ secrets, customer data or internal hostnames in a public issue or pull request.
 - Implementing the change inside this skill.
 - Opening a pull request without verification evidence.
 - Opening or updating a PR whose diff mixes work the title and issue do not name.
+- Opening a PR with several independent changes and planning to split it later.
 - Widening a PR title to absorb unrelated changes instead of splitting into smaller PRs.
+- Leaving an oversized PR open after its changes are covered by split PRs.
+- Closing a superseded PR or its issue, or deleting its remote or local branch, without
+  explicit authorization.
+- Deleting branches before verifying the split PRs cover every change.
+- Claiming a superseded PR, issue or branch was cleaned up without reading the command
+  output.
 - Treating `code` as optional because `git-workflow` or `debug-properly` is active.
 - Renaming a pushed branch to repair a type change.
 - Applying a mark without diff evidence.
@@ -282,9 +329,11 @@ The issue exists or was reused, carries one `type:` and zero to two `area:` labe
 number is known; the branch is `<prefix>/<number>-<slug>` from an updated base — release
 branches keep their version dots — and no commit landed on the default branch; the
 implementation was handed to `code` and its Definition of done is satisfied; the diff
-matches the PR's title and issue, or mixed work was split into its own full flows;
-`test-before-finishing` ran and its evidence is named; the
+matches the PR's title and issue, or mixed work was split into its own full flows; when a
+mixed PR was superseded, every change is mapped to a replacement PR, and only under
+explicit authorization were the old PR and issue closed and its remote and local branches
+deleted, each verified; `test-before-finishing` ran and its evidence is named; the
 pull request is open or updated against the correct base, carries `Closes #N` and the
-required labels, and every label created is listed in the report; and nothing was merged,
-approved or closed by this skill — the PR was handed off unmerged to `git-merge`, which
-owns the merge and its authorization.
+required labels, and every label created is listed in the report; and nothing was merged
+or approved by this skill — the PR was handed off unmerged to `git-merge`, which owns the
+merge and its authorization.

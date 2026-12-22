@@ -32,6 +32,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   PR head with a normal commit and push in an isolated workspace, re-runs the full
   preflight on the new head, and never force-pushes or bypasses checks and reviews. No
   inventory change; `catalog-version.json` stays `2.2.0`.
+- `git-workflow` (`1.3.0`): requires one focused logical change per PR and splits mixed
+  work into separate full flows before opening a PR; when an oversized PR already exists
+  and its changes are covered by replacement PRs, it closes the superseded PR and its
+  original issue and deletes its remote and local branches only after explicit user
+  authorization, verifying and reporting each action. `references/labels.md` updated to
+  match. No inventory change; `catalog-version.json` stays `2.2.0`.
 
 ## [2.2.0] - 2026-12-21
 

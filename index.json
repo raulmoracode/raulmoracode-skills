@@ -231,7 +231,7 @@
     },
     {
       "name": "git-workflow",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "files": [
         "git-workflow.md",
         "references/labels.md",
