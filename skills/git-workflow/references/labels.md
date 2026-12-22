@@ -288,8 +288,9 @@ The issue title is the source of truth.
 - After the branch is pushed: leave the branch name alone. Update the issue and pull
   request titles and their `type:` labels, remove the old type label, add the new one, and
   record the old branch prefix and the reason it was not renamed in the pull request body.
-- If the scope changed materially, create a new issue, branch and pull request. Close or
-  supersede the old one only with explicit authorization.
+- If the scope changed materially, create a new issue, branch and pull request. Close the
+  old PR and its issue and delete its remote and local branches only with explicit
+  authorization, after verifying the replacement flows cover every change.
 
 ## Closes #N
 

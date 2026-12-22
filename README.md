@@ -96,7 +96,7 @@ rest own one responsibility each.
 | `no-made-up-results` | 1.0.2 | Testing and verification +1 ref | Forbids fabricating evidence |
 | `verify-before-claiming` | 1.0.2 | Testing and verification +1 ref | Sets the evidence standard a claim must clear before it is stated |
 | `clear-final-report` | 1.0.2 | Testing and verification +1 ref | Produces the final report the user reads |
-| `git-workflow` | 1.2.0 | Git and repository +3 ref | Default owner of every committed change: issue → branch → PR, authorization, labels; splits mixed-scope work into focused PRs; the flow ends at the PR |
+| `git-workflow` | 1.3.0 | Git and repository +3 ref | Default owner of every committed change: issue → branch → PR, authorization, labels; splits mixed-scope work into focused PRs and retires superseded PRs, issues and branches with explicit authorization; the flow ends at the PR |
 | `git-safe` | 1.1.1 | Git and repository +1 ref | Protects repository state and uncommitted work during any Git operation |
 | `git-branch` | 1.0.8 | Git and repository +1 ref | Manages Git branches; every branch it creates uses a fixed prefix table and name format, keeping the issue's prefix when the work starts from one |
 | `git-pr` | 1.1.0 | Git and repository +2 ref | Prepares, opens and manages pull requests; titles repeat the branch's prefix, mixed scope returns to `git-workflow`; everything is written in English |
