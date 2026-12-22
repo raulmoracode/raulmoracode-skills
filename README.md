@@ -100,7 +100,7 @@ rest own one responsibility each.
 | `git-safe` | 1.1.1 | Git and repository +1 ref | Protects repository state and uncommitted work during any Git operation |
 | `git-branch` | 1.0.8 | Git and repository +1 ref | Manages Git branches; every branch it creates uses a fixed prefix table and name format, keeping the issue's prefix when the work starts from one |
 | `git-pr` | 1.1.0 | Git and repository +2 ref | Prepares, opens and manages pull requests; titles repeat the branch's prefix, mixed scope returns to `git-workflow`; everything is written in English |
-| `git-merge` | 1.0.3 | Git and repository +2 ref | Owns the merge standard and remote PR merges: merge commit default, hard gates, explicit authorization, no branch deletion |
+| `git-merge` | 1.1.0 | Git and repository +2 ref | Owns the merge standard and remote PR merges: merge commit default, hard gates, explicit authorization, resolves blocking PR conflicts itself, no branch deletion |
 | `git-issues` | 1.0.8 | Git and repository +2 ref | Creates, triages and updates repository issues when explicitly requested; titles carry the workflow prefix |
 | `repo-setup` | 1.0.1 | Git and repository +3 ref | Audits and creates the standard repository files, from detected values only |
 | `define-the-outcome` | 1.0.2 | Understanding and planning +1 ref | Turns an ambiguous request into a precise, testable outcome before implementation |
