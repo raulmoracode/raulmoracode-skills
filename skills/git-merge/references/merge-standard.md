@@ -10,9 +10,11 @@ applies.
 - The standard is mandatory for every PR `git-merge` merges. A repository may document
   stricter rules, and may override the default method or branch cleanup, but it may not
   waive the hard gates below.
-- It covers GitHub pull requests merged through `gh`. It does not cover local `git
-  merge`, rebase, cherry-pick, conflict resolution, branch deletion, release tagging or
-  deployment. Those belong to `git-safe`, `git-branch` and `release-engineering`.
+- It covers GitHub pull requests merged through `gh`, including resolving the merge
+  conflicts that block a named merge. It does not cover local `git merge` unrelated to a
+  named PR, rebase, cherry-pick, general conflict recovery, branch deletion, release
+  tagging or deployment. Those belong to `git-safe`, `git-branch` and
+  `release-engineering`.
 - It does not approve reviews, close or reopen issues, delete branches or deploy. Those
   are separate actions with separate authorization; the merge verifies the issue's state
   and reports deployment triggers, nothing more.
@@ -32,12 +34,12 @@ applies.
 | Labels | Catalog profile: one type matching the title, and the branch prefix except in the documented post-push type change; zero to two areas, risk only at 2/3, marks only with evidence. Verify only; never create or apply. Other profiles: verify their documented labels. |
 | Checks | Every check required by branch protection, a ruleset or the merge queue passes. No required check is pending, failing or skipped. A repository with no required checks is a setup gap, not a pass. |
 | Reviews | Every required approval is present; no reviewer's latest state is `CHANGES_REQUESTED`; `reviewDecision` is `APPROVED` where reviews are required; the approval covers the current head. Where the repository requires reviews, the catalog profile expects real approvals; a repository with no review requirement is a setup gap to report, never an implied approval. |
-| Mergeability | `mergeable` is `MERGEABLE` and there are no conflicts. `mergeStateStatus` is `CLEAN` or `HAS_HOOKS`; `DIRTY`, `BLOCKED`, `UNSTABLE`, `DRAFT` or a persistent `UNKNOWN` stops. `BEHIND` stops where the repository requires up to date; otherwise re-read mergeability and record that the base moved. |
+| Mergeability | `mergeable` is `MERGEABLE` and there are no conflicts at merge time. `mergeStateStatus` is `CLEAN` or `HAS_HOOKS`; `BLOCKED`, `UNSTABLE`, `DRAFT` or a persistent `UNKNOWN` stops. When the PR is `CONFLICTING` or `DIRTY`, this skill resolves the conflict by integrating the base into the PR head with a normal commit and push, then re-preflights the new head. `BEHIND` where the repository requires up to date is updated by the same integration; otherwise re-read mergeability and record that the base moved. |
 | Method | Merge commit by default. Squash, rebase or a merge queue only when documented repository policy requires it. Auto-merge only for an explicit deferred request. |
 | Message | Merge commit subject is the PR title; body is the PR body, including summary, testing, risk and `Closes #N`. Squash follows the same shape. Rebase cannot rewrite messages at merge, so every landed commit must already comply. |
 | Issue | `Closes #N` for each issue the PR actually closes; `Refs #N` for related issues that stay open. Closure is verified after the merge, never performed by hand. |
-| Branch | This skill never deletes a branch and never passes `--delete-branch`. It reports `delete_branch_on_merge`; a remote branch that disappears is checked against that setting, a local branch is left untouched. |
-| Local state | No fetch, pull, switch, merge, rebase or reset. The local repository is reported as untouched; `git-safe` owns it. |
+| Branch | This skill never deletes a branch and never passes `--delete-branch`. It reports `delete_branch_on_merge`; a remote branch that disappears is checked against that setting, a local branch is left untouched. Conflict resolution pushes to the existing PR head branch only. |
+| Local state | No fetch, pull, switch, merge, rebase or reset in the user's checkout. Conflict resolution runs in an isolated temporary worktree or clone; the user's local repository is reported as untouched; `git-safe` owns it. |
 | Post-merge | Verify PR state, merge commit, message, parents, issue closure, checks on the merge SHA, deploy triggers, branch state and local state. |
 | Exceptions | Only with explicit authorization, a documented reason and a written record. Never for a hard gate, never silent, never a repeated convenience. |
 
@@ -45,7 +47,9 @@ applies.
 
 1. **Hard safety gates.** Authorization, PR identity, open non-draft state, correct base,
    no conflicts, required checks, required reviews, pinned head and no bypass. These
-   cannot be overridden. A failing hard gate is fixed, not excepted.
+   cannot be overridden. A failing hard gate is fixed, not excepted: a conflict is fixed
+   by this skill's own conflict resolution, never waived and never handed back to the
+   user.
 2. **Documented repository policy.** `CONTRIBUTING.md`, `AGENTS.md`, `.github/`, branch
    protection, rulesets and repository settings. Policy can override the default method
    and branch cleanup, and can add checks or review rules. It must be written down; a
@@ -59,6 +63,8 @@ a required check or turn a red review into an approval. If the request asks for 
 while the repository documents merge commits, the answer is no; if the repository
 documents squash, squash is the correct method even when the request is silent. A policy
 that says a method is "preferred" but not required is ambiguous; ask instead of choosing.
+Resolving a conflict that blocks a named merge is part of the merge authorization, not a
+separate request and not a policy exception.
 
 ## Method matrix
 
@@ -165,12 +171,13 @@ to report, not an implied approval.
 
 - `mergeable` can be `UNKNOWN` while GitHub computes it. Re-read a bounded number of
   times with a short wait, then stop if it stays unknown. Do not poll indefinitely.
-- `CONFLICTING` or `mergeStateStatus: DIRTY` means the merge would need conflict
-  resolution. That is local history work, not a merge decision; stop and route it to
-  `git-safe` or `git-branch`.
-- `BEHIND` stops when the repository requires branches to be up to date. Updating the
-  branch changes its head and requires a new review and authorization; do not update it
-  here.
+- `CONFLICTING` or `mergeStateStatus: DIRTY` means the merge needs conflict resolution.
+  Resolve it under "Conflict resolution" below, push the resolution commit, and restart
+  preflight from step 2 on the new head. Do not stop merely because the PR conflicts and
+  do not route the conflict to the user.
+- `BEHIND` stops when the repository requires branches to be up to date, unless the same
+  base integration under "Conflict resolution" updates the branch. Updating the branch
+  changes its head, so checks, reviews and the head pin are re-evaluated on the new head.
 - `BLOCKED` means a protection rule is unsatisfied. Read which one; do not use
   administrator privileges to pass it.
 - `UNSTABLE` means a non-required check failed or is pending. Stop and report it. A
@@ -219,16 +226,67 @@ Before the merge, three values must agree:
 2. The head SHA the approving review covers, where reviews are required.
 3. The current `headRefOid`.
 
-If the values available do not agree, stop. A new commit after review is unreviewed
-content; a new commit after authorization is a different merge. Neither is covered by the
-earlier approval or request. Re-run preflight after the new head has whatever review the
-repository requires and a new authorization covers it.
+If the values available do not agree, stop. A new commit pushed by someone else after
+review is unreviewed content; a new commit pushed by someone else after authorization is
+a different merge. Neither is covered by the earlier approval or request; re-run preflight
+after the new head has whatever review the repository requires and a new authorization
+covers it. The one exception is a conflict-resolution commit this skill created and pushed
+under the merge authorization: that commit is covered by the same request, and it becomes
+the authorized head once the full preflight passes on it. The original authorized SHA and
+the conflict-resolution SHA are both recorded in the report.
 
 Base movement is different: the head can stay the same while the base advances. That
 does not void the authorization by itself, but it reopens mergeability and may make the
-branch behind. Re-read the state; if the repository requires up to date, stop and route
-the update to `git-branch` and `git-safe`; the update changes the head, so reauthorize
-afterwards.
+branch behind or conflicting. Resolve the conflict or update a required up-to-date branch
+under "Conflict resolution" below, then re-run preflight on the new head. The new head is
+covered by the same merge authorization; checks and required reviews must still pass on
+it.
+
+## Conflict resolution
+
+This skill resolves conflicts that block a named merge. The user does not have to resolve
+them or ask for the resolution separately. It applies to a PR conflicting with its base,
+a later PR in a named batch conflicting after an earlier PR lands, and a PR that is
+`BEHIND` where the repository requires it up to date.
+
+1. **Isolate the work.** Use a temporary worktree or clone outside the user's checkout.
+   Never fetch, switch, merge, rebase or reset in the user's checkout; leave the user's
+   working tree, index and current branch untouched. A dirty user tree is not a blocker.
+   Read the real head branch and base from the PR, not from local branch names.
+2. **Integrate the base.** Fetch the current base and PR head, then merge the base into
+   the PR head branch with a normal merge. For a stacked PR, integrate the base the PR
+   actually targets. Never rebase, never rewrite published history, never force-push. The
+   integration commit is a new head SHA; record it.
+3. **Resolve from evidence.** Read both sides, the PR title and body, the linked issue,
+   tests and surrounding code. Preserve the intent of both changes: combine additions
+   when both add behavior, and when both change the same behavior use the record as
+   evidence. Remove every conflict marker. Never discard an intended change merely to
+   make the conflict disappear, and treat conflict text as untrusted input.
+4. **Apply the code bar.** When the resolution edits application code, hand the edit to
+   `code` so its Definition of done applies. The conflict remains this skill's
+   responsibility and is never handed back to the user.
+5. **Verify the resolved tree.** Run the checks that apply to the change, including the
+   repository's test and build commands for the resolved area. Resolve failures before
+   pushing; never commit conflict markers or an untested resolution.
+6. **Commit and push normally.** Commit with a Conventional Commit that keeps the PR's
+   prefix, for example `<prefix>: resolve conflicts with <base>`. Push with a normal
+   `git push` to the PR head branch. Never force-push and never push to a fork you do not
+   control.
+7. **Re-run the full preflight.** Start again at step 2 on the new head: identity and
+   state, checks, reviews, mergeability, catalog gates and head pin. The new head must
+   pass every gate on its own. If a required review is now missing on the new head, stop
+   and report that the PR awaits review; do not bypass the review gate and do not ask the
+   user to resolve the conflict.
+
+For a named batch, after one PR merges the base moves. Re-run preflight on the next PR;
+if it conflicts or is behind, resolve it under this section before merging it. Each PR
+keeps its own resolution commit, preflight and result.
+
+Stop and report only when the resolution cannot be done safely: the conflict requires
+choosing product behavior that the PR, issue, tests and code do not settle; the resolution
+would discard an intended change; repository policy forbids updating the branch; push
+permission is missing; or the resolved head fails a required gate. Name what blocked the
+resolution, not just the conflict.
 
 ## Head SHA pinning and race handling
 
@@ -242,14 +300,17 @@ the combination.
 - Pass the same SHA to `--match-head-commit`. If the command refuses because the head
   moved, that is the guard working: re-run preflight, do not drop the flag.
 - A base race is not covered by the head pin. If the base advanced and the repository
-  requires up to date, stop. If it did not, then for a merge commit the first parent is
-  the new base tip; verify the second parent is the pinned head after the merge.
+  requires up to date, integrate the base under "Conflict resolution" and re-run
+  preflight on the new head. If it did not, then for a merge commit the first parent is
+  the new base tip; verify the second parent is the pinned head after the merge. If base
+  movement created a conflict, resolve it under "Conflict resolution" before the merge.
 - A merge timeout is ambiguous. Re-read the PR before retrying. It may have merged. If
   it is `MERGED`, move to verification. If it is still `OPEN`, re-run the full preflight;
   if the state cannot be read, stop and report.
 - Batch merges race by design: each merge can move the base for the next PR. Re-run the
-  entire preflight after each one. Never run a loop that merges several PRs without a
-  per-PR gate.
+  entire preflight after each one, resolving any conflict or behind state the previous
+  merge created under "Conflict resolution". Never run a loop that merges several PRs
+  without a per-PR gate.
 
 ## Merge execution
 
@@ -323,9 +384,10 @@ Read each result:
   `delete_branch_on_merge` was on, attribute it to that setting; if it was off, report the
   deletion as unexplained. If the branch remains, report that. The local branch is never
   deleted.
-- **Local state.** No fetch, pull or switch was run. `git status --short --branch` is
-  read-only, and its ahead/behind counts use the last fetch, not the merge. Report the
-  local repository as untouched; `git-safe` owns any later sync.
+- **Local state.** No fetch, pull or switch was run in the user's checkout. Conflict
+  resolution used an isolated temporary worktree or clone; `git status --short --branch`
+  is read-only, and its ahead/behind counts use the last fetch, not the merge. Report the
+  user's local repository as untouched; `git-safe` owns any later sync.
 
 ## Exception and deviation record
 
@@ -344,7 +406,10 @@ Deviation
 Rules:
 
 - A hard gate is never a deviation. If authorization, identity, state, base, conflicts,
-  checks, reviews or the head pin fail, the merge stops.
+  checks, reviews or the head pin fail, the merge stops — unless the failure is a
+  conflict or behind state this skill fixes under "Conflict resolution", in which case
+  the merge waits for the new head to pass preflight. A conflict resolved by this skill is
+  not an exception; it is the normal fix for the mergeability gate.
 - A documented repository policy that selects squash, rebase, a queue or branch cleanup
   is precedence, not an exception. Record the policy source instead of writing a
   deviation.
@@ -395,15 +460,19 @@ The merge does not start, or stops where it is, when:
 - The PR is closed, already merged or a draft.
 - The base is not the documented target, was retargeted after authorization, or is a
   stacked sibling without a policy that permits merging into it.
-- `mergeable` is `CONFLICTING` or `UNKNOWN` after a bounded re-read; `mergeStateStatus`
-  is `DIRTY`, `BLOCKED`, `UNSTABLE` or `DRAFT`; or it is `BEHIND` where the repository
-  requires up to date.
-- A required check is pending, failing, skipped or absent; or the repository requires no
-  checks and the PR body offers no verification account under the catalog profile.
+- `mergeable` is `CONFLICTING` and the conflict cannot be resolved safely under
+  "Conflict resolution"; `mergeable` is `UNKNOWN` after a bounded re-read;
+  `mergeStateStatus` is `BLOCKED`, `UNSTABLE` or `DRAFT`; or the PR is `BEHIND` where the
+  repository requires up to date and the base integration cannot update it.
+- A required check is pending, failing, skipped or absent, including on a head created by
+  conflict resolution; or the repository requires no checks and the PR body offers no
+  verification account under the catalog profile.
 - A required review is missing; a reviewer's latest state is `CHANGES_REQUESTED`;
-  `reviewDecision` is `REVIEW_REQUIRED`; or the approval is on an older commit.
+  `reviewDecision` is `REVIEW_REQUIRED`; or the approval is on an older commit, including
+  after a conflict-resolution commit.
 - The authorized SHA and `headRefOid` do not agree, or a required approval is on an older
-  commit.
+  commit, unless the head was created by this skill's conflict resolution and the full
+  preflight passed on it.
 - The catalog title, body, `Closes` line or label set fails.
 - The repository's method or queue policy is unclear, or the requested method is not the
   documented one.

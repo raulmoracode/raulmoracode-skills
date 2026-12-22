@@ -16,6 +16,7 @@ rules and gates in `references/merge-standard.md`.
 - Head SHA: <pinned-sha> (authorized at <authorized-sha>; reviewed at <reviewed-sha> where required)
 - Method: merge commit | squash | rebase | merge queue | auto-merge
 - Method source: <policy path and sentence, or "catalog default">
+- Conflicts resolved: none | <base> integrated into <head> as <resolution-sha>, checks re-run: <result>
 - Hard gates: <each gate and its observed value>
 - Catalog gates: <title, body, Closes, labels — or "not applicable">
 - Merge result: <state>, merge commit or landed commit <sha>, <timestamp>
@@ -77,11 +78,34 @@ would only make the command refuse; the correct action is a new review and a new
 authorization for `<sha-b>`. The report says exactly which SHA was approved and which
 one is now at the head.
 
+### Conflicting PR resolved by git-merge
+
+PR #418, `feat: add billing export`, is open against `main` from
+`feat/418-billing-export`, and the user asks to merge #418. Preflight reads
+`mergeable: CONFLICTING` and `mergeStateStatus: DIRTY` because `main` changed the same
+export serializer after the branch was cut. The skill does not stop and does not ask the
+user to resolve the conflict. In a temporary worktree it fetches `main` and the PR head,
+merges `main` into `feat/418-billing-export`, reads both serializer changes and the PR
+and issue records, combines the new export option with the new validation, removes every
+conflict marker, and runs the serializer tests. It commits
+`feat: resolve conflicts with main` and pushes with a normal `git push`. Preflight runs
+again on the new head `<resolution-sha>`: required checks pass, the required approval is
+present on `<resolution-sha>`, mergeability is `MERGEABLE`, and the head pin records
+`<resolution-sha>`. The merge runs with `--match-head-commit <resolution-sha>`; the
+report records both the original authorized SHA and the resolution commit. If the
+repository requires a fresh approval on the new head and it has not arrived yet, the
+skill stops and reports that #418 awaits review; it never asks the user to resolve the
+conflict and never merges an unreviewed head.
+
 ### Batch merge
 
 The user names #10, #11 and #12. #10 is preflighted and merged, then verified. #11 is
 preflighted again from scratch: its base now contains #10, its checks may be pending and
-its branch may conflict. If it is pending, wait; if it conflicts, stop and report #11 and
-#12 untouched. #12 is not attempted until #11 has its own result. The report has one
-section per PR, and each section carries its own pinned SHA, method, gates and merge
-result. One successful merge never authorizes the next.
+its branch may conflict with the landed change. If it conflicts, the skill resolves the
+conflict itself by integrating the updated base into #11's head branch with a normal
+commit and push, then re-runs preflight on the new head. If checks are pending, wait; if
+a required gate still fails, stop and report #11 and leave #12 untouched. Once #11 merges
+and is verified, #12 is preflighted the same way, resolving any conflict #12 has with the
+landed #10 and #11. The report has one section per PR, and each section carries its own
+pinned SHA, any resolution commit, method, gates and merge result. One successful merge
+never authorizes skipping the next PR's preflight.

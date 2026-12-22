@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   recording absent ones; `references/analysis-lenses.md` adds the per-file extraction
   table and the brief opens with that evidence inventory. No inventory change;
   `catalog-version.json` stays `2.2.0`.
+- `git-merge` (`1.1.0`): resolves blocking PR conflicts itself instead of stopping and
+  handing them back to the user; when a named PR conflicts with its base or a later PR
+  conflicts after an earlier batch merge, the skill integrates the updated base into the
+  PR head with a normal commit and push in an isolated workspace, re-runs the full
+  preflight on the new head, and never force-pushes or bypasses checks and reviews. No
+  inventory change; `catalog-version.json` stays `2.2.0`.
 
 ## [2.2.0] - 2026-12-21
 
