@@ -666,7 +666,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial catalog published at
-  <https://raulmoracode.github.io/raulmoracode-skills/>.
+  <https://skills.raulmoracode.com/>.
 - `frontend-design` skill (1.0.0) — high-quality frontend interface design and
   implementation guidance, with a per-screen review checklist reference.
 - `code-review` skill (1.0.0) — language-agnostic code review focused on
