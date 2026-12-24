@@ -18,7 +18,7 @@ Operational metadata only; related skills are conceptual unless listed here.
 # Raulmoracode catalogue
 
 The catalog publishes a single-page index at
-`https://raulmoracode.github.io/raulmoracode-skills/catalogue.html`: every skill with
+`https://skills.raulmoracode.com/catalogue.html`: every skill with
 its name, version and description, plus how to install and reload the catalog. The page
 is generated on every deploy from `index.json` and the frontmatter descriptions, so it
 cannot drift from the published catalog. Opening it is the whole job.
@@ -46,12 +46,12 @@ Do not use to:
 
 Run the opener for the current platform, with the URL above:
 
-- macOS: `open https://raulmoracode.github.io/raulmoracode-skills/catalogue.html`
-- Linux: `xdg-open https://raulmoracode.github.io/raulmoracode-skills/catalogue.html`
+- macOS: `open https://skills.raulmoracode.com/catalogue.html`
+- Linux: `xdg-open https://skills.raulmoracode.com/catalogue.html`
 - Windows from `cmd`:
-  `start "" https://raulmoracode.github.io/raulmoracode-skills/catalogue.html`
+  `start "" https://skills.raulmoracode.com/catalogue.html`
 - Windows from PowerShell:
-  `Start-Process https://raulmoracode.github.io/raulmoracode-skills/catalogue.html`
+  `Start-Process https://skills.raulmoracode.com/catalogue.html`
 
 One command, then stop. Do not fetch the page first, do not summarize it back, and do
 not open anything else.

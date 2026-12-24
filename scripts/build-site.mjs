@@ -6,9 +6,9 @@
  *   GET <base>/index.json
  *   GET <base>/<encodeURIComponent(name)>/<file>
  *
- * The build is intentionally dumb: clean _site/, copy index.json, then copy
- * every file listed in the catalog to _site/<name>/<file>. Finally it writes
- * _site/catalogue.html from index.json and the frontmatter descriptions, so
+ * The build is intentionally dumb: clean _site/, copy index.json and the CNAME custom
+ * domain, then copy every file listed in the catalog to _site/<name>/<file>. Finally it
+ * writes _site/catalogue.html from index.json and the frontmatter descriptions, so
  * the browsable page cannot drift from the catalog. Run
  * scripts/validate.mjs first; this script still fails loudly on malformed
  * input or missing files.
@@ -24,6 +24,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(ROOT, "_site");
 const INDEX_FILE = join(ROOT, "index.json");
 const CATALOG_VERSION_FILE = join(ROOT, "catalog-version.json");
+const CNAME_FILE = join(ROOT, "CNAME");
 
 function fail(message) {
   console.error(`FAIL  ${message}`);
@@ -67,6 +68,18 @@ try {
 }
 writeFileSync(join(SITE, "catalog-version.json"), catalogVersion);
 console.log("copied catalog-version.json -> _site/catalog-version.json");
+
+let cname;
+try {
+  cname = readFileSync(CNAME_FILE, "utf8").trim();
+} catch (error) {
+  fail(`cannot read CNAME: ${error.message}`);
+}
+if (cname.length === 0) {
+  fail("CNAME must contain the GitHub Pages custom domain");
+}
+writeFileSync(join(SITE, "CNAME"), `${cname}\n`);
+console.log(`copied CNAME -> _site/CNAME (${cname})`);
 
 const missing = [];
 for (const skill of catalog.skills) {

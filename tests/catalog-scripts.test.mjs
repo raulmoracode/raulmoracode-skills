@@ -19,6 +19,7 @@ const FIXTURE_ITEMS = [
   "skills",
   "index.json",
   "catalog-version.json",
+  "CNAME",
   "README.md",
   "CHANGELOG.md",
 ];
@@ -189,6 +190,11 @@ test("build-site.mjs builds the site and escapes HTML in descriptions", (t) => {
   const html = readFileSync(join(dir, "_site", "catalogue.html"), "utf8");
   assert.ok(!html.includes("<img src=x onerror=alert(1)>"));
   assert.ok(html.includes("&lt;img src=x onerror=alert(1)&gt;"));
+  assert.equal(
+    readFileSync(join(dir, "_site", "CNAME"), "utf8").trim(),
+    "skills.raulmoracode.com",
+  );
+  assert.ok(html.includes("https://skills.raulmoracode.com/"));
   assert.ok(readFileSync(join(dir, "_site", "index.json"), "utf8").includes("skill-authoring"));
   assert.ok(readFileSync(join(dir, "_site", "catalog-version.json"), "utf8").includes(version));
 });

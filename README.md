@@ -7,7 +7,7 @@ package, no install step, no build tooling for consumers.
 ## Catalog URL
 
 ```
-https://raulmoracode.github.io/raulmoracode-skills/
+https://skills.raulmoracode.com/
 ```
 
 The default URL always serves the latest catalog. The same site also exposes
@@ -40,7 +40,7 @@ Add the base URL to the `skills` array in your OpenCode configuration
 
 ```json
 {
-  "skills": ["https://raulmoracode.github.io/raulmoracode-skills/"]
+  "skills": ["https://skills.raulmoracode.com/"]
 }
 ```
 
@@ -61,7 +61,7 @@ rest own one responsibility each.
 | Skill | Version | Category | What it does |
 | --- | --- | --- | --- |
 | `raulmoracode-mode` | 1.11.0 | Orchestration +2 ref | Central orchestrator for AI-assisted work; makes `code` mandatory for every code change |
-| `raulmoracode-catalogue` | 1.0.0 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
+| `raulmoracode-catalogue` | 1.0.1 | Orchestration | Opens the published catalogue page listing every skill, with install and reload instructions |
 | `skill-authoring` | 1.0.1 | Orchestration +1 ref | Creates, edits, renames and retires skills in this catalog, including wiring and verification |
 | `understand-before-acting` | 1.1.0 | Understanding and planning +1 ref | Investigates the environment before any change is made |
 | `plan-before-coding` | 1.0.3 | Understanding and planning +1 ref | Produces a practical implementation plan before non-trivial code is written |
@@ -158,6 +158,7 @@ explicit operational targets in its compact `## Composition` metadata. The
 .
 ├── index.json                  # Catalog manifest consumed by OpenCode
 ├── catalog-version.json        # Published catalog version, served with the site
+├── CNAME                       # GitHub Pages custom domain (skills.raulmoracode.com)
 ├── skills/
 │   └── <skill-name>/
 │       ├── <skill-name>.md     # Entry markdown (frontmatter + content)
