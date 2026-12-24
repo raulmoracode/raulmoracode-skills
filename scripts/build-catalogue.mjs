@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_URL = "https://github.com/raulmoracode/raulmoracode-skills";
-const CATALOG_URL = "https://raulmoracode.github.io/raulmoracode-skills/";
+const CATALOG_URL = "https://skills.raulmoracode.com/";
 
 function fail(message) {
   throw new Error(`build-catalogue: ${message}`);

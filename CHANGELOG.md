@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `raulmoracode-catalogue` (`1.0.1`): the catalog is now served from
+  `https://skills.raulmoracode.com/`. The site build publishes the GitHub Pages custom
+  domain via `CNAME` (`_site/CNAME`), and current URL references in `.opencode/opencode.json`,
+  `README.md`, `AGENTS.md`, `scripts/build-catalogue.mjs` and the skill were updated. No
+  inventory change; `catalog-version.json` stays `2.2.0`.
 - `code` (`1.2.0`) and `subagent-task-as-crazy` (`1.1.0`): large implementations must
   load `subagent-task-as-crazy`, record a lane matrix and delegate independent lanes, or
   record why the work is a single sequential lane.
@@ -661,7 +666,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial catalog published at
-  <https://raulmoracode.github.io/raulmoracode-skills/>.
+  <https://skills.raulmoracode.com/>.
 - `frontend-design` skill (1.0.0) — high-quality frontend interface design and
   implementation guidance, with a per-screen review checklist reference.
 - `code-review` skill (1.0.0) — language-agnostic code review focused on

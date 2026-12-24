@@ -8,7 +8,7 @@ repeated here.
 ## What this repo is
 
 The central skills catalog consumed natively by OpenCode v2 over HTTP from GitHub Pages
-(<https://raulmoracode.github.io/raulmoracode-skills/>). It is a static-files repository:
+(<https://skills.raulmoracode.com/>). It is a static-files repository:
 Markdown skills plus `index.json` and the served `catalog-version.json`, validated and
 published by zero-dependency Node scripts.
 
@@ -16,6 +16,7 @@ published by zero-dependency Node scripts.
 
 - `index.json` — the catalog manifest; the only contract OpenCode reads.
 - `catalog-version.json` — the published catalog version, served next to `index.json`.
+- `CNAME` — GitHub Pages custom domain (`skills.raulmoracode.com`), copied into `_site/CNAME`.
 - `skills/<name>/<name>.md` — skill entry markdown with YAML frontmatter
   (`name`, `description`); optional `skills/<name>/references/*.md` files.
 - `.opencode/opencode.json` — project configuration that connects this checkout to the
@@ -42,7 +43,7 @@ published by zero-dependency Node scripts.
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["https://raulmoracode.github.io/raulmoracode-skills/"]
+  "skills": ["https://skills.raulmoracode.com/"]
 }
 ```
 
